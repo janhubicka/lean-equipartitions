@@ -1,12 +1,16 @@
-import Equipartitions.Words.Basic
+module
+
+public import Equipartitions.Words.Basic
 
 /-!
 # Insensitivity and the prescribed-density theorem
 
-The propositions here are statement contracts, not asserted theorems.
-The implementation must establish these contracts without new axioms,
-extra assumptions on the action, or any weakening of the quantifiers.
+These are the transparent statement interfaces. The complete theorem
+`prescribedDensity` is proved in `HalesJewett.PrescribedDensity` without
+additional assumptions on the action.
 -/
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -60,8 +64,7 @@ def GoodAction (G : Type u) (A : Type v) [Group G] [MulAction G A] : Prop :=
 equal frequencies of all formal group symbols, and equal frequencies of
 constant letters in the transitive case.
 
-Do not replace this proposition by a weaker existential or a theorem
-conditional on an unproved positive-density or amplification result.
+This proposition has no faithfulness or transitivity hypothesis.
 -/
 def PrescribedDensity (G : Type u) (A : Type v)
     [Group G] [MulAction G A] [Fintype G] [Fintype A] [Nonempty A] : Prop :=

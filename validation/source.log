@@ -1,0 +1,10 @@
+SOURCE PASS: 13 production files, all reachable, no forbidden proof tokens
+PIN mathlib 5bd58ac291422a21f412ae354c91e7d172255a2c
+PIN plausible b7fb2b866d25bd937a2069931f9733197521cb27
+PIN LeanSearchClient c35806f43135ab3f254429d0c00bd13fc0123f77
+PIN importGraph 103cd9a46972ee39d9defb2f54ae49823b1228eb
+PIN proofwidgets 87dfe779d5dfd03142ee4fe158911b8eb553ec98
+PIN aesop a92ed98e694702934d40d12f24a1a449144db43e
+PIN Qq 37b0ba0b26109cf9f9c541f0f9557e50cfa1a3b9
+PIN batteries 950339ce0fd0cc0673a22d87036075737586aed2
+PIN Cli 843844fa601dd56767b1eb22b7ada5b64d5e567a

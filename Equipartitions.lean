@@ -1,2 +1,8 @@
-/-! Initial library surface. No paper theorem is verified yet. -/
-import Equipartitions.HalesJewett.Statements
+module
+
+public import Equipartitions.HalesJewett.PrescribedDensity
+
+/-! # Equipartitions
+
+Reusable finite-word and group-action Hales–Jewett library.
+-/

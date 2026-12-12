@@ -1,15 +1,15 @@
 # Mathematical representations
 
-The library should be independent of the manuscript's partition application.
+The library is independent of the partition application and based directly on mathlib:
 
-- Finite words: `Fin n → A`, with mathlib finite types, finite sums and cardinalities, not a new finite-sequence framework.
-- Named variables: `A ⊕ F`, interpreted by `F → X → A`. The formal name type is separate from the interpretation. This prevents accidental collapse of the density and frequencies under relabeling.
-- Equivalences and quotients: mathlib/Lean `Setoid` and `Quotient`, with the quotient map and standard relation lattice.
-- Group actions: mathlib `Group`, `MulAction`, `MulAction.orbitRel`, `MulAction.IsPretransitive`, subgroups and `Equiv.Perm`. Do not assume a faithful action.
-- Rearrangement classes: use mathlib's finite words/tuples, permutations and multiplicity counts. Prove the equivalence between equal multiplicities and membership in a permutation orbit once as a general auxiliary lemma.
-- Density: exact rationals, supported by cardinality identities; no approximation or floating-point calculations.
-- Concatenation and repetition: use finite-index equivalences for products/sums of blocks and preserve their evaluation and count identities.
+- Finite words are `Fin n → A`. Internal blocks may be indexed by any finite type; reindexing is by an `Equiv`.
+- Named variables are `A ⊕ F`, interpreted by `F → X → A`. Distinct formal names remain distinct even when their interpretations coincide.
+- Counts are cardinalities of finite subtypes (`Nat.card`), with exact `ℚ` density. The statement audit identifies them with the ordinary `Finset.univ.filter` counts on `Fin n`.
+- Equivalence relations and quotients are `Setoid` and `Quotient`, with mathlib's relation lattice. `Function.FactorsThrough` provides the alphabet factorization.
+- All groups, homomorphisms, actions and permutations are mathlib's `Group`, `MonoidHom`, `MulEquiv`, `MulAction`, `MulAction.orbitRel`, `MulAction.IsPretransitive` and `Equiv.Perm`. No custom group implementation or faithfulness hypothesis is used. `wordAction` is the usual left coordinate action, using the inverse permutation. `optionPermHom` is a homomorphism between existing mathlib permutation groups. The Boolean exchange is merely a pair of named maps, not a replacement group type.
+- Rearrangement classes are finite subtypes of words with the same content; the coordinate projection has codomain `Set.range u`.
+- Public theorems are universe-polymorphic. The nested finite-length/alphabet induction is implemented on small types and transported to arbitrary universes using `Fintype.equivFin`.
 
-Use existing mathlib model-theoretic definitions (`FirstOrder.Language`, structures, embeddings, substructures and related interfaces) when a later application actually involves them. The current group-action Hales–Jewett theorem does not require a first-order encoding: introducing one just to use model theory would add an unnecessary representation layer.
+Use mathlib `FirstOrder.Language`, structures, embeddings and substructures when a later application requires model theory. The current group-action theorem involves no first-order structures, so a model-theoretic encoding here would only introduce an unnecessary representation layer.
 
-The initial word and statement files use a broad mathlib import while the interface is being tested. Narrow imports to the actual dependencies before release. No existing project-specific Ramsey theorem should be introduced as an assumption or replacement for the proof being verified.
+Imports are restricted to the needed cardinality, finite-type, group-action, order and tactic modules, rather than the omnibus `Mathlib` import. No other project-specific Ramsey theorem is assumed.

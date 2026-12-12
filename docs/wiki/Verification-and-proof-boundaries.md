@@ -1,17 +1,18 @@
 # Verification and proof boundaries
 
-**Current status: not compiled or verified.** The local container in which this scaffold was created does not have Lean, Lake or Elan. DNS resolution for GitHub, raw GitHub content and Lean's release host fails. The GitHub connector can read and write the private repository, but cannot execute Lean. Do not infer verification from this scaffold or from successful checks of another manuscript.
+Theorem 1 is proved completely and unconditionally in `Equipartitions.prescribedDensity`. The local gate follows lean-BANANA's audit practice. It checks source hygiene and reachability, the dependency pins, a local Lake build, a separate full-statement elaboration, the transitive axioms of all available project declarations, and a fresh Lean kernel replay of the imported library closure; the individual component modules were also replayed sequentially, including their private data. The only allowed axioms are `propext`, `Classical.choice` and `Quot.sound`.
 
-## Local verification gate
+See [the archived validation](../../validation/README.md) and `scripts/verify_local.sh`. Lean's replay is its own kernel rechecking an exported environment; it is not a separate independent implementation of Lean's kernel. The inventory explicitly reports private constants that are not available for direct enumeration from the imported environment, rather than claiming to have directly audited those names.
 
-1. Resolve the pinned toolchain and mathlib dependency, generate and commit the dependency lockfile.
-2. Compile the library with `lake build`. Treat proof-hole warnings as failures; reject `sorry`, `admit`, added axioms and replacement of a proof by a proposition-valued definition.
-3. For every crosswalk entry, compile a separate audit module that checks the declaration's expected statement and prints its transitive axioms. Only standard Lean classical axioms (`propext`, `Classical.choice`, `Quot.sound`) are acceptable; check that no `sorryAx` or custom assumptions occur.
-4. Ensure the default aggregate imports all production proof modules. Rebuild from a clean local checkout and record exact commits, toolchain and audit outputs. For release, follow the strict replay/axiom-inventory practice of lean-BANANA.
-5. Independently compare each declaration's hypotheses, quantifiers, interpretation and conclusion with the exact manuscript version. Obtain author acceptance of the correspondence.
+## Manuscript marks
 
-## Manuscript validation marks
+Mark the unconditional qualitative theorem and its supporting results with revision-pinned source links, using the green BANANA-style checkmark. Where an ancillary claim is not separately expressed in Lean, scope the marker to the verified assertion, or use the orange partial marker. The theorem is not derived from a hypothesis standing in for its own proof. The source correspondence should still be accepted by the authors before public circulation.
 
-Follow the BANANA distinction between verified, interface/conditional, and partial coverage. Use pinned source links, stable declaration names and actual line ranges. Do not add a positive verification mark merely because a statement contract exists, a proof looks correct mathematically, or an older version had a successful build. In particular, there is no verified mark to add for Theorem 1 yet. Only mark results in the initial scope once their actual Lean declarations and correspondence have passed the checks above.
+## Boundaries
 
-No GitHub Actions run is necessary during the private development; the first gate is local execution in an environment with the toolchain and dependencies. No PDF or binary build outputs belong in the source repository.
+- No statement about Grzegorczyk or primitive-recursive bounds is certified.
+- The extra variants of the product/extension argument for the restricted constant alphabet and unspecified positive density are not separate certified interfaces. The exact fixed-density theorem and its proof do not rely on those additional variants.
+- The reverse direction of Claim 2 in the split-letter argument is unnecessary: the verified proof uses only the factorization implication. The stronger converse in the manuscript is not separately formalized.
+- The partite lemma, homogeneous dual Ramsey theorem, prescribed rational class sizes, and concluding applications remain future work.
+
+No Actions job or public wiki is enabled while the repository is private. These local results are not a claim of author approval for publication.
