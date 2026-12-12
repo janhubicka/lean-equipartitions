@@ -1,0 +1,11 @@
+name = "equipartitions-lean"
+version = "0.1.0"
+defaultTargets = ["Equipartitions"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "5bd58ac291422a21f412ae354c91e7d172255a2c"
+
+[[lean_lib]]
+name = "Equipartitions"
