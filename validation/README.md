@@ -21,3 +21,11 @@ archive check. For regular Git checkouts use scripts/verify_local.sh.
 
 Theorems 1–3, the uniform partite lemma and Fact 1 are unconditional.
 The proof of Fact 1 uses mathlib’s ordinary Hales–Jewett theorem.
+
+## Supplemental extensions
+
+The logs above refer to commit a689536659398f2994b6893f2315b764be5ad90a
+(the manuscript's pinned validation snapshot). The new character-density
+and weighted word/fusion extensions were checked separately; see
+[extensions/README.md](extensions/README.md). Their addition does not
+change any of the earlier proof modules.

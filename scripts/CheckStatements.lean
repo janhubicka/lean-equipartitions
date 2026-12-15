@@ -62,3 +62,13 @@ example {A F : Type*} {n : ℕ} (v : VariableWord A F n) :
 #print axioms Equipartitions.homogeneous
 #print axioms Equipartitions.twoProfiles
 #print axioms Equipartitions.finiteDualRamsey
+
+#check Equipartitions.prescribedRationalCharacterDensity
+#check Equipartitions.weightedProfileCoarsenings
+#check Equipartitions.weightedWords
+#print axioms Equipartitions.prescribedCharacterDensity
+#print axioms Equipartitions.prescribedRationalCharacterDensity
+#print axioms Equipartitions.weightedProfiles
+#print axioms Equipartitions.weightedProfileCoarsenings
+#print axioms Equipartitions.weightedFusion
+#print axioms Equipartitions.weightedWords

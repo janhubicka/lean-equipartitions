@@ -1,0 +1,4 @@
+warning: manifest out of date: source kind (git/path) of dependency 'mathlib' changed; use `lake update mathlib` to update it
+✔ [1185/1187] Built Equipartitions.WeightedProfiles (3.6s)
+✔ [1186/1187] Built Equipartitions (908ms)
+Build completed successfully (1187 jobs).

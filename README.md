@@ -12,6 +12,12 @@ Lean 4 companion and reusable library for [The homogeneous dual Ramsey theorem v
 
 The [statement crosswalk](docs/wiki/Formalised-statements.md) describes the proofs and their correspondence to the paper. See [local validation](validation/README.md) for the exact checks. The primitive-recursive bounds and concluding applications are not certified. The extra restricted-constant-alphabet and unspecified-positive-density variants of the product argument are not separately certified.
 
+## Further checked extensions
+
+- [CharacterDensity.lean](Equipartitions/HalesJewett/CharacterDensity.lean): arbitrary strictly positive rational constant-letter frequencies, with equal formal group-symbol frequencies and the prescribed prefix.
+- [WeightedProfiles.lean](Equipartitions/WeightedProfiles.lean): a direct weighted completion proves all output profiles simultaneously for a fixed number of classes. Finite fusion across arities gives the weighted multidimensional word theorem.
+- [Proof note](docs/notes/weighted-word-fusion.md): a one-tail-stabilization version of the argument for the simultaneous word theorem, proposed for discussion with the authors. The Lean proof of simultaneous arities instead composes uniform profile embeddings.
+
 ## Use and reproduce
 
 The project uses Lean 4.35.0-rc3 and mathlib revision `5bd58ac291422a21f412ae354c91e7d172255a2c`, as in lean-BANANA. The only direct dependency is mathlib; the lockfile pins its inherited packages. From a local checkout with Elan and dependency access:
