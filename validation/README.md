@@ -47,3 +47,11 @@ See [uniform-bounds](uniform-bounds/README.md) for the later local checks
 of the uniform primitive-recursive bound for all finite actions, and the
 two-layer arithmetic certificate for the G^5 conclusion. The hierarchy
 comparison and quantitative dual Ramsey/partition estimates remain separate.
+
+## Uniform partition witness bounds
+
+See [partition-bounds](partition-bounds/README.md) for the later local
+checks of the uniform ordinary Hales–Jewett, finite Ramsey, dual Ramsey,
+weighted profile, and equipartition bounds. The two-/three-layer
+arithmetic certificates cover the estimates in Theorem 4; the formal
+comparison with the standard hierarchy remains separate.

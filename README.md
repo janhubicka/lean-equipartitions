@@ -10,7 +10,7 @@ Lean 4 companion and reusable library for [The homogeneous dual Ramsey theorem v
 
 [Theorems 2 and 3](Equipartitions/WeightedProfiles.lean#L495) are unconditional consequences of the manuscript’s new weighted completion proof; the older statements in Profiles.lean are retained. [Fact 1](Equipartitions/Dual.lean#L298) is proved from mathlib’s ordinary Hales–Jewett theorem by induction on the number of classes. A monochromatic line makes the last choice irrelevant whenever all labels have already appeared. Stabilizing the first occurrence of the last label then reduces the problem to pigeonhole. The proof covers all coarsenings, not only a selected family of mergers. Theorem 3 uses integer numerators with a common denominator for rational profiles.
 
-The [statement crosswalk](docs/wiki/Formalised-statements.md) describes the proofs and their correspondence to the paper. See [local validation](validation/README.md) for the exact checks. The quantitative estimates include a uniform primitive-recursive bound for Theorem 1 (see below); the quantitative dual Ramsey bound, partition-theorem bounds and fully formal Grzegorczyk-class comparisons and concluding applications are not certified. The extra restricted-constant-alphabet and unspecified-positive-density variants of the product argument are not separately certified.
+The [statement crosswalk](docs/wiki/Formalised-statements.md) describes the proofs and their correspondence to the paper. See [local validation](validation/README.md) for the exact checks. The quantitative estimates now include uniform primitive-recursive bounds for Theorems 1–3 (see below); the fully formal Grzegorczyk-class comparison and concluding applications are not certified. The extra restricted-constant-alphabet and unspecified-positive-density variants of the product argument are not separately certified.
 
 ## Further checked extensions
 
@@ -42,7 +42,14 @@ The subsequent [uniformity proof](Equipartitions/Quantitative/Uniform.lean) remo
 - `rankedBudget` evaluates all certificates of bounded rank using a single fixed monotone numerical step. `primrec_uniformActionBudget` and `prescribedDensity_uniform_bounded` together prove a common primitive-recursive majorant for the entire Theorem 1 conclusion, in (group size, alphabet size, reduced density denominator, colours, prefix length). The orbit count is absorbed into the alphabet size.
 - [`layer_uniformActionBudget`](Equipartitions/Quantitative/ArithmeticLayers.lean) checks a two-layer recursion certificate over elementary arithmetic for this same bound. Under the standard hierarchy closure facts cited in the manuscript this suffices for the G^5 estimate. The arithmetic-layer predicate is a syntactic certificate, **not** a formal definition of the Grzegorczyk classes; the comparison with the standard hierarchy has not independently been formalized in Lean.
 
-The remaining quantitative tasks are the uniform Shelah/Graham–Rothschild bound (ordinary dual Ramsey is already proved qualitatively) and its use for the G^6 partition estimates. Theorem 4 as a whole remains partially certified.
+The quantitative dual Ramsey and partition bounds are now checked as well:
+
+- [ClassicalHJ.lean](Equipartitions/Quantitative/ClassicalHJ.lean) gives an explicit ordinary Hales–Jewett length bound by Shelah's two-letter collapse, using mathlib's combinatorial lines and subspaces. No fixed density for ordinary variables is assumed.
+- [FiniteRamsey.lean](Equipartitions/Quantitative/FiniteRamsey.lean) uses ordinary end-homogeneous sequence selection to bound finite subset Ramsey.
+- [DualFusion.lean](Equipartitions/Quantitative/DualFusion.lean) and [DualRamsey.lean](Equipartitions/Quantitative/DualRamsey.lean) formalize the empty-constant-alphabet case of Shelah's 1988 Theorem 2.2: stabilize first occurrences, then apply finite Ramsey on their increasing positions. The bound is uniform and has a three-layer certificate.
+- [PartitionBounds.lean](Equipartitions/Quantitative/PartitionBounds.lean) uses the already verified tail reduction and prescribed-density bound; [PartitionStatements.lean](Equipartitions/Quantitative/PartitionStatements.lean) proves the three manuscript partition conclusions with the common bound `partitionBudget k D c` (D = m for equipartitions; D is the common denominator for rational profiles). `primrec_partitionBudget` and `layer_partitionBudget` check primitive recursiveness and three recursion layers for that same bound.
+
+All primitive-recursive assertions of Theorem 4 and the numerical recursion-layer estimates are thus checked. The comparison with a formal definition of the standard Grzegorczyk hierarchy remains outside the certificate; the manuscript's G^5/G^6 conclusions follow from the cited closure facts. The hierarchy comparison is the remaining partial-validation boundary.
 
 ## Use and reproduce
 

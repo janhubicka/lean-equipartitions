@@ -34,6 +34,11 @@ inductive ArithmeticLayer : ℕ → {α β : Type} → (α → β) → Prop
   | iterate {n : ℕ} {α : Type} {t x : α → ℕ} {f : α → ℕ → ℕ} :
       ArithmeticLayer n t → ArithmeticLayer n x → ArithmeticLayer n (fun p : α×ℕ => f p.1 p.2) →
       ArithmeticLayer (n+1) (fun a => (f a)^[t a] (x a))
+  | paramRec {n : ℕ} {α : Type} {a : α → ℕ} {f : α → ℕ → ℕ → ℕ} :
+      ArithmeticLayer n a →
+      ArithmeticLayer n (fun p : α × ℕ × ℕ => f p.1 p.2.1 p.2.2) →
+      ArithmeticLayer (n+1) (fun p : α × ℕ => Nat.rec (motive := fun _ => ℕ)
+        (a p.1) (f p.1) p.2)
   | recursion {n : ℕ} (a : ℕ) {f : ℕ → ℕ → ℕ} :
       ArithmeticLayer n (fun p : ℕ×ℕ => f p.1 p.2) →
       ArithmeticLayer (n+1) (fun k : ℕ => Nat.rec (motive := fun _ => ℕ) a f k)

@@ -139,3 +139,43 @@ example {A F : Type*} {n : ℕ} (v : VariableWord A F n) :
 #print axioms Equipartitions.primrec_uniformActionBudget
 #print axioms Equipartitions.prescribedDensity_uniform_bounded
 #print axioms Equipartitions.layer_uniformActionBudget
+
+-- Uniform bounds for ordinary Hales–Jewett and finite Ramsey.
+#check Equipartitions.classicalHJ_bounded
+#print axioms Equipartitions.classicalHJ_bounded
+#print axioms Equipartitions.primrec_classicalHJBudget
+#print axioms Equipartitions.layer_classicalHJBudget
+#check Equipartitions.finiteRamsey_bounded
+#print axioms Equipartitions.finiteRamsey_bounded
+#print axioms Equipartitions.layer_ramseyBudget
+
+-- Shelah-style first-occurrence fusion, with actual rigid witnesses.
+#check Equipartitions.Dual.firsts_canonical
+#print axioms Equipartitions.Dual.firsts_canonical
+#print axioms Equipartitions.Dual.signature_sameFirsts
+#check Equipartitions.Dual.dualRamsey_bounded
+#print axioms Equipartitions.Dual.dualRamsey_bounded
+#print axioms Equipartitions.Dual.primrec_dualBudget
+#print axioms Equipartitions.Dual.layer_dualBudget
+
+-- Explicit numerical functions and all of the partition conclusions.
+#check Equipartitions.weightedProfiles_bounded
+#print axioms Equipartitions.weightedProfiles_bounded
+#print axioms Equipartitions.primrec_weightedBudget
+#print axioms Equipartitions.layer_weightedBudget
+#check Equipartitions.profileCoarsenings_bounded
+#check Equipartitions.homogeneous_bounded
+#check Equipartitions.twoProfiles_bounded
+#print axioms Equipartitions.profileCoarsenings_bounded
+#print axioms Equipartitions.homogeneous_bounded
+#print axioms Equipartitions.twoProfiles_bounded
+#print axioms Equipartitions.primrec_partitionBudget
+#print axioms Equipartitions.layer_partitionBudget
+
+example (k m : ℕ) (hk : 0 < k) (hm : 0 < m) (hkm : k ∣ m)
+    (C : Type) [Fintype C] [Nonempty C] :
+    ∃ n : ℕ, m < n ∧ m ∣ n ∧ n ≤ partitionBudget k m (Fintype.card C) ∧
+      ∀ χ : (Fin n → Fin k) → C, ∃ P : Fin n → Fin m, Rigid P ∧ Uniform P ∧
+        ∀ f g : Fin m → Fin k, Rigid f → Rigid g →
+          Uniform (f ∘ P) → Uniform (g ∘ P) → χ (f ∘ P) = χ (g ∘ P) :=
+  homogeneous_bounded k m hk hm hkm C

@@ -21,7 +21,7 @@ Statement baseline: `janhubicka/equipartitions@e55f5e2701d4aa669b57e88c4ad07141f
 | `thm:main` | [`homogeneous_via_weighted`](../../Equipartitions/WeightedProfiles.lean#L512) | Direct consequence of weighted completion. |
 | `thm:profiles` | [`profileCoarsenings_via_weighted`](../../Equipartitions/WeightedProfiles.lean#L495), [`twoProfiles_via_weighted`](../../Equipartitions/WeightedProfiles.lean#L527) | Direct consequences of weighted completion, including all coarsenings. |
 | `thm:weighted-words` | [`weightedWords`](../../Equipartitions/WeightedProfiles.lean#L328), `finiteDualFusion`, `weightedProfiles_at` | Factored class-map form; ordinary dual fusion, one tail stabilization, weighted completion. |
-| `thm:bounds` | [`Bounds.lean`](../../Equipartitions/Bounds.lean), `prescribed_at_exact` | Partial; binary product majorant, amplification density and denominator estimate, padding length, fixed-arity reduction. No global bound or hierarchy claim certified. |
+| `thm:bounds` | [`Bounds.lean`](../../Equipartitions/Bounds.lean), `prescribed_at_exact` | Uniform primitive-recursive bounds and two-/three-layer arithmetic certificates in Quantitative/Uniform.lean and Quantitative/PartitionStatements.lean; only the comparison with the standard hierarchy remains unformalized. |
 
 ## Correspondence and simplifications
 
@@ -34,7 +34,7 @@ Statement baseline: `janhubicka/equipartitions@e55f5e2701d4aa669b57e88c4ad07141f
 7. Reading coordinate zero sends a constant block to its first letter and a permutation to the preimage of zero. Equal symbol frequencies imply uniformity separately on the two summands. The density balances them. The case of no tail uses the identity.
 8. A partition is its rigid class map. Colors are on all words; a coloring defined only on partitions extends arbitrarily. `Rigid.factor` proves that every class map constant on the fibres arises by a rigid merger. The new proof chooses a prefix by ordinary dual fusion, stabilizes the tail once, then completes to the prescribed profile. It only needs positivity and the sum constraint for the target profile; impossible source profiles give vacuous conclusions.
 
-Not fully covered: the final quantitative estimates, the only-positive-density and restricted-constant ancillary variants of the product lemma, and the concluding applications.
+Not fully covered: the formal hierarchy comparison, the only-positive-density and restricted-constant ancillary variants of the product lemma, and the concluding applications.
 
 
 ## Quantitative fixed-action theorem
@@ -59,5 +59,20 @@ a family of primitive-recursive functions chosen nonuniformly for each action.
 `Quantitative/ArithmeticLayers.lean` proves `layer_uniformActionBudget`:
 a syntactic certificate using two recursion layers over elementary operations.
 The standard hierarchy closure facts imply G^5 from this certificate; the
-hierarchy comparison is not itself formalized. The quantitative dual Ramsey
-bound and the numerical partition estimates in Theorem 4 remain unverified.
+hierarchy comparison is not itself formalized.
+
+## Uniform partition bounds
+
+The ordinary Hales–Jewett and finite Ramsey bounds in `ClassicalHJ.lean`
+and `FiniteRamsey.lean` are combined in `DualFusion.lean`, `DualRamsey.lean`
+using Shelah's first-occurrence stabilization. The theorem
+`Dual.dualRamsey_bounded` gives actual rigid surjections at a common
+length bounded by `Dual.dualBudget`, with three arithmetic layers.
+`weightedProfiles_bounded` combines this with the exact-size tail
+reduction. Finally `profileCoarsenings_bounded`, `homogeneous_bounded`
+and `twoProfiles_bounded` have the exact conclusion of the paper's
+Theorems 2–3 with a uniform length bound `partitionBudget k D c`.
+`primrec_partitionBudget` and `layer_partitionBudget` verify the bound
+and its three-layer certificate. Thus all quantitative recursion
+estimates in Theorem 4 are checked; the standard hierarchy comparison
+itself remains unformalized.

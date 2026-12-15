@@ -33,19 +33,19 @@ namespace Dual
 
 variable {b d k r : ℕ}
 
-private def cat {A : Type} {n m : ℕ} (u : Fin n → A) (v : Fin m → A) : Fin (n+m) → A :=
+def cat {A : Type} {n m : ℕ} (u : Fin n → A) (v : Fin m → A) : Fin (n+m) → A :=
   Fin.addCases (motive:=fun _ => A) u v
 
-private def push {A : Type} {n : ℕ} (f : Fin n → A) (a : A) : Fin (n+1) → A :=
+def push {A : Type} {n : ℕ} (f : Fin n → A) (a : A) : Fin (n+1) → A :=
   Fin.snoc (α:=fun _ => A) f a
 
-@[simp] private theorem push_old {A : Type} {n : ℕ} (f : Fin n → A) (a : A) (i : Fin n) :
+@[simp] theorem push_old {A : Type} {n : ℕ} (f : Fin n → A) (a : A) (i : Fin n) :
     push f a i.castSucc = f i := Fin.snoc_castSucc _ _ _
-@[simp] private theorem push_new {A : Type} {n : ℕ} (f : Fin n → A) (a : A) :
+@[simp] theorem push_new {A : Type} {n : ℕ} (f : Fin n → A) (a : A) :
     push f a (Fin.last n) = a := Fin.snoc_last _ _
 
 /-- Adjoining a suffix with one new class preserves the first-occurrence order. -/
-private theorem append_rigid {n : ℕ} {u : Fin d → Fin b} (hu : Rigid u)
+theorem append_rigid {n : ℕ} {u : Fin d → Fin b} (hu : Rigid u)
     (v : Fin n → Fin (b+1)) (h : ∃ x, v x = Fin.last b) :
     Rigid (cat (Fin.castSucc ∘ u) v) := by
   constructor
@@ -71,10 +71,10 @@ private theorem append_rigid {n : ℕ} {u : Fin d → Fin b} (hu : Rigid u)
     obtain ⟨y,hy⟩ := hu.1 (i.castPred hi)
     exact ⟨Fin.castAdd n y,show y.val < d + x.val by omega,by simp [cat,hy]⟩
 
-private def extend (u : Fin d → Fin b) : Fin (d+1) → Fin (b+1) :=
+def extend (u : Fin d → Fin b) : Fin (d+1) → Fin (b+1) :=
   push (Fin.castSucc ∘ u) (Fin.last b)
 
-private theorem extend_rigid {u : Fin d → Fin b} (hu : Rigid u) : Rigid (extend u) := by
+theorem extend_rigid {u : Fin d → Fin b} (hu : Rigid u) : Rigid (extend u) := by
   have he : extend u = cat (Fin.castSucc ∘ u) (fun _ : Fin 1 => Fin.last b) := by
     funext x
     induction x using Fin.addCases with
