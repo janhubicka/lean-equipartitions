@@ -34,3 +34,9 @@ change any of the earlier proof modules.
 
 See [fusion-bounds](fusion-bounds/README.md) for the updated source,
 statements, local checks and precise boundary of the quantitative validation.
+
+## Tagged quantitative witness bounds
+
+See [tagged-bounds](tagged-bounds/README.md) for the later local checks
+of the full prescribed-density bound with fixed finite action. Uniformity
+in group and alphabet cardinality is not yet proved.

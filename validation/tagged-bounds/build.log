@@ -1,0 +1,5 @@
+warning: manifest out of date: source kind (git/path) of dependency 'mathlib' changed; use `lake update mathlib` to update it
+✔ [1191/1199] Built Equipartitions.Quantitative.Operations (1.8s)
+✔ [1197/1199] Built Equipartitions.HalesJewett.CharacterDensity (3.5s)
+✔ [1198/1199] Built Equipartitions (1.3s)
+Build completed successfully (1199 jobs).

@@ -110,3 +110,18 @@ example {A F : Type*} {n : ℕ} (v : VariableWord A F n) :
 #print axioms Equipartitions.primrec_tail_colors
 #print axioms Equipartitions.primrec_amplification_steps
 #print axioms Equipartitions.primrec_budget_iteration
+
+-- Tagged exact-length witnesses and the fixed-action quantitative theorem.
+#check Equipartitions.TaggedBound
+#check Equipartitions.TaggedBound.compose
+#check Equipartitions.TaggedBound.amplify_iterate
+#check Equipartitions.TaggedBound.transfer
+#check Equipartitions.regular_primrec_tagged_bound
+#check Equipartitions.primrec_fixedActionBudget
+#check Equipartitions.prescribedDensity_fixedAction_primrec
+#print axioms Equipartitions.TaggedBound.compose
+#print axioms Equipartitions.TaggedBound.amplify_iterate
+#print axioms Equipartitions.TaggedBound.transfer
+#print axioms Equipartitions.regular_primrec_tagged_bound
+#print axioms Equipartitions.primrec_fixedActionBudget
+#print axioms Equipartitions.prescribedDensity_fixedAction_primrec

@@ -92,7 +92,7 @@ def twoBlockPermutation (I : Type*) (p : (Equiv.Perm I × Equiv.Perm I) × Bool)
 
 /-- The split-letter construction needs only this implication: equal letters
 or the two identified letters give the same class in the join relation. -/
-private theorem split_factor {n : ℕ} {X A : Type} [Fintype A]
+theorem split_factor {n : ℕ} {X A : Type} [Fintype A]
     [Fintype X] (rows : X → Word A (n+2)) (hr : RearrangedRows rows)
     (x₀ : X) (bpos : Fin (n+1)) :
     let a := rows x₀ 0

@@ -10,7 +10,7 @@ Lean 4 companion and reusable library for [The homogeneous dual Ramsey theorem v
 
 [Theorems 2 and 3](Equipartitions/WeightedProfiles.lean#L495) are unconditional consequences of the manuscript’s new weighted completion proof; the older statements in Profiles.lean are retained. [Fact 1](Equipartitions/Dual.lean#L298) is proved from mathlib’s ordinary Hales–Jewett theorem by induction on the number of classes. A monochromatic line makes the last choice irrelevant whenever all labels have already appeared. Stabilizing the first occurrence of the last label then reduces the problem to pigeonhole. The proof covers all coarsenings, not only a selected family of mergers. Theorem 3 uses integer numerators with a common denominator for rational profiles.
 
-The [statement crosswalk](docs/wiki/Formalised-statements.md) describes the proofs and their correspondence to the paper. See [local validation](validation/README.md) for the exact checks. The quantitative estimates are partially certified (see below); the final uniform primitive-recursive and Grzegorczyk-class bounds and concluding applications are not certified. The extra restricted-constant-alphabet and unspecified-positive-density variants of the product argument are not separately certified.
+The [statement crosswalk](docs/wiki/Formalised-statements.md) describes the proofs and their correspondence to the paper. See [local validation](validation/README.md) for the exact checks. The quantitative estimates include a primitive-recursive bound for each fixed finite action (see below); the final uniform primitive-recursive and Grzegorczyk-class bounds and concluding applications are not certified. The extra restricted-constant-alphabet and unspecified-positive-density variants of the product argument are not separately certified.
 
 ## Further checked extensions
 
@@ -18,17 +18,24 @@ The [statement crosswalk](docs/wiki/Formalised-statements.md) describes the proo
 - [WeightedProfiles.lean](Equipartitions/WeightedProfiles.lean): a direct weighted completion proves all output profiles simultaneously for a fixed number of classes. Ordinary dual Ramsey fusion followed by a single tail stabilization gives the weighted multidimensional word theorem.
 - [Proof note](docs/notes/weighted-word-fusion.md): the one-tail-stabilization argument, now formalized in `weightedWords`.
 
-## Quantitative verification (partial)
+## Quantitative verification
 
 [Bounds.lean](Equipartitions/Bounds.lean) uses mathlib’s `Primrec`:
 
 - `binary_at`, `products_step`, `products_bounded`, `binary_products_bounded` and `primrec_binary_product_bound`: actual binary projection and rectangular product witness lengths and a uniform primitive-recursive majorant.
 - `prescribed_at_exact` gives the actual padded length `(k+1)|A|QL|G|`, where `P/Q = α/γ` and `L` is an insensitive witness length at density `γ`.
-- `quantitative_orbit_density`: explicitly enough amplification steps for the required density gap and a reduced-denominator bound, given a bound on the initial density denominator. This does not bound the witness lengths of those iterations.
+- `quantitative_orbit_density`: explicitly enough amplification steps for the required density gap and a reduced-denominator bound, given a bound on the initial density denominator. The tagged witness recurrences below bound the lengths of those iterations as well.
 - `tailStabilization_at` and `weightedProfiles_from_density`: the exact-length reduction from a dual Ramsey witness and one prescribed-density witness to a weighted partition witness, including the palette cardinalities from the paper.
 - Primitive recursiveness of the padding, palette size, numerical amplification count, and a budget of iterations of a fixed primitive-recursive function.
 
-Not yet proved in Lean: the uniform bound on the size of the positive-density proof expression; the quantitative recurrences for all extended-family operations and amplification witnesses; Shelah’s quantitative Graham–Rothschild bound and the hierarchy comparison. In particular there is no certified global `Primrec` bound for Theorem 1 or the partition theorems yet.
+The new [Quantitative](Equipartitions/Quantitative) modules establish:
+
+- `TaggedAt`: one family of witnesses works for a palette that can inspect either each formal word or its evaluation. Exact-length extension, composition, products, block expansion, joins, and amplification preserve this stronger interface.
+- `LengthExpr`: records the positive-density induction as a finite expression of actual witness-length operations, with primitive-recursive evaluation for each fixed expression.
+- [`regular_primrec_tagged_bound`](Equipartitions/Quantitative/Positive.lean): each fixed finite group has a positive rational density and a primitive-recursive majorant for the common witness length.
+- [`prescribedDensity_fixedAction_primrec`](Equipartitions/Quantitative/Prescribed.lean): for every fixed finite group action on a nonempty finite alphabet, a single primitive-recursive function of (density denominator, colours, prefix length) bounds actual lengths satisfying the complete Theorem 1 conclusion. It includes the amplification count, transfer to orbits, denominator bound and exact padding.
+
+This is not yet a primitive-recursive majorant *uniform in the group and alphabet sizes*. The size/parameter and initial-density denominator estimates for the positive proof expressions still need to be propagated uniformly through the symmetric-group induction; Shelah's quantitative Graham–Rothschild bound and the Grzegorczyk hierarchy estimates are likewise outstanding.
 
 ## Use and reproduce
 

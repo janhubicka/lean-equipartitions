@@ -10,7 +10,7 @@ Mark the unconditional qualitative theorem and its supporting results with revis
 
 ## Boundaries
 
-- The quantitative ingredients in Bounds.lean are certified, including a uniform primitive-recursive binary product witness majorant, exact-length reductions, and the density/denominator estimate. The final global primitive-recursive bound and both Grzegorczyk-class assertions are not yet certified.
+- The quantitative ingredients in Bounds.lean are certified, including a uniform primitive-recursive binary product witness majorant, exact-length reductions, and the density/denominator estimate. The Quantitative modules extend these results to actual lengths through all operations, including the positive-density induction, orbit transfer and amplification. For each fixed finite action, `prescribedDensity_fixedAction_primrec` supplies one primitive-recursive majorant in the target density denominator, colour count and prefix length, for the complete Theorem 1 conclusion. The global bound uniform over group/alphabet sizes and both Grzegorczyk-class assertions are not yet certified.
 - The extra variants of the product/extension argument for the restricted constant alphabet and unspecified positive density are not separate certified interfaces. The exact fixed-density theorem and its proof do not rely on those additional variants.
 - The reverse direction of Claim 2 in the split-letter argument is unnecessary: the verified proof uses only the factorization implication. The stronger converse in the manuscript is not separately formalized.
 - The single-tail weighted theorem and its corollaries are unconditional. Theorems 2 and 3 use the proved theorem `finiteDualRamsey`, not a hypothesis. The concluding applications remain outside the checked scope.

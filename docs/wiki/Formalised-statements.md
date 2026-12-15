@@ -35,3 +35,16 @@ Statement baseline: `janhubicka/equipartitions@e55f5e2701d4aa669b57e88c4ad07141f
 8. A partition is its rigid class map. Colors are on all words; a coloring defined only on partitions extends arbitrarily. `Rigid.factor` proves that every class map constant on the fibres arises by a rigid merger. The new proof chooses a prefix by ordinary dual fusion, stabilizes the tail once, then completes to the prescribed profile. It only needs positivity and the sum constraint for the target profile; impossible source profiles give vacuous conclusions.
 
 Not fully covered: the final quantitative estimates, the only-positive-density and restricted-constant ancillary variants of the product lemma, and the concluding applications.
+
+
+## Quantitative fixed-action theorem
+
+`Quantitative/Prescribed.lean` proves `prescribedDensity_fixedAction_primrec`.
+For fixed finite G acting on a fixed nonempty finite A, there exists a
+mathlib `Primrec` majorant B such that for every 0 < α < 1 and positive
+colour count ℓ, the entire conclusion of Theorem 1 holds at some length
+N with k < N ≤ B(α.den, ℓ, k). Here α.den is the reduced denominator
+and k is the prescribed prefix length. The tagged length proof uses
+`TaggedAt` and `LengthExpr`; it bounds permissible lengths, not merely
+formal expressions unrelated to the witnesses. The global uniform
+cardinality and hierarchy bounds in Theorem 4 remain open for validation.
