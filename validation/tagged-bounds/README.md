@@ -36,3 +36,9 @@ dependency tree comparisons, expanded statement checks, and kernel replay
 of each new module and the reused Positive module passed. See the logs.
 The named quantitative theorems depend only on propext, Classical.choice
 and Quot.sound. The replay uses Lean's own kernel.
+
+The separate transitive axiom inventory also passed for 564 accessible
+declarations, with 126 names unavailable for direct enumeration. A fresh
+kernel replay of the entire library closure passed. Both logs are archived.
+The source is identical to commit 8542a31ab22a5614a052812b26a8e023c0a27bb9,
+the revised manuscript's pinned validation snapshot.
