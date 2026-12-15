@@ -1,6 +1,6 @@
 # Statement crosswalk
 
-Mathematical source: `janhubicka/equipartitions@89924bb98cbf65557902733150fce714edee62b4:equipartitions.tex` (blob `1e274bdc23337e1f4669e7828187d93cbff09a4e`). Stable LaTeX labels are used rather than mutable theorem numbers. Names below are in namespace `Equipartitions`.
+Statement baseline before updating proof text and markers: `janhubicka/equipartitions@bd5fe74850344333b83f30953d58e16ad39491e5:equipartitions.tex` (blob `f1c7676e42fea5db8ee3d802c011b85ad1320048`). Stable LaTeX labels are used rather than mutable theorem numbers. Names below are in namespace `Equipartitions`.
 
 | Manuscript | Lean declarations | Coverage |
 | --- | --- | --- |
@@ -15,7 +15,11 @@ Mathematical source: `janhubicka/equipartitions@89924bb98cbf65557902733150fce714
 | `lem:positive` (B) | [`symmetric_good`](../../Equipartitions/HalesJewett/Positive.lean#L368), `coordinate_and_symmetric` | Regular symmetric-group actions; simultaneous induction with the coordinate assertion |
 | `cor:positive` | [`regular_good`](../../Equipartitions/HalesJewett/Positive.lean#L375) | Regular action of every finite group |
 | `lem:match` | [`Insensitive.amplify`](../../Equipartitions/HalesJewett/Amplification.lean#L32), `amplifyLetter_eval`, `Insensitive.amplify_iterate`, `Insensitive.orbit_density_gt` | Unified identity, exact amplified density, iteration and orbitwise high density |
-| `thm:dense` | [`prescribedDensity`](../../Equipartitions/HalesJewett/PrescribedDensity.lean#L161), `prescribed_at` | Full unconditional statement; final balancing and prefix preservation |
+| `thm:dense` | [`prescribedDensity`](../../Equipartitions/HalesJewett/PrescribedDensity.lean#L306), `prescribed_at` | Full unconditional statement; final balancing and prefix preservation |
+| `lem:focus` | [`partiteFin`](../../Equipartitions/Partite.lean#L162), `partite`, `readAt_uniform` | Unconditional. The sum-type version is used in the reduction. |
+| `fact:dual-ramsey` | [`finiteDualRamsey`](../../Equipartitions/Dual.lean#L298) | From mathlib’s `Combinatorics.Line.exists_mono_in_high_dimension`. |
+| `thm:main` | [`homogeneous`](../../Equipartitions/Profiles.lean#L162) | From Fact 1. |
+| `thm:profiles` | [`profileCoarsenings`](../../Equipartitions/Profiles.lean#L248), `profiles`, `twoProfiles` | From Fact 1, including the two-profile consequence. |
 
 ## Correspondence and simplifications
 
@@ -24,6 +28,8 @@ Mathematical source: `janhubicka/equipartitions@89924bb98cbf65557902733150fce714
 3. `word_orbit_iff` proves that equal contents are exactly the orbit relation of the coordinate permutations. For the split-letter argument, `split_factor` establishes the implication actually used: equal letters or the chosen pair give the same quotient class. `Function.FactorsThrough` supplies the map out of the collapsed alphabet. The converse in the paper's Claim 2 is not needed and is not asserted. The two-block action is represented by the two mathlib permutations and the exchange bit, avoiding a separate wreath-product implementation. `splitWord_density`, `eval_splitWord` and `Insensitive.expand` check the flattening and density.
 4. The stabilizer argument uses mathlib's `Option` permutation decomposition (`map_equiv_removeNone`) and `Equiv.Perm`, with left multiplication and the inverse-coordinate action. It does not assume the stabilizer is normal.
 5. The two substitution identities for amplification are combined into `amplifyLetter_eval`. They hold for noncommutative groups. The vector coloring records all independent right multiplications before choosing the inner words.
-6. Symmetrization uses the left action of each group element on the alphabet and left multiplication of every formal group label. Balanced padding is built by a permutation extending the injection of the prescribed prefix into the uniform multiset of letters. The exact density, counts, and order of the prefix are proved.
+6. After symmetrization every variable contributes the same number of occurrences of a given letter at a given input. The contribution from constants is smaller than the original number of variable positions, so reduction modulo that number recovers the constants without knowing the witness. The prefix is completed by `exists_prefix_counts`; `translated_content` proves the counting identity. The stronger `prescribed_at` now requires explicit slack for both recovery and padding.
+7. Reading coordinate zero sends a constant block to its first letter and a permutation to the preimage of zero. Equal symbol frequencies imply uniformity separately on the two summands. The density balances them. The case of no tail uses the identity.
+8. A partition is its rigid class map. Colors are on all words; a coloring defined only on partitions extends arbitrarily. `Rigid.factor` proves that every class map constant on the fibres arises by a rigid merger. The two-profile proof multiplies the common denominator by the number of target classes to start the merger with the identity. It only needs positivity and the sum constraint for the target profile; impossible source profiles give vacuous conclusions.
 
-Not covered: primitive-recursive estimates (including their extended product bounds), the only-positive-density and restricted-constant-alphabet ancillary variants of the product lemma, the partite lemma, either dual Ramsey theorem, and the concluding applications.
+Not covered: quantitative estimates, the only-positive-density and restricted-constant ancillary variants of the product lemma, and the concluding applications.

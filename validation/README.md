@@ -1,12 +1,23 @@
-# Local validation — 12 December 2026
+# Local validation — 15 December 2026
 
-The archived logs were produced locally with Lean 4.35.0-rc3 and the mathlib lockfile committed here. `source-sha256sums.txt` identifies the exact source, toolchain and manifest checked. The build was started with this project's local build directory removed; the pinned mathlib cache was reused.
+Lean 4.35.0-rc3. This run used source archives downloaded by the Git revisions
+in the lockfile. We compared the Git tree hashes of all nine extracted source
+trees with the trees at those commits (excluding Lake outputs and the generated
+ProofWidgets widget/package-lock.json.hash). See source.log. For the local
+build Lake used path overrides pointing to those trees, hence the manifest
+warning. The committed manifest is unchanged. The source hygiene and import
+reachability portion of scripts/check_source.py ran separately from this
+archive check. For regular Git checkouts use scripts/verify_local.sh.
 
-- `source.log`: all production modules reachable and source hygiene passed; every dependency checkout matches the locked Git revision.
-- `build.log`: successful clean local build, without proof-hole warnings.
-- `statements.log`: a separately elaborated, expanded statement of Theorem 1, independent count-identity examples and fourteen named axiom reports.
-- `project-axioms.tsv`: 211 available project declarations inspected individually using Lean's axiom collector; all dependencies belong to the three standard classical axioms. 67 module-system constants were unavailable for direct inspection in the imported environment.
-- `kernel-replay.log`: successful `lake env leanchecker --fresh --verbose Equipartitions`, exit status 0.
-- `module-replay.log`: all twelve component modules also passed sequential replay against their imported environments, including their private object-file parts. The parallel component-check attempt exceeded available memory; the sequential replay passed.
+- build.log: incremental Lake build with the pinned mathlib cache.
+- statements.log: independent expanded Theorem 1 statement, count identities,
+  partition theorem signatures, finite dual Ramsey statement and named axiom checks.
+- project-axioms.tsv: 284 available declarations checked for dependencies on
+  other than propext, Classical.choice and Quot.sound; 79 unavailable for
+  direct inventory in the imported environment.
+- kernel-replay.log and module-replay.log: fresh replay of the root and
+  sequential replay of all 15 components with their private parts.
+  The replay uses Lean's own kernel, not an independent implementation.
 
-The fresh replay uses Lean's own kernel, not an external verifier. To reproduce the tests and the sequential per-component replay, run `bash scripts/verify_local.sh` from a checkout with the pinned toolchain and dependencies installed. No GitHub Actions or release publication is required.
+Theorems 1–3, the uniform partite lemma and Fact 1 are unconditional.
+The proof of Fact 1 uses mathlib’s ordinary Hales–Jewett theorem.

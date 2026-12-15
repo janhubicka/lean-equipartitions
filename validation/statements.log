@@ -12,3 +12,64 @@
 'Equipartitions.Insensitive.amplify' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Equipartitions.Insensitive.orbit_density_gt' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Equipartitions.prescribedDensity' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Equipartitions.FiniteDualRamsey : Prop :=
+∀ (k D : ℕ),
+  0 < k →
+    k ≤ D →
+      ∀ (C : Type) [Fintype C] [Nonempty C],
+        ∃ d,
+          D ≤ d ∧
+            ∀ (χ : Word (Fin k) d → C),
+              ∃ E, Rigid E ∧ ∀ (f g : Fin D → Fin k), Rigid f → Rigid g → χ (f ∘ E) = χ (g ∘ E)
+Equipartitions.partiteFin {d n : ℕ} (hd : 0 < d) (h : d ≤ n) (K C : Type) [Fintype K] [Fintype C] [Nonempty C] :
+  ∃ N,
+    ∃ (H : d ≤ N),
+      n ∣ N ∧
+        ∀ (χ : Word K N → C),
+          ∃ π,
+            Uniform π ∧
+              Function.Surjective π ∧
+                (∀ (i : Fin d), π (Fin.castLE H i) = Fin.castLE h i) ∧
+                  ∀ (x y : Word K n),
+                    content x = content y →
+                      x ∘ Fin.castLE h = y ∘ Fin.castLE h →
+                        Function.Surjective (x ∘ Fin.castLE h) → χ (x ∘ π) = χ (y ∘ π)
+Equipartitions.profileCoarsenings (k D : ℕ) (hk : 0 < k) (hle : k ≤ D) (C : Type) [Fintype C] [Nonempty C] :
+  ∃ n,
+    D < n ∧
+      D ∣ n ∧
+        ∀ (χ : Word (Fin k) n → C),
+          ∃ P,
+            Rigid P ∧
+              Uniform P ∧
+                ∀ (F G : Word (Fin k) n),
+                  Rigid F →
+                    Rigid G →
+                      (∀ (i j : Fin n), P i = P j → F i = F j) →
+                        (∀ (i j : Fin n), P i = P j → G i = G j) → content F = content G → χ F = χ G
+Equipartitions.homogeneous (k m : ℕ) (hk : 0 < k) (hm : 0 < m) (hkm : k ∣ m) (C : Type) [Fintype C] [Nonempty C] :
+  ∃ n,
+    m < n ∧
+      m ∣ n ∧
+        ∀ (χ : Word (Fin k) n → C),
+          ∃ P,
+            Rigid P ∧
+              Uniform P ∧
+                ∀ (f g : Fin m → Fin k), Rigid f → Rigid g → Uniform (f ∘ P) → Uniform (g ∘ P) → χ (f ∘ P) = χ (g ∘ P)
+Equipartitions.twoProfiles {k m D : ℕ} (hk : 0 < k) (hkm : k ≤ m) (ρ : Fin k → ℕ) (σ : Fin m → ℕ)
+  (hs : ∀ (i : Fin m), 0 < σ i) (ht : ∑ i, σ i = D) (C : Type) [Fintype C] [Nonempty C] :
+  ∃ n,
+    m < n ∧
+      D ∣ n ∧
+        ∀ (χ : Word (Fin k) n → C),
+          ∃ E,
+            Rigid E ∧
+              HasProfile E D σ ∧
+                ∀ (f g : Fin m → Fin k),
+                  Rigid f → Rigid g → HasProfile (f ∘ E) D ρ → HasProfile (g ∘ E) D ρ → χ (f ∘ E) = χ (g ∘ E)
+'Equipartitions.partiteFin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Equipartitions.Rigid.factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Equipartitions.profileCoarsenings' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Equipartitions.homogeneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Equipartitions.twoProfiles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Equipartitions.finiteDualRamsey' depends on axioms: [propext, Classical.choice, Quot.sound]

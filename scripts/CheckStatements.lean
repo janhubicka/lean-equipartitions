@@ -16,7 +16,7 @@ example (G : Type*) (A : Type*) [Group G] [MulAction G A] [Fintype G]
         (∀ x y : A, (∃ g : G, g • y = x) →
           c (eval (fun g x => g • x) v x) = c (eval (fun g x => g • x) v y)) ∧
         (∀ g : G, (symbolCount v (.inr g) : ℚ) = α * N / Fintype.card G) ∧
-        (MulAction.IsPretransitive G A → ∀ a : A,
+        (∀ a : A,
           (symbolCount v (.inl a) : ℚ) = (1 - α) * N / Fintype.card A) :=
   prescribedDensity G A α ha hb ℓ k hℓ
 
@@ -50,3 +50,15 @@ example {A F : Type*} {n : ℕ} (v : VariableWord A F n) :
 #print axioms Equipartitions.Insensitive.amplify
 #print axioms Equipartitions.Insensitive.orbit_density_gt
 #print axioms Equipartitions.prescribedDensity
+
+#print Equipartitions.FiniteDualRamsey
+#check Equipartitions.partiteFin
+#check Equipartitions.profileCoarsenings
+#check Equipartitions.homogeneous
+#check Equipartitions.twoProfiles
+#print axioms Equipartitions.partiteFin
+#print axioms Equipartitions.Rigid.factor
+#print axioms Equipartitions.profileCoarsenings
+#print axioms Equipartitions.homogeneous
+#print axioms Equipartitions.twoProfiles
+#print axioms Equipartitions.finiteDualRamsey

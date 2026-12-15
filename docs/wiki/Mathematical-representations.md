@@ -8,8 +8,8 @@ The library is independent of the partition application and based directly on ma
 - Equivalence relations and quotients are `Setoid` and `Quotient`, with mathlib's relation lattice. `Function.FactorsThrough` provides the alphabet factorization.
 - All groups, homomorphisms, actions and permutations are mathlib's `Group`, `MonoidHom`, `MulEquiv`, `MulAction`, `MulAction.orbitRel`, `MulAction.IsPretransitive` and `Equiv.Perm`. No custom group implementation or faithfulness hypothesis is used. `wordAction` is the usual left coordinate action, using the inverse permutation. `optionPermHom` is a homomorphism between existing mathlib permutation groups. The Boolean exchange is merely a pair of named maps, not a replacement group type.
 - Rearrangement classes are finite subtypes of words with the same content; the coordinate projection has codomain `Set.range u`.
-- Public theorems are universe-polymorphic. The nested finite-length/alphabet induction is implemented on small types and transported to arbitrary universes using `Fintype.equivFin`.
+- The Hales–Jewett theorem is universe-polymorphic. The nested finite-length/alphabet induction is implemented on small types and transported to arbitrary universes using `Fintype.equivFin`.
 
 Use mathlib `FirstOrder.Language`, structures, embeddings and substructures when a later application requires model theory. The current group-action theorem involves no first-order structures, so a model-theoretic encoding here would only introduce an unnecessary representation layer.
 
-Imports are restricted to the needed cardinality, finite-type, group-action, order and tactic modules, rather than the omnibus `Mathlib` import. No other project-specific Ramsey theorem is assumed.
+Imports are restricted to the needed cardinality, finite-type, group-action, order and tactic modules, rather than the omnibus `Mathlib` import. The proof of finite dual Ramsey uses mathlib’s combinatorial lines. The partition reduction applies this proved result.

@@ -1,6 +1,6 @@
 module
 
-public import Equipartitions.HalesJewett.PrescribedDensity
+public import Equipartitions.Profiles
 
 /-! # Equipartitions
 

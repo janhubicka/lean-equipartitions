@@ -13,6 +13,6 @@ Mark the unconditional qualitative theorem and its supporting results with revis
 - No statement about Grzegorczyk or primitive-recursive bounds is certified.
 - The extra variants of the product/extension argument for the restricted constant alphabet and unspecified positive density are not separate certified interfaces. The exact fixed-density theorem and its proof do not rely on those additional variants.
 - The reverse direction of Claim 2 in the split-letter argument is unnecessary: the verified proof uses only the factorization implication. The stronger converse in the manuscript is not separately formalized.
-- The partite lemma, homogeneous dual Ramsey theorem, prescribed rational class sizes, and concluding applications remain future work.
+- The partite lemma is unconditional. Theorems 2 and 3 use the proved theorem `finiteDualRamsey`, not a hypothesis. The concluding applications remain outside the checked scope.
 
 No Actions job or public wiki is enabled while the repository is private. These local results are not a claim of author approval for publication.

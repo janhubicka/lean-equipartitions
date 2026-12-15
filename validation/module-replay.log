@@ -1,3 +1,6 @@
+CHECK Equipartitions.Dual
+replaying Equipartitions.Dual
+PASS Equipartitions.Dual
 CHECK Equipartitions.HalesJewett.Actions
 replaying Equipartitions.HalesJewett.Actions
 PASS Equipartitions.HalesJewett.Actions
@@ -22,6 +25,12 @@ PASS Equipartitions.HalesJewett.Products
 CHECK Equipartitions.HalesJewett.Statements
 replaying Equipartitions.HalesJewett.Statements
 PASS Equipartitions.HalesJewett.Statements
+CHECK Equipartitions.Partite
+replaying Equipartitions.Partite
+PASS Equipartitions.Partite
+CHECK Equipartitions.Profiles
+replaying Equipartitions.Profiles
+PASS Equipartitions.Profiles
 CHECK Equipartitions.Words.Basic
 replaying Equipartitions.Words.Basic
 PASS Equipartitions.Words.Basic

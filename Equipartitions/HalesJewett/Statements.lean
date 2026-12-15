@@ -62,7 +62,7 @@ def GoodAction (G : Type u) (A : Type v) [Group G] [MulAction G A] : Prop :=
 
 /-- Exact statement contract for Theorem 1, including the constant prefix,
 equal frequencies of all formal group symbols, and equal frequencies of
-constant letters in the transitive case.
+constant letters for every action.
 
 This proposition has no faithfulness or transitivity hypothesis.
 -/
@@ -80,8 +80,7 @@ def PrescribedDensity (G : Type u) (A : Type v)
             χ (VariableWord.eval (actionFamily G A) v y)) ∧
           (∀ g : G, (VariableWord.symbolCount v (Sum.inr g) : ℚ) =
             α * (N : ℚ) / (Fintype.card G : ℚ)) ∧
-          (MulAction.IsPretransitive G A →
-            ∀ a : A, (VariableWord.symbolCount v (Sum.inl a) : ℚ) =
+          (∀ a : A, (VariableWord.symbolCount v (Sum.inl a) : ℚ) =
               (1 - α) * (N : ℚ) / (Fintype.card A : ℚ))
 
 end Equipartitions

@@ -4,11 +4,13 @@ Lean 4 companion and reusable library for [The homogeneous dual Ramsey theorem v
 
 ## Verified scope
 
-**Theorem 1 (Hales–Jewett with prescribed variable density) is machine-checked, unconditionally.** The exported theorem is [`Equipartitions.prescribedDensity`](Equipartitions/HalesJewett/PrescribedDensity.lean#L161), with the exact contract [`PrescribedDensity`](Equipartitions/HalesJewett/Statements.lean#L69). It covers any finite mathlib group acting on a finite nonempty alphabet, without faithfulness or transitivity assumptions, and includes the prefix, exact rational density, orbitwise homogeneity, uniform formal-variable frequencies and (for transitive actions) uniform constant frequencies.
+**Theorem 1 (Hales–Jewett with prescribed variable density) is machine-checked, unconditionally.** The exported theorem is [`Equipartitions.prescribedDensity`](Equipartitions/HalesJewett/PrescribedDensity.lean#L306), with the exact contract [`PrescribedDensity`](Equipartitions/HalesJewett/Statements.lean#L69). It covers any finite mathlib group acting on a finite nonempty alphabet, without faithfulness or transitivity assumptions, and includes the prefix, exact rational density, orbitwise homogeneity, uniform formal-variable frequencies and uniform constant frequencies for every action.
 
-The proof follows the current manuscript, rather than invoking an older Hales–Jewett theorem. Its source baseline is [manuscript commit 89924bb](https://github.com/janhubicka/equipartitions/commit/89924bb98cbf65557902733150fce714edee62b4), file `equipartitions.tex` (blob `1e274bdc23337e1f4669e7828187d93cbff09a4e`). The build, explicit statement comparison, transitive axiom inventory and fresh Lean kernel replay and sequential component replay passed locally. No new axioms or proof holes are used. See [validation](validation/README.md) for the exact checks.
+[The uniform partite lemma](Equipartitions/Partite.lean#L162) is also unconditional. Reading one coordinate of each block suffices. The equal frequencies of the formal permutation symbols matter here.
 
-The partite lemma, dual Ramsey theorems, primitive-recursive bounds and concluding applications are not formalized in this first version. The extra restricted-constant-alphabet and unspecified-positive-density variants of the product argument are not separately certified.
+[Theorems 2 and 3](Equipartitions/Profiles.lean) are unconditional. [Fact 1](Equipartitions/Dual.lean#L298) is proved from mathlib’s ordinary Hales–Jewett theorem by induction on the number of classes. A monochromatic line makes the last choice irrelevant whenever all labels have already appeared. Stabilizing the first occurrence of the last label then reduces the problem to pigeonhole. The proof covers all coarsenings, not only a selected family of mergers. Theorem 3 uses integer numerators with a common denominator for rational profiles.
+
+The [statement crosswalk](docs/wiki/Formalised-statements.md) describes the proofs and their correspondence to the paper. See [local validation](validation/README.md) for the exact checks. The primitive-recursive bounds and concluding applications are not certified. The extra restricted-constant-alphabet and unspecified-positive-density variants of the product argument are not separately certified.
 
 ## Use and reproduce
 
@@ -20,7 +22,7 @@ lake build
 bash scripts/verify_local.sh
 ```
 
-Import `Equipartitions` for the complete library. `Words.Basic`, `Words.Blocks`, `Words.Rearrangements` and `Words.Frequencies` supply reusable finite-word, substitution and counting machinery; the `HalesJewett` modules provide the insensitivity interface, independent proof operations, symmetric-group induction, amplification and prescribed-density theorem. All proofs are universe-polymorphic at the public theorem interfaces. The induction over finite alphabets takes place in universe zero and is transported by finite-type equivalences.
+Import `Equipartitions` for the complete library. `Words.Basic`, `Words.Blocks`, `Words.Rearrangements` and `Words.Frequencies` supply reusable finite-word, substitution and counting machinery; the `HalesJewett` modules provide the insensitivity interface, independent proof operations, symmetric-group induction, amplification and prescribed-density theorem. The Hales–Jewett theorem is universe-polymorphic; the partition API uses finite ordinals and small finite palettes. The induction over finite alphabets takes place in universe zero and is transported by finite-type equivalences.
 
 - [Statement crosswalk](docs/wiki/Formalised-statements.md)
 - [Mathematical representations](docs/wiki/Mathematical-representations.md)
