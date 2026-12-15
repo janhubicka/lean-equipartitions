@@ -45,3 +45,6 @@ inventory checked 385 available project declarations; 81 private constants
 were not available for direct inspection. The allowed axioms are propext,
 Classical.choice, and Quot.sound. See the accompanying logs and source
 hashes. The kernel replay uses Lean's own kernel.
+
+The subsequent fresh replay of the complete library closure also passed;
+see kernel-replay.log. The proof source is identical to 084cfa0ff4cbff013946aa2cf5f6f87f9e857e58.
