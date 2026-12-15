@@ -1,0 +1,944 @@
+Equipartitions.Words.Basic	Equipartitions.VariableWord.isVariable.match_1	
+Equipartitions.HalesJewett.Involution	Equipartitions.involution_insensitive	propext,Classical.choice,Quot.sound
+Equipartitions.Dual	_private.Equipartitions.Dual.0.Equipartitions.Dual.levels._proof_1_1	propext,Quot.sound
+Equipartitions.Words.Blocks	_private.Equipartitions.Words.Blocks.0.Equipartitions.VariableWord.isVariable.match_1.splitter	
+Equipartitions.Quantitative.RankedPositive	_private.Equipartitions.Quantitative.RankedPositive.0.Equipartitions.scale_perm._proof_1_2	propext,Quot.sound
+Equipartitions.Quantitative.Composition	_private.Equipartitions.Quantitative.Composition.0.Equipartitions.TaggedAt.compose._sparseCasesOn_1_2.else_eq	propext
+Equipartitions.Quantitative.Expressions	Equipartitions.HasLengthExpr.join	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.Majorants	Equipartitions.binaryTaggedBudget	propext
+Equipartitions.Quantitative.ClassicalHJ	_private.Equipartitions.Quantitative.ClassicalHJ.0.Equipartitions.classicalHJ_bounded._proof_1_1	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.Tagged	_private.Equipartitions.Quantitative.Tagged.0.Equipartitions.TaggedAt.extend.match_1_1.eq_2	
+Equipartitions.Quantitative.Uniform	Equipartitions.regularRank	propext
+Equipartitions.WeightedProfiles	_private.Equipartitions.WeightedProfiles.0.Equipartitions.twoProfiles_via_weighted._proof_1_1	propext,Classical.choice,Quot.sound
+Equipartitions.Dual	_private.Equipartitions.Dual.0.Equipartitions.Dual.select._proof_1_2	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.Operations	Equipartitions.TaggedAt.join	propext,Classical.choice,Quot.sound
+Equipartitions.Words.Blocks	Equipartitions.VariableWord.density.eq_1	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.ArithmeticLayers	Equipartitions.ArithmeticLayer.below.pair	propext
+Equipartitions.Words.Basic	Equipartitions.count.true_count	propext,Classical.choice,Quot.sound
+Equipartitions.HalesJewett.Amplification	Equipartitions.Insensitive.orbit_density_gt	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.RankedPositive	Equipartitions.rankBudget.eq_2	propext
+Equipartitions.Quantitative.RankedPositive	_private.Equipartitions.Quantitative.RankedPositive.0.Equipartitions.scale_perm._proof_1_1	propext,Quot.sound
+Equipartitions.Quantitative.Expressions	Equipartitions.LengthExpr.expand.injEq	propext
+Equipartitions.Profiles	Equipartitions.Uniform.reflect	propext,Classical.choice,Quot.sound
+Equipartitions.HalesJewett.Actions	Equipartitions.insensitive_union	propext,Classical.choice,Quot.sound
+Equipartitions.Bounds	Equipartitions.amplification_loss_le	propext,Classical.choice,Quot.sound
+Equipartitions.HalesJewett.Positive	Equipartitions.regular_good	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.RankedPositive	_private.Equipartitions.Quantitative.RankedPositive.0.Equipartitions.ranked_coordinate_step._proof_1_5	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.Expressions	Equipartitions.LengthExpr.recOn	
+Equipartitions.Quantitative.Expressions	Equipartitions.LengthExpr.compose.noConfusion	
+Equipartitions.HalesJewett.Statements	Equipartitions.PrescribedDensity	propext,Classical.choice,Quot.sound
+Equipartitions.Words.Blocks	_private.Equipartitions.Words.Blocks.0.Equipartitions.VariableWord.density_blocks._simp_1_1	propext
+Equipartitions.Quantitative.ClassicalHJ	Equipartitions.classicalHJStep	propext
+Equipartitions.Dual	Equipartitions.Dual.cat	propext,Quot.sound
+Equipartitions.Quantitative.Ranked	_private.Equipartitions.Quantitative.Ranked.0.Equipartitions.RankedExpr.extend._proof_1_7	propext,Classical.choice,Quot.sound
+Equipartitions.Words.Rearrangements	Equipartitions.wordAction	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.Expressions	Equipartitions.instReprLengthExpr.repr._unsafe_rec	
+Equipartitions.Words.Frequencies	Equipartitions.eval_symmetrize	propext,Quot.sound
+Equipartitions.Words.Basic	Equipartitions.VariableWord.symbolCount	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.Prescribed	Equipartitions.prescribedDensity_fixedAction_primrec	propext,Classical.choice,Quot.sound
+Equipartitions.Words.Basic	Equipartitions.VariableWord.symbolCount_reindex	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.RankedActions	Equipartitions.ranked_union	propext,Classical.choice,Quot.sound
+Equipartitions.Words.Blocks	_private.Equipartitions.Words.Blocks.0.Equipartitions.VariableWord.density_blocks._simp_1_3	propext
+Equipartitions.Quantitative.Expressions	Equipartitions.LengthExpr.cost._unsafe_rec	
+Equipartitions.Quantitative.ClassicalHJ	_private.Equipartitions.Quantitative.ClassicalHJ.0.Equipartitions.cat	propext,Quot.sound
+Equipartitions.Quantitative.ClassicalHJ	Equipartitions.primrec_classicalHJStep	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.FiniteRamsey	_private.Equipartitions.Quantitative.FiniteRamsey.0.Equipartitions.finite_pigeonhole._proof_1_1	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.ArithmeticLayers	Equipartitions.ArithmeticLayer.below.iterate	propext
+Equipartitions.Quantitative.RankedPositive	_private.Equipartitions.Quantitative.RankedPositive.0.Equipartitions.scale_pow._proof_1_1	propext,Quot.sound
+Equipartitions.Quantitative.Expressions	Equipartitions.HasLengthExpr.compose_quotient	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.Expressions	Equipartitions.LengthExpr.eval._sunfold	propext
+Equipartitions.Quantitative.Ranked	Equipartitions.LengthExpr.rank.eq_def	
+Equipartitions.Quantitative.Operations	Equipartitions.color_tuple_congr	propext,Classical.choice,Quot.sound
+Equipartitions.WeightedProfiles	_private.Equipartitions.WeightedProfiles.0.Equipartitions.weightedProfiles._proof_1_3	propext,Classical.choice,Quot.sound
+Equipartitions.HalesJewett.Positive	Equipartitions.twoBlockPermutation	propext,Quot.sound
+Equipartitions.HalesJewett.CharacterDensity	Equipartitions.prescribedCharacterDensity	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.ArithmeticLayers	Equipartitions.ArithmeticLayer.max	propext
+Equipartitions.Quantitative.Ranked	_private.Equipartitions.Quantitative.Ranked.0.Equipartitions.RankedExpr.join._proof_1_7	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.ArithmeticLayers	Equipartitions.ArithmeticLayer.natMax	
+Equipartitions.Quantitative.ArithmeticLayers	Equipartitions.ArithmeticLayer.snd	
+Equipartitions.Words.Basic	Equipartitions.count.le_card	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.ClassicalHJ	_private.Equipartitions.Quantitative.ClassicalHJ.0.Equipartitions.classicalHJBudget.match_1.eq_2	
+Equipartitions.Quantitative.DualRamsey	Equipartitions.Dual.layer_dualBudget	propext,Quot.sound
+Equipartitions.Quantitative.FiniteRamsey	_private.Equipartitions.Quantitative.FiniteRamsey.0.Equipartitions.end_step._proof_1_2	propext,Classical.choice,Quot.sound
+Equipartitions.Words.Blocks	Equipartitions.VariableWord.density_blocks	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.Actions	Equipartitions.lengthExpr_involution	propext,Classical.choice,Quot.sound
+Equipartitions.HalesJewett.Actions	Equipartitions.insensitive_bot	propext,Classical.choice,Quot.sound
+Equipartitions.HalesJewett.Involution	Equipartitions.involutionRel._proof_3	
+Equipartitions.Quantitative.Evaluation	Equipartitions.binaryTaggedBudget_mono	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.Expressions	Equipartitions.LengthExpr.below	
+Equipartitions.HalesJewett.Products	Equipartitions.OneWordInsensitive.products_colors	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.Expressions	Equipartitions.LengthExpr.binary.sizeOf_spec	
+Equipartitions.Dual	Equipartitions.FiniteDualRamsey	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.ArithmeticLayers	Equipartitions.ArithmeticLayer.recOn	propext
+Equipartitions.Quantitative.FiniteRamsey	_private.Equipartitions.Quantitative.FiniteRamsey.0.Equipartitions.end_sequence._proof_1_2	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.ClassicalHJ	_private.Equipartitions.Quantitative.ClassicalHJ.0.Equipartitions.classicalHJBudget.match_1.splitter	
+Equipartitions.HalesJewett.CharacterDensity	_private.Equipartitions.HalesJewett.CharacterDensity.0.Equipartitions.prescribedRationalCharacterDensity._proof_1_1	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.Tagged	Equipartitions.TaggedAt	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.Expressions	Equipartitions.LengthExpr.eval._unsafe_rec	propext
+Equipartitions.Quantitative.ClassicalHJ	_private.Equipartitions.Quantitative.ClassicalHJ.0.Equipartitions.threshold_line._proof_1_3	propext,Classical.choice,Quot.sound
+Equipartitions.WeightedProfiles	Equipartitions.weightedContent.eq_1	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.Tagged	Equipartitions.taggedAt_zero	propext,Classical.choice,Quot.sound
+Equipartitions.HalesJewett.Involution	Equipartitions.involutionFamily.eq_1	
+Equipartitions.Quantitative.Composition	_private.Equipartitions.Quantitative.Composition.0.Equipartitions.TaggedAt.compose.match_1_1.splitter	propext
+Equipartitions.HalesJewett.Products	Equipartitions.OneWordInsensitive.colors	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.Tagged	_private.Equipartitions.Quantitative.Tagged.0.Equipartitions.TaggedAt.extend.match_1_1	
+Equipartitions.Quantitative.Expressions	Equipartitions.LengthExpr.compose.inj	
+Equipartitions.Quantitative.FiniteRamsey	_private.Equipartitions.Quantitative.FiniteRamsey.0.Equipartitions.finiteRamsey_bounded._proof_1_4	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.Expressions	Equipartitions.LengthExpr.expand.inj	
+Equipartitions.HalesJewett.Actions	_private.Equipartitions.HalesJewett.Actions.0.Equipartitions.insensitive_bot._proof_1_1	propext,Quot.sound
+Equipartitions.Quantitative.Actions	Equipartitions.HasLengthExpr.product	propext,Classical.choice,Quot.sound
+Equipartitions.WeightedProfiles	_private.Equipartitions.WeightedProfiles.0.Equipartitions.weighted_rigid_prefix._proof_1_1	propext,Quot.sound
+Equipartitions.Quantitative.ArithmeticLayers	Equipartitions.ArithmeticLayer.fst	
+Equipartitions.WeightedProfiles	_private.Equipartitions.WeightedProfiles.0.Equipartitions.weightedProfiles_at._proof_1_2	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.Ranked	Equipartitions.RankedExpr.forget	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.Ranked	Equipartitions.RankedExpr.extend_via	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.RankedPositive	_private.Equipartitions.Quantitative.RankedPositive.0.Equipartitions.ranked_coordinate_and_symmetric._proof_1_1	propext,Quot.sound
+Equipartitions.Quantitative.DualRamsey	Equipartitions.Dual.firstIndex	propext,Classical.choice,Quot.sound
+Equipartitions.HalesJewett.PrescribedDensity	_private.Equipartitions.HalesJewett.PrescribedDensity.0.Equipartitions.fill_counts._proof_1_1	propext,Classical.choice,Quot.sound
+Equipartitions.Words.Basic	Equipartitions.VariableWord.instDecidableIsVariable._proof_3	
+Equipartitions.Quantitative.ClassicalHJ	_private.Equipartitions.Quantitative.ClassicalHJ.0.Equipartitions.classicalHJBudget_palette_mono._proof_1_2	propext,Quot.sound
+Equipartitions.HalesJewett.Composition	Equipartitions.composeBlock	
+Equipartitions.Quantitative.Evaluation	Equipartitions.innerBudget.eq_1	propext
+Equipartitions.Quantitative.Expressions	Equipartitions.LengthExpr.brecOn.eq	
+Equipartitions.HalesJewett.Amplification	Equipartitions.Insensitive.amplify	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.Prescribed	Equipartitions.fixedActionBudget	propext
+Equipartitions.Quantitative.Tagged	Equipartitions.TaggedAt.relabel	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.Expressions	Equipartitions.LengthExpr.binary	
+Equipartitions.Quantitative.ArithmeticLayers	Equipartitions.ArithmeticLayer.pair	
+Equipartitions.Quantitative.Evaluation	_private.Equipartitions.Quantitative.Evaluation.0.Equipartitions.evaluationStep_mul._proof_1_1	propext,Quot.sound
+Equipartitions.Quantitative.Evaluation	_private.Equipartitions.Quantitative.Evaluation.0.Equipartitions.LengthExpr.eval.match_1.eq_1	
+Equipartitions.Quantitative.DualFusion	Equipartitions.Dual.layer_firstsBudget	propext,Quot.sound
+Equipartitions.Bounds	Equipartitions.products_bounded	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.RankedPositive	Equipartitions.ranked_regular_good	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.Evaluation	_private.Equipartitions.Quantitative.Evaluation.0.Equipartitions.LengthExpr.parameter_le_rank._proof_1_7	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.Evaluation	_private.Equipartitions.Quantitative.Evaluation.0.Equipartitions.LengthExpr.cost.match_1.eq_2	
+Equipartitions.Words.Basic	_private.Equipartitions.Words.Basic.0.Equipartitions.count.le_card._proof_1_1	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.Expressions	Equipartitions.LengthExpr.noConfusion	
+Equipartitions.HalesJewett.Actions	Equipartitions.Insensitive.transfer	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.Expressions	Equipartitions.LengthExpr	
+Equipartitions.Partite	Equipartitions.partite	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.FiniteRamsey	_private.Equipartitions.Quantitative.FiniteRamsey.0.Equipartitions.end_sequence	propext,Classical.choice,Quot.sound
+Equipartitions.Bounds	Equipartitions.productBudget	propext
+Equipartitions.Quantitative.DualFusion	Equipartitions.Dual.firstsBudget	propext
+Equipartitions.Quantitative.FiniteRamsey	_private.Equipartitions.Quantitative.FiniteRamsey.0.Equipartitions.finiteRamsey_bounded._proof_1_9	propext,Classical.choice,Quot.sound
+Equipartitions.Bounds	_private.Equipartitions.Bounds.0.Equipartitions.weightedProfiles_from_density._proof_1_1	propext,Classical.choice,Quot.sound
+Equipartitions.HalesJewett.CharacterDensity	_private.Equipartitions.HalesJewett.CharacterDensity.0.Equipartitions.prescribedCharacterDensity._simp_1_11	propext
+Equipartitions.Words.Basic	Equipartitions.count.const_prod	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.RankedPositive	_private.Equipartitions.Quantitative.RankedPositive.0.Equipartitions.scale_word._proof_1_2	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.Evaluation	_private.Equipartitions.Quantitative.Evaluation.0.Equipartitions.LengthExpr.eval.match_1.eq_3	
+Equipartitions.Profiles	_private.Equipartitions.Profiles.0.Equipartitions.complete_rows._simp_1_2	propext,Quot.sound
+Equipartitions.Quantitative.Majorants	Equipartitions.tagged_products_bounded	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.RankedPositive	Equipartitions.rankBudget._f	propext
+Equipartitions.Quantitative.PartitionStatements	_private.Equipartitions.Quantitative.PartitionStatements.0.Equipartitions.twoProfiles_bounded._proof_1_1	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.Ranked	_private.Equipartitions.Quantitative.Ranked.0.Equipartitions.LengthExpr.rank.match_1.eq_5	
+Equipartitions.Quantitative.Tagged	Equipartitions.taggedEval	
+Equipartitions.Quantitative.RankedActions	_private.Equipartitions.Quantitative.RankedActions.0.Equipartitions.ranked_finset_sup._proof_1_1	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.RankedPositive	Equipartitions.RankedCoordinateGood	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.ArithmeticLayers	Equipartitions.ArithmeticLayer.below.natMul	propext
+Equipartitions.HalesJewett.CharacterDensity	_private.Equipartitions.HalesJewett.CharacterDensity.0.Equipartitions.prescribedCharacterDensity._simp_1_12	propext
+Equipartitions.Quantitative.PartitionBounds	_private.Equipartitions.Quantitative.PartitionBounds.0.Equipartitions.weightedProfiles_bounded._proof_1_4	propext,Classical.choice,Quot.sound
+Equipartitions.Words.Basic	Equipartitions.VariableWord.variableCount_reindex	propext,Classical.choice,Quot.sound
+Equipartitions.HalesJewett.Involution	_private.Equipartitions.HalesJewett.Involution.0.Equipartitions.binary_disagreement._simp_1_1	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.ArithmeticLayers	Equipartitions.ArithmeticLayer.below.natMax	propext
+Equipartitions.Words.Basic	Equipartitions.VariableWord.eval_reindex	
+Equipartitions.Quantitative.Evaluation	_private.Equipartitions.Quantitative.Evaluation.0.Equipartitions.LengthExpr.parameter_le_rank._proof_1_8	propext,Classical.choice,Quot.sound
+Equipartitions.HalesJewett.Composition	_private.Equipartitions.HalesJewett.Composition.0.Equipartitions.composeBlock.match_1.eq_1	
+Equipartitions.HalesJewett.Actions	Equipartitions.selectedRel_iff	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.RankedPositive	_private.Equipartitions.Quantitative.RankedPositive.0.Equipartitions.rank_transfer_le._proof_1_1	propext,Quot.sound
+Equipartitions.Quantitative.ArithmeticLayers	Equipartitions.ArithmeticLayer.comp	
+Equipartitions.Quantitative.RankedPositive	Equipartitions.rankIncrement	propext
+Equipartitions.Words.Blocks	Equipartitions.VariableWord.isVariable.eq_1	
+Equipartitions.Quantitative.ArithmeticLayers	Equipartitions.ArithmeticLayer.below.snd	propext
+Equipartitions.HalesJewett.Amplification	Equipartitions.amplifyLetter_eval	propext,Quot.sound
+Equipartitions.Quantitative.Actions	Equipartitions.HasLengthExpr.transfer	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.Majorants	Equipartitions.primrec_extensionBudget	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.ClassicalHJ	Equipartitions.classicalHJ_bounded	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.Amplification	Equipartitions.exists_variable_of_density_pos	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.FiniteRamsey	Equipartitions.layer_ramseyBudget	propext
+Equipartitions.Words.Blocks	_private.Equipartitions.Words.Blocks.0.Equipartitions.VariableWord.density_blocks._simp_1_7	propext
+Equipartitions.Words.Rearrangements	Equipartitions.count_eq_sum	propext,Classical.choice,Quot.sound
+Equipartitions.HalesJewett.Positive	Equipartitions.CoordinateGood	propext,Classical.choice,Quot.sound
+Equipartitions.Profiles	Equipartitions.homogeneous	propext,Classical.choice,Quot.sound
+Equipartitions.WeightedProfiles	Equipartitions.weightedProfiles	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.Majorants	Equipartitions.extensionBudget	propext
+Equipartitions.WeightedProfiles	Equipartitions.weightedContent	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.ArithmeticLayers	Equipartitions.ArithmeticLayer.below.rec	propext
+Equipartitions.HalesJewett.Positive	_private.Equipartitions.HalesJewett.Positive.0.Equipartitions.splitWord_density._proof_1_2	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.ClassicalHJ	Equipartitions.classicalHJBudget_pos	propext,Classical.choice,Quot.sound
+Equipartitions.Partite	_private.Equipartitions.Partite.0.Equipartitions.partiteFin._proof_1_3	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.Operations	_private.Equipartitions.Quantitative.Operations.0.Equipartitions.taggedBound_constant_name._proof_1_1	propext,Quot.sound
+Equipartitions.Quantitative.ArithmeticLayers	Equipartitions.ArithmeticLayer.natPow	propext
+Equipartitions.Quantitative.Composition	_private.Equipartitions.Quantitative.Composition.0.Equipartitions.TaggedAt.compose._sparseCasesOn_1_1	propext
+Equipartitions.HalesJewett.Positive	Equipartitions.regularGood_of_subsingleton	propext,Classical.choice,Quot.sound
+Equipartitions.Dual	_private.Equipartitions.Dual.0.Equipartitions.finiteDualRamsey._proof_1_3	propext,Quot.sound
+Equipartitions.HalesJewett.CharacterDensity	_private.Equipartitions.HalesJewett.CharacterDensity.0.Equipartitions.clearPositiveDenominator	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.FiniteRamsey	_private.Equipartitions.Quantitative.FiniteRamsey.0.Equipartitions.end_step._proof_1_1	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.Evaluation	_private.Equipartitions.Quantitative.Evaluation.0.Equipartitions.LengthExpr.cost.match_1.splitter	
+Equipartitions.Words.Frequencies	Equipartitions.actSymbol_mul	propext,Quot.sound
+Equipartitions.Quantitative.Expressions	Equipartitions.LengthExpr.parameter._unsafe_rec	
+Equipartitions.Words.Frequencies	Equipartitions.sum_variable_counts	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.ClassicalHJ	Equipartitions.classicalHJBudget._f	propext
+Equipartitions.Quantitative.PartitionBounds	Equipartitions.weightedProfiles_bounded	propext,Classical.choice,Quot.sound
+Equipartitions.HalesJewett.Actions	Equipartitions.Insensitive.transfer_class	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.Uniform	Equipartitions.primrec_rankBudget	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.DualFusion	Equipartitions.Dual.primrec_firstsStep	propext,Classical.choice,Quot.sound
+Equipartitions.Bounds	Equipartitions.tail_palette_card	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.ArithmeticLayers	Equipartitions.ArithmeticLayer.add	propext
+Equipartitions.Quantitative.Composition	_private.Equipartitions.Quantitative.Composition.0.Equipartitions.TaggedAt.compose.match_1_1.eq_1	propext
+Equipartitions.Quantitative.FiniteRamsey	Equipartitions.finiteRamsey_bounded	propext,Classical.choice,Quot.sound
+Equipartitions.Words.Basic	Equipartitions.VariableWord.isVariable	
+Equipartitions.Quantitative.Majorants	Equipartitions.innerBudget_cards	propext,Classical.choice,Quot.sound
+Equipartitions.HalesJewett.Amplification	Equipartitions.amplifyLetter	
+Equipartitions.Quantitative.DualFusion	Equipartitions.Dual.firstsStep	propext
+Equipartitions.Quantitative.RankedActions	Equipartitions.RankedExpr.product	propext,Classical.choice,Quot.sound
+Equipartitions.WeightedProfiles	_private.Equipartitions.WeightedProfiles.0.Equipartitions.weightedFusion._proof_1_3	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.Expressions	Equipartitions.LengthExpr.parameter	
+Equipartitions.WeightedProfiles	_private.Equipartitions.WeightedProfiles.0.Equipartitions.finiteDualFusion._proof_1_4	propext,Quot.sound
+Equipartitions.HalesJewett.Composition	Equipartitions.Insensitive.compose	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.Expressions	Equipartitions.HasLengthExpr.expand	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.Expressions	Equipartitions.LengthExpr.compose	
+Equipartitions.WeightedProfiles	_private.Equipartitions.WeightedProfiles.0.Equipartitions.weightedWords._proof_1_5	propext,Classical.choice,Quot.sound
+Equipartitions.HalesJewett.Positive	Equipartitions.symmetric_step	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.Majorants	_private.Equipartitions.Quantitative.Majorants.0.Equipartitions.tagged_products_bounded._proof_1_1	propext,Classical.choice,Quot.sound
+Equipartitions.HalesJewett.CharacterDensity	Equipartitions.prescribedRationalCharacterDensity	propext,Classical.choice,Quot.sound
+Equipartitions.WeightedProfiles	_private.Equipartitions.WeightedProfiles.0.Equipartitions.weightedFusion._proof_1_5	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.DualRamsey	Equipartitions.Dual.firstIndex_spec	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.Evaluation	_private.Equipartitions.Quantitative.Evaluation.0.Equipartitions.LengthExpr.eval.match_1.eq_2	
+Equipartitions.Profiles	_private.Equipartitions.Profiles.0.Equipartitions.rigid_prefix._proof_1_1	propext,Quot.sound
+Equipartitions.Quantitative.FiniteRamsey	_private.Equipartitions.Quantitative.FiniteRamsey.0.Equipartitions.ramseyStep_self._proof_1_1	propext,Quot.sound
+Equipartitions.Quantitative.Expressions	Equipartitions.LengthExpr._sizeOf_inst	
+Equipartitions.Words.Frequencies	Equipartitions.actSymbol.eq_1	
+Equipartitions.Words.Basic	Equipartitions.VariableWord.instDecidableIsVariable._proof_4	
+Equipartitions.HalesJewett.Composition	Equipartitions.OneWordInsensitive.mono_family	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.Transfer	Equipartitions.primrec_orbitBudget	propext,Classical.choice,Quot.sound
+Equipartitions.Partite	Equipartitions.content_total	propext,Classical.choice,Quot.sound
+Equipartitions.HalesJewett.Positive	Equipartitions.optionPermHom	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.ClassicalHJ	_private.Equipartitions.Quantitative.ClassicalHJ.0.Equipartitions.classicalStep_self._proof_1_1	propext,Quot.sound
+Equipartitions.HalesJewett.Composition	_private.Equipartitions.HalesJewett.Composition.0.Equipartitions.insensitive_of_constant_name._proof_1_1	propext,Quot.sound
+Equipartitions.HalesJewett.PrescribedDensity	_private.Equipartitions.HalesJewett.PrescribedDensity.0.Equipartitions.VariableWord.isVariable.match_1.eq_2	
+Equipartitions.Quantitative.Expressions	Equipartitions.HasLengthExpr.relabel	propext,Classical.choice,Quot.sound
+Equipartitions.Words.Blocks	_private.Equipartitions.Words.Blocks.0.Equipartitions.VariableWord.density_blocks._simp_1_6	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.PartitionStatements	Equipartitions.homogeneous_bounded	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.RankedPositive	Equipartitions.rankBudget.eq_def	propext
+Equipartitions.Bounds	_private.Equipartitions.Bounds.0.Equipartitions.products_bounded._proof_1_1	propext,Classical.choice,Quot.sound
+Equipartitions.HalesJewett.PrescribedDensity	Equipartitions.prescribed_at	propext,Classical.choice,Quot.sound
+Equipartitions.Words.Rearrangements	_private.Equipartitions.Words.Rearrangements.0.Equipartitions.word_orbit_iff.match_1_3	Quot.sound
+Equipartitions.Quantitative.Evaluation	Equipartitions.evaluationStep_mono	propext,Classical.choice,Quot.sound
+Equipartitions.HalesJewett.Positive	Equipartitions.RegularGood	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.ClassicalHJ	_private.Equipartitions.Quantitative.ClassicalHJ.0.Equipartitions.classicalStep_mono._proof_1_2	propext,Quot.sound
+Equipartitions.Quantitative.RankedPositive	Equipartitions.rankBudget._unsafe_rec	propext
+Equipartitions.Words.Frequencies	Equipartitions.constant_frequency	propext,Classical.choice,Quot.sound
+Equipartitions.Partite	_private.Equipartitions.Partite.0.Equipartitions.readAt_uniform._simp_1_1	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.DualFusion	Equipartitions.Dual.firsts_bounded	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.ArithmeticLayers	Equipartitions.ArithmeticLayer.natConst	
+Equipartitions.Bounds	Equipartitions.primrec_amplification_steps	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.DualFusion	Equipartitions.Dual.SameFirsts	
+Equipartitions.Quantitative.PartitionBounds	_private.Equipartitions.Quantitative.PartitionBounds.0.Equipartitions.rankBudget_mono._proof_1_1	propext,Quot.sound
+Equipartitions.Quantitative.PartitionBounds	_private.Equipartitions.Quantitative.PartitionBounds.0.Equipartitions.weightedProfiles_bounded._proof_1_1	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.ClassicalHJ	Equipartitions.classicalHJBudget.eq_def	propext
+Equipartitions.Quantitative.Uniform	_private.Equipartitions.Quantitative.Uniform.0.Equipartitions.RankedExpr.amplify_iterate._proof_1_1	propext,Classical.choice,Quot.sound
+Equipartitions.HalesJewett.Composition	Equipartitions.OneWordInsensitive.extend	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.Transfer	Equipartitions.TaggedBound.transfer	propext,Classical.choice,Quot.sound
+Equipartitions.Words.Frequencies	Equipartitions.symmetrize_constants	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.ArithmeticLayers	Equipartitions.ArithmeticLayer.below.paramRec	propext
+Equipartitions.Quantitative.Evaluation	_private.Equipartitions.Quantitative.Evaluation.0.Equipartitions.evaluationStep_binary._proof_1_1	propext,Quot.sound
+Equipartitions.Quantitative.Evaluation	Equipartitions.LengthExpr.parameter.eq_4	
+Equipartitions.HalesJewett.Products	_private.Equipartitions.HalesJewett.Products.0.Equipartitions.OneWordInsensitive.products_colors._proof_1_1	propext,Quot.sound
+Equipartitions.WeightedProfiles	Equipartitions.finiteDualFusion	propext,Classical.choice,Quot.sound
+Equipartitions.WeightedProfiles	_private.Equipartitions.WeightedProfiles.0.Equipartitions.weightedProfiles_at._proof_1_4	propext,Classical.choice,Quot.sound
+Equipartitions.Dual	_private.Equipartitions.Dual.0.Equipartitions.finiteDualRamsey._proof_1_2	propext,Quot.sound
+Equipartitions.Dual	_private.Equipartitions.Dual.0.Equipartitions.finiteDualRamsey._proof_1_1	propext,Quot.sound
+Equipartitions.Bounds	Equipartitions.rat_den_mul_le	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.Positive	Equipartitions.regular_primrec_tagged_bound	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.Expressions	Equipartitions.LengthExpr.casesOn	
+Equipartitions.Quantitative.RankedPositive	_private.Equipartitions.Quantitative.RankedPositive.0.Equipartitions.scale_pair._proof_1_1	propext,Classical.choice,Quot.sound
+Equipartitions.HalesJewett.Positive	Equipartitions.splitWord_density	propext,Classical.choice,Quot.sound
+Equipartitions.HalesJewett.Positive	_private.Equipartitions.HalesJewett.Positive.0.Equipartitions.split_factor._proof_1_4	propext,Classical.choice,Quot.sound
+Equipartitions.HalesJewett.Positive	Equipartitions.split_factor	propext,Classical.choice,Quot.sound
+Equipartitions.Words.Blocks	_private.Equipartitions.Words.Blocks.0.Equipartitions.VariableWord.isVariable.match_1.eq_1	
+Equipartitions.Words.Basic	Equipartitions.VariableWord	
+Equipartitions.Quantitative.RankedPositive	_private.Equipartitions.Quantitative.RankedPositive.0.Equipartitions.ranked_coordinate_step._proof_1_1	propext,Classical.choice,Quot.sound
+Equipartitions.Words.Basic	Equipartitions.VariableWord.instDecidableIsVariable	
+Equipartitions.Bounds	Equipartitions.binary_products_bounded	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.ArithmeticLayers	Equipartitions.ArithmeticLayer.mul	propext
+Equipartitions.Quantitative.Operations	Equipartitions.TaggedBound.join	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.PartitionBounds	_private.Equipartitions.Quantitative.PartitionBounds.0.Equipartitions.rankTransfer_self._proof_1_2	propext,Quot.sound
+Equipartitions.Quantitative.Uniform	Equipartitions.prescribedDensity_uniform_bounded	propext,Classical.choice,Quot.sound
+Equipartitions.HalesJewett.PrescribedDensity	_private.Equipartitions.HalesJewett.PrescribedDensity.0.Equipartitions.fill_counts._proof_1_2	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.ArithmeticLayers	Equipartitions.ArithmeticLayer.below.natConst	propext
+Equipartitions.HalesJewett.Actions	Equipartitions.insensitive_selected_union	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.PartitionBounds	Equipartitions.regularRank_mono	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.Evaluation	Equipartitions.evaluationStep_extension	propext,Quot.sound
+Equipartitions.HalesJewett.PrescribedDensity	Equipartitions.fill_counts	propext,Classical.choice,Quot.sound
+Equipartitions.Words.Basic	Equipartitions.VariableWord.isVariable_inr._simp_1	propext
+Equipartitions.Quantitative.Tagged	_private.Equipartitions.Quantitative.Tagged.0.Equipartitions.taggedEval.match_1.eq_1	
+Equipartitions.Quantitative.ArithmeticLayers	Equipartitions.ArithmeticLayer.below.natPred	propext
+Equipartitions.Quantitative.Evaluation	Equipartitions.rankedBudget_mono	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.Ranked	_private.Equipartitions.Quantitative.Ranked.0.Equipartitions.RankedExpr.compose._proof_1_7	propext,Classical.choice,Quot.sound
+Equipartitions.HalesJewett.CharacterDensity	_private.Equipartitions.HalesJewett.CharacterDensity.0.Equipartitions.prescribedCharacterDensity._simp_1_15	propext
+Equipartitions.WeightedProfiles	_private.Equipartitions.WeightedProfiles.0.Equipartitions.weightedWords._proof_1_4	propext,Classical.choice,Quot.sound
+Equipartitions.Words.Basic	Equipartitions.VariableWord.density_repeat_right	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.Prescribed	Equipartitions.primrec_fixedActionBudget	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.Transfer	Equipartitions.taggedBound_finset_sup	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.Tagged	Equipartitions.taggedEval.eq_1	
+Equipartitions.Partite	Equipartitions.readAt.eq_1	Quot.sound
+Equipartitions.Quantitative.Expressions	Equipartitions.HasLengthExpr.mono_family	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.Evaluation	_private.Equipartitions.Quantitative.Evaluation.0.Equipartitions.LengthExpr.cost.match_1.eq_3	
+Equipartitions.Quantitative.PartitionStatements	_private.Equipartitions.Quantitative.PartitionStatements.0.Equipartitions.ramseyStep_mono	propext
+Equipartitions.WeightedProfiles	_private.Equipartitions.WeightedProfiles.0.Equipartitions.weightedProfiles._proof_1_4	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.DualFusion	Equipartitions.Dual.primrec_firstsBudget	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.Expressions	Equipartitions.LengthExpr.one.elim	
+Equipartitions.Quantitative.Tagged	Equipartitions.TaggedAt.extend	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.Expressions	Equipartitions.LengthExpr.extend	
+Equipartitions.Quantitative.Ranked	Equipartitions.LengthExpr.rank._f	
+Equipartitions.Quantitative.ClassicalHJ	_private.Equipartitions.Quantitative.ClassicalHJ.0.Equipartitions.classicalHJBudget.match_1.eq_1	
+Equipartitions.WeightedProfiles	Equipartitions.twoProfiles_via_weighted	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.ArithmeticLayers	Equipartitions.ArithmeticLayer.recursion	
+Equipartitions.Quantitative.Composition	_private.Equipartitions.Quantitative.Composition.0.Equipartitions.TaggedAt.compose.match_1_1	propext
+Equipartitions.Words.Blocks	_private.Equipartitions.Words.Blocks.0.Equipartitions.VariableWord.density_blocks._simp_1_5	propext
+Equipartitions.Quantitative.ArithmeticLayers	Equipartitions.layer_rankStep	propext
+Equipartitions.Bounds	Equipartitions.reciprocal_den_le	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.DualFusion	Equipartitions.Dual.SameFirsts.prefix	propext
+Equipartitions.Words.Basic	Equipartitions.count.prod_const	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.Ranked	Equipartitions.RankedExpr	propext,Classical.choice,Quot.sound
+Equipartitions.Words.Basic	Equipartitions.VariableWord.isVariable_inr	
+Equipartitions.Quantitative.Ranked	Equipartitions.RankedExpr.compose	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.RankedPositive	_private.Equipartitions.Quantitative.RankedPositive.0.Equipartitions.rankBudget.match_1.eq_1	
+Equipartitions.Words.Frequencies	Equipartitions.variable_frequency	propext,Classical.choice,Quot.sound
+Equipartitions.Dual	_private.Equipartitions.Dual.0.Equipartitions.Dual.append_rigid._proof_1_2	propext,Classical.choice,Quot.sound
+Equipartitions.Bounds	Equipartitions.profile_palette_card	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.DualRamsey	Equipartitions.Dual.firstIndex_zero	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.RankedPositive	Equipartitions.rankStep.eq_1	propext
+Equipartitions.Quantitative.RankedPositive	_private.Equipartitions.Quantitative.RankedPositive.0.Equipartitions.ranked_coordinate_step._proof_1_3	propext,Classical.choice,Quot.sound
+Equipartitions.WeightedProfiles	_private.Equipartitions.WeightedProfiles.0.Equipartitions.weighted_rigid_prefix	propext,Quot.sound
+Equipartitions.Quantitative.Majorants	_private.Equipartitions.Quantitative.Majorants.0.Equipartitions.binary_tagged_bound._proof_1_2	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.Expressions	Equipartitions.LengthExpr.expand.elim	
+Equipartitions.Quantitative.RankedPositive	Equipartitions.ranked_symmetric_step	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.Evaluation	Equipartitions.primrec_rankedBudget	propext,Classical.choice,Quot.sound
+Equipartitions.HalesJewett.Actions	Equipartitions.selectedRel	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.Evaluation	Equipartitions.LengthExpr.parameter_le_rank	propext,Classical.choice,Quot.sound
+Equipartitions.HalesJewett.Positive	_private.Equipartitions.HalesJewett.Positive.0.Equipartitions.split_factor._proof_1_2	propext,Classical.choice,Quot.sound
+Equipartitions.HalesJewett.Amplification	Equipartitions.amplifyLetter.match_1	
+Equipartitions.Quantitative.PartitionBounds	Equipartitions.primrec_weightedBudget	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.Evaluation	Equipartitions.primrec_evaluationStep	propext,Classical.choice,Quot.sound
+Equipartitions.Words.Rearrangements	Equipartitions.word_orbit_iff	propext,Classical.choice,Quot.sound
+Equipartitions.WeightedProfiles	_private.Equipartitions.WeightedProfiles.0.Equipartitions.finiteDualFusion._proof_1_3	propext,Quot.sound
+Equipartitions.Quantitative.Ranked	Equipartitions.LengthExpr.rank.eq_4	
+Equipartitions.Quantitative.RankedPositive	_private.Equipartitions.Quantitative.RankedPositive.0.Equipartitions.rankBudget.match_1.splitter	
+Equipartitions.WeightedProfiles	_private.Equipartitions.WeightedProfiles.0.Equipartitions.weightedWords._proof_1_2	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.FiniteRamsey	_private.Equipartitions.Quantitative.FiniteRamsey.0.Equipartitions.finiteRamsey_bounded._proof_1_2	propext,Classical.choice,Quot.sound
+Equipartitions.HalesJewett.Products	Equipartitions.OneWordInsensitive.insensitive	propext,Classical.choice,Quot.sound
+Equipartitions.Words.Blocks	_private.Equipartitions.Words.Blocks.0.Equipartitions.VariableWord.density_blocks._simp_1_2	propext
+Equipartitions.Quantitative.Evaluation	_private.Equipartitions.Quantitative.Evaluation.0.Equipartitions.evaluationStep_mono._proof_1_2	propext,Quot.sound
+Equipartitions.HalesJewett.PrescribedDensity	_private.Equipartitions.HalesJewett.PrescribedDensity.0.Equipartitions.translated_content._simp_1_2	
+Equipartitions.Profiles	Equipartitions.profiles	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.Expressions	Equipartitions.LengthExpr.extend.inj	
+Equipartitions.Quantitative.ArithmeticLayers	Equipartitions.ArithmeticLayer.succ	propext
+Equipartitions.Quantitative.ClassicalHJ	_private.Equipartitions.Quantitative.ClassicalHJ.0.Equipartitions.classicalHJ_bounded._proof_1_6	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.DualRamsey	Equipartitions.Dual.firstIndex._proof_1	
+Equipartitions.Quantitative.ClassicalHJ	_private.Equipartitions.Quantitative.ClassicalHJ.0.Equipartitions.classicalHJ_bounded._proof_1_5	propext,Classical.choice,Quot.sound
+Equipartitions.Partite	Equipartitions.readAt_uniform	propext,Classical.choice,Quot.sound
+Equipartitions.Words.Frequencies	Equipartitions.symmetrizeEval.eq_1	
+Equipartitions.Quantitative.ClassicalHJ	Equipartitions.layer_classicalHJStep	propext
+Equipartitions.Quantitative.Expressions	Equipartitions.LengthExpr.noConfusionType	
+Equipartitions.Quantitative.DualFusion	Equipartitions.Dual.firsts_canonical	propext,Classical.choice,Quot.sound
+Equipartitions.WeightedProfiles	_private.Equipartitions.WeightedProfiles.0.Equipartitions.weightedFusion._proof_1_2	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.Expressions	Equipartitions.LengthExpr.extend.elim	
+Equipartitions.Words.Frequencies	Equipartitions.VariableWord.symbolCount.eq_1	propext,Classical.choice,Quot.sound
+Equipartitions.HalesJewett.Composition	_private.Equipartitions.HalesJewett.Composition.0.Equipartitions.composeBlock.match_1.eq_2	
+Equipartitions.Quantitative.Composition	_private.Equipartitions.Quantitative.Composition.0.Equipartitions.TaggedAt.compose.match_1_1.eq_2	propext
+Equipartitions.Quantitative.ClassicalHJ	Equipartitions.layer_classicalStep	propext
+Equipartitions.Quantitative.ArithmeticLayers	Equipartitions.layer_evaluationStep	propext
+Equipartitions.Dual	Equipartitions.finiteDualRamsey	propext,Classical.choice,Quot.sound
+Equipartitions.HalesJewett.Amplification	_private.Equipartitions.HalesJewett.Amplification.0.Equipartitions.amplifyLetter.match_1.eq_1	
+Equipartitions.Quantitative.PartitionBounds	_private.Equipartitions.Quantitative.PartitionBounds.0.Equipartitions.weightedProfiles_bounded._proof_1_2	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.Operations	Equipartitions.extensionBudget.eq_1	propext
+Equipartitions.Quantitative.ClassicalHJ	Equipartitions.classicalHJBudget._unsafe_rec	propext
+Equipartitions.Quantitative.DualFusion	Equipartitions.Dual.SameFirsts.range	propext,Quot.sound
+Equipartitions.Quantitative.ClassicalHJ	Equipartitions.classicalStep_mono	propext,Quot.sound
+Equipartitions.HalesJewett.PrescribedDensity	Equipartitions.translated_content	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.Positive	Equipartitions.QuantitativeRegularGood	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.Amplification	_private.Equipartitions.Quantitative.Amplification.0.Equipartitions.TaggedAt.amplify._simp_1_1	propext
+Equipartitions.Quantitative.RankedActions	Equipartitions.ranked_finset_sup	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.Evaluation	_private.Equipartitions.Quantitative.Evaluation.0.Equipartitions.LengthExpr.cost_le_rank._proof_1_8	propext,Quot.sound
+Equipartitions.HalesJewett.PrescribedDensity	_private.Equipartitions.HalesJewett.PrescribedDensity.0.Equipartitions.prescribed_at_exact._proof_1_3	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.Evaluation	Equipartitions.LengthExpr.eval.eq_1	propext
+Equipartitions.Quantitative.Evaluation	Equipartitions.rankedBudget	propext
+Equipartitions.Quantitative.Majorants	_private.Equipartitions.Quantitative.Majorants.0.Equipartitions.tagged_products_bounded._simp_1_4	propext
+Equipartitions.Quantitative.Uniform	Equipartitions.RankedExpr.amplify_iterate	propext,Classical.choice,Quot.sound
+Equipartitions.Profiles	_private.Equipartitions.Profiles.0.Equipartitions.complete_rows	propext,Classical.choice,Quot.sound
+Equipartitions.Words.Basic	Equipartitions.VariableWord.isVariable_inl._simp_1	propext
+Equipartitions.Bounds	_private.Equipartitions.Bounds.0.Equipartitions.products_bounded._proof_1_3	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.ArithmeticLayers	Equipartitions.ArithmeticLayer.iterate	
+Equipartitions.Quantitative.Evaluation	_private.Equipartitions.Quantitative.Evaluation.0.Equipartitions.LengthExpr.cost.match_1.eq_4	
+Equipartitions.Quantitative.Evaluation	_private.Equipartitions.Quantitative.Evaluation.0.Equipartitions.LengthExpr.eval.match_1.splitter	
+Equipartitions.HalesJewett.Amplification	Equipartitions.Insensitive.amplify_iterate	propext,Classical.choice,Quot.sound
+Equipartitions.HalesJewett.CharacterDensity	_private.Equipartitions.HalesJewett.CharacterDensity.0.Equipartitions.prescribedCharacterDensity._simp_1_14	propext,Classical.choice,Quot.sound
+Equipartitions.HalesJewett.Positive	Equipartitions.splitWord.eq_1	propext
+Equipartitions.Quantitative.RankedPositive	_private.Equipartitions.Quantitative.RankedPositive.0.Equipartitions.scale_pow._proof_1_2	propext,Quot.sound
+Equipartitions.Words.Blocks	Equipartitions.VariableWord.density_variables	propext,Classical.choice,Quot.sound
+Equipartitions.HalesJewett.Involution	Equipartitions.involutionFamily	
+Equipartitions.Dual	_private.Equipartitions.Dual.0.Equipartitions.Dual.levels	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.Majorants	Equipartitions.TaggedBound.at	propext,Classical.choice,Quot.sound
+Equipartitions.Words.Basic	Equipartitions.VariableWord.instDecidableIsVariable._proof_2	
+Equipartitions.Quantitative.Ranked	Equipartitions.ranked_binary	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.Tagged	Equipartitions.taggedEval_reindex	
+Equipartitions.Quantitative.Ranked	Equipartitions.LengthExpr.rank._unsafe_rec	
+Equipartitions.HalesJewett.PrescribedDensity	Equipartitions.actionFamily.eq_1	
+Equipartitions.Quantitative.Expressions	Equipartitions.LengthExpr.extend.injEq	propext
+Equipartitions.Words.Basic	Equipartitions.VariableWord.density_reindex	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.Transfer	Equipartitions.unionBudget.eq_1	propext
+Equipartitions.Quantitative.PartitionBounds	_private.Equipartitions.Quantitative.PartitionBounds.0.Equipartitions.weightedProfiles_bounded._proof_1_3	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.Tagged	Equipartitions.taggedAt_one	propext,Classical.choice,Quot.sound
+Equipartitions.Words.Basic	Equipartitions.count.eq_of_iff	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.Evaluation	_private.Equipartitions.Quantitative.Evaluation.0.Equipartitions.evaluationStep_mono._proof_1_1	propext,Quot.sound
+Equipartitions.HalesJewett.Statements	Equipartitions.actionFamily	
+Equipartitions.Quantitative.Expressions	Equipartitions.LengthExpr.parameter._sunfold	
+Equipartitions.Quantitative.Operations	Equipartitions.TaggedBound.extend	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.Expressions	Equipartitions.LengthExpr.primrec_eval	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.Evaluation	Equipartitions.LengthExpr.cost_le_rank	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.ArithmeticLayers	Equipartitions.ArithmeticLayer.lift	
+Equipartitions.Quantitative.Evaluation	Equipartitions.LengthExpr.parameter.eq_2	
+Equipartitions.HalesJewett.PrescribedDensity	_private.Equipartitions.HalesJewett.PrescribedDensity.0.Equipartitions.slack	propext,Classical.choice,Quot.sound
+Equipartitions.WeightedProfiles	Equipartitions.profileCoarsenings_via_weighted	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.Ranked	_private.Equipartitions.Quantitative.Ranked.0.Equipartitions.LengthExpr.rank.match_1.eq_3	
+Equipartitions.Dual	_private.Equipartitions.Dual.0.Equipartitions.Dual.drop_old	propext,Classical.choice,Quot.sound
+Equipartitions.Profiles	_private.Equipartitions.Profiles.0.Equipartitions.complete_rows._proof_1_1	propext,Quot.sound
+Equipartitions.Quantitative.RankedPositive	Equipartitions.ranked_coordinate_step	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.Expressions	Equipartitions.LengthExpr.extend.sizeOf_spec	
+Equipartitions.Quantitative.Expressions	Equipartitions.LengthExpr.cost._f	
+Equipartitions.Quantitative.Majorants	Equipartitions.primrec_innerBudget	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.Uniform	Equipartitions.uniformActionBudget	propext
+Equipartitions.Partite	Equipartitions.readAt	Quot.sound
+Equipartitions.Quantitative.Uniform	Equipartitions.primrec_regularRank	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.ArithmeticLayers	Equipartitions.ArithmeticLayer	propext
+Equipartitions.Quantitative.Expressions	Equipartitions.LengthExpr.brecOn.go	
+Equipartitions.Quantitative.Positive	Equipartitions.quantitative_coordinate_and_symmetric	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.RankedPositive	Equipartitions.rankStep	propext
+Equipartitions.Words.Basic	Equipartitions.Word	
+Equipartitions.Quantitative.PartitionBounds	_private.Equipartitions.Quantitative.PartitionBounds.0.Equipartitions.rankedBudget_pos	propext,Quot.sound
+Equipartitions.Quantitative.Ranked	Equipartitions.LengthExpr.rank.eq_5	
+Equipartitions.Words.Frequencies	Equipartitions.symmetrizeEval	
+Equipartitions.Quantitative.Uniform	Equipartitions.primrec_rankScale	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.Evaluation	Equipartitions.LengthExpr.eval.eq_2	propext
+Equipartitions.Quantitative.Expressions	Equipartitions.LengthExpr.ctorElim	
+Equipartitions.Quantitative.Evaluation	Equipartitions.evaluationStep_self	propext,Quot.sound
+Equipartitions.Quantitative.Positive	Equipartitions.QuantitativeCoordinateGood	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.Tagged	Equipartitions.TaggedAt.reindex	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.Expressions	Equipartitions.LengthExpr.cost.match_1	
+Equipartitions.Quantitative.Expressions	Equipartitions.HasLengthExpr.extend_via	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.Uniform	Equipartitions.primrec_rankTransfer	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.PartitionBounds	Equipartitions.weightedBudget	propext
+Equipartitions.HalesJewett.Products	Equipartitions.Insensitive.indexed_colors	propext,Classical.choice,Quot.sound
+Equipartitions.HalesJewett.CharacterDensity	_private.Equipartitions.HalesJewett.CharacterDensity.0.Equipartitions.prescribedCharacterDensity._proof_1_4	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.RankedPositive	_private.Equipartitions.Quantitative.RankedPositive.0.Equipartitions.scale_word._proof_1_1	propext,Classical.choice,Quot.sound
+Equipartitions.Dual	Equipartitions.Dual.push_new	propext
+Equipartitions.Quantitative.Expressions	Equipartitions.LengthExpr.eval._f	propext
+Equipartitions.Dual	Equipartitions.Dual.cat.eq_1	propext,Quot.sound
+Equipartitions.Quantitative.Operations	Equipartitions.TaggedBound.mono_rel	propext,Classical.choice,Quot.sound
+Equipartitions.HalesJewett.Involution	Equipartitions.binary_at	propext,Classical.choice,Quot.sound
+Equipartitions.Words.Basic	Equipartitions.VariableWord.density_le_one	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.Expressions	Equipartitions.lengthExpr_binary	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.ArithmeticLayers	Equipartitions.layer_rankTransfer	propext
+Equipartitions.Words.Basic	Equipartitions.VariableWord.isVariable_inl	
+Equipartitions.HalesJewett.Positive	_private.Equipartitions.HalesJewett.Positive.0.Equipartitions.split_factor._proof_1_3	propext,Classical.choice,Quot.sound
+Equipartitions.Dual	Equipartitions.Dual.extend_rigid	propext,Classical.choice,Quot.sound
+Equipartitions.Partite	_private.Equipartitions.Partite.0.Equipartitions.partiteFin._proof_1_2	propext,Quot.sound
+Equipartitions.HalesJewett.Involution	Equipartitions.toggle._proof_1	propext,Quot.sound
+Equipartitions.Dual	Equipartitions.Dual.append_rigid	propext,Classical.choice,Quot.sound
+Equipartitions.Dual	_private.Equipartitions.Dual.0.Equipartitions.Dual.First	
+Equipartitions.Quantitative.ClassicalHJ	_private.Equipartitions.Quantitative.ClassicalHJ.0.Equipartitions.threshold_line._proof_1_1	propext,Classical.choice,Quot.sound
+Equipartitions.Words.Rearrangements	Equipartitions.content_cons	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.Positive	Equipartitions.quantitative_coordinate_good	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.Ranked	_private.Equipartitions.Quantitative.Ranked.0.Equipartitions.LengthExpr.rank.match_1.splitter	
+Equipartitions.HalesJewett.CharacterDensity	_private.Equipartitions.HalesJewett.CharacterDensity.0.Equipartitions.prescribedCharacterDensity._simp_1_9	propext
+Equipartitions.Quantitative.RankedPositive	Equipartitions.rankBudget.match_1	
+Equipartitions.Quantitative.DualFusion	_private.Equipartitions.Quantitative.DualFusion.0.Equipartitions.Dual.firstsStep_mono._proof_1_1	propext,Quot.sound
+Equipartitions.Dual	_private.Equipartitions.Dual.0.Equipartitions.Dual.levels._proof_1_3	propext,Quot.sound
+Equipartitions.Dual	_private.Equipartitions.Dual.0.Equipartitions.Dual.drop_new	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.PartitionBounds	_private.Equipartitions.Quantitative.PartitionBounds.0.Equipartitions.weightedProfiles_bounded._proof_1_8	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.Expressions	Equipartitions.LengthExpr.ctorIdx	
+Equipartitions.HalesJewett.Involution	Equipartitions.binaryFamily.eq_1	
+Equipartitions.WeightedProfiles	Equipartitions.homogeneous_via_weighted	propext,Classical.choice,Quot.sound
+Equipartitions.WeightedProfiles	Equipartitions.weightedProfileCoarsenings	propext,Classical.choice,Quot.sound
+Equipartitions.Bounds	Equipartitions.weightedProfiles_from_density	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.RankedPositive	_private.Equipartitions.Quantitative.RankedPositive.0.Equipartitions.scale_base._proof_1_1	propext,Quot.sound
+Equipartitions.HalesJewett.Involution	_private.Equipartitions.HalesJewett.Involution.0.Equipartitions.binary_disagreement._proof_1_2	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.PartitionStatements	Equipartitions.primrec_partitionBudget	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.DualFusion	Equipartitions.Dual.insensitive_last_bounded	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.DualFusion	_private.Equipartitions.Quantitative.DualFusion.0.Equipartitions.Dual.firsts_bounded._proof_1_1	propext,Classical.choice,Quot.sound
+Equipartitions.Words.Basic	Equipartitions.VariableWord.variableCount	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.ArithmeticLayers	Equipartitions.layer_uniformActionBudget	propext,Quot.sound
+Equipartitions.Quantitative.Evaluation	Equipartitions.LengthExpr.parameter.eq_3	
+Equipartitions.HalesJewett.Positive	Equipartitions.collapseLetter.eq_1	
+Equipartitions.Words.Frequencies	Equipartitions.symmetrize_variables	propext,Classical.choice,Quot.sound
+Equipartitions.Dual	_private.Equipartitions.Dual.0.Equipartitions.Dual.Arrow	
+Equipartitions.Quantitative.Tagged	_private.Equipartitions.Quantitative.Tagged.0.Equipartitions.TaggedAt.extend.match_1_1.splitter	
+Equipartitions.Quantitative.Expressions	Equipartitions.HasLengthExpr	propext,Classical.choice,Quot.sound
+Equipartitions.Bounds	Equipartitions.primrec_productBudget	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.Operations	Equipartitions.taggedBound_constant_name	propext,Classical.choice,Quot.sound
+Equipartitions.HalesJewett.Composition	Equipartitions.Insensitive.join	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.Expressions	Equipartitions.LengthExpr.ctorElimType	
+Equipartitions.HalesJewett.CharacterDensity	_private.Equipartitions.HalesJewett.CharacterDensity.0.Equipartitions.prescribedCharacterDensity._proof_1_5	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.DualFusion	_private.Equipartitions.Quantitative.DualFusion.0.Equipartitions.Dual.firstsStep_mono._proof_1_2	propext,Quot.sound
+Equipartitions.Words.Blocks	_private.Equipartitions.Words.Blocks.0.Equipartitions.VariableWord.density_blocks._simp_1_4	propext
+Equipartitions.Bounds	Equipartitions.primrec_tail_colors	propext,Classical.choice,Quot.sound
+Equipartitions.Words.Frequencies	Equipartitions.actSymbol	
+Equipartitions.HalesJewett.Statements	Equipartitions.Insensitive	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.Evaluation	Equipartitions.LengthExpr.parameter.eq_5	
+Equipartitions.Bounds	Equipartitions.reciprocal_den_le_gap	propext,Classical.choice,Quot.sound
+Equipartitions.HalesJewett.CharacterDensity	_private.Equipartitions.HalesJewett.CharacterDensity.0.Equipartitions.prescribedCharacterDensity._simp_1_13	propext
+Equipartitions.Quantitative.ClassicalHJ	_private.Equipartitions.Quantitative.ClassicalHJ.0.Equipartitions.classicalHJBudget_palette_mono._proof_1_3	propext,Quot.sound
+Equipartitions.Quantitative.ArithmeticLayers	Equipartitions.ArithmeticLayer.below.casesOn	propext
+Equipartitions.Quantitative.Evaluation	Equipartitions.LengthExpr.cost.eq_4	
+Equipartitions.Quantitative.Ranked	Equipartitions.RankedExpr.expand	propext,Classical.choice,Quot.sound
+Equipartitions.HalesJewett.Involution	Equipartitions.binaryFamily	
+Equipartitions.Bounds	_private.Equipartitions.Bounds.0.Equipartitions.products_bounded._simp_1_4	propext
+Equipartitions.Quantitative.Evaluation	Equipartitions.LengthExpr.cost.eq_3	
+Equipartitions.Quantitative.RankedPositive	_private.Equipartitions.Quantitative.RankedPositive.0.Equipartitions.rankBudget.match_1.eq_2	
+Equipartitions.Quantitative.Operations	_private.Equipartitions.Quantitative.Operations.0.Equipartitions.color_tuple_congr._simp_1_1	propext,Classical.choice,Quot.sound
+Equipartitions.HalesJewett.Positive	_private.Equipartitions.HalesJewett.Positive.0.Equipartitions.coordinate_and_symmetric._proof_1_1	propext,Quot.sound
+Equipartitions.Quantitative.Expressions	Equipartitions.LengthExpr.expand	
+Equipartitions.Quantitative.Ranked	Equipartitions.RankedExpr.relabel	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.Prescribed	Equipartitions.canonical_positive_fraction	propext,Classical.choice,Quot.sound
+Equipartitions.WeightedProfiles	_private.Equipartitions.WeightedProfiles.0.Equipartitions.weightedProfiles_at._proof_1_3	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.DualFusion	Equipartitions.Dual.firstsStep_mono	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.Actions	Equipartitions.lengthExpr_finset_sup	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.PartitionStatements	Equipartitions.partitionBudget	propext
+Equipartitions.HalesJewett.Positive	Equipartitions.symmetric_good	propext,Classical.choice,Quot.sound
+Equipartitions.WeightedProfiles	_private.Equipartitions.WeightedProfiles.0.Equipartitions.finiteDualFusion._proof_1_2	propext,Quot.sound
+Equipartitions.Words.Basic	Equipartitions.count.congr	propext,Classical.choice,Quot.sound
+Equipartitions.Dual	Equipartitions.Rigid	
+Equipartitions.Quantitative.PartitionBounds	_private.Equipartitions.Quantitative.PartitionBounds.0.Equipartitions.weightedProfiles_bounded._proof_1_10	propext,Classical.choice,Quot.sound
+Equipartitions.Words.Basic	Equipartitions.count.false_count	propext,Classical.choice,Quot.sound
+Equipartitions.HalesJewett.Amplification	Equipartitions.amplifyLetter.eq_2	
+Equipartitions.Words.Blocks	Equipartitions.VariableWord.isVariable.eq_2	
+Equipartitions.Quantitative.Expressions	Equipartitions.LengthExpr._sizeOf_1	
+Equipartitions.HalesJewett.Involution	Equipartitions.binary_insensitive	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.ArithmeticLayers	Equipartitions.ArithmeticLayer.paramRec	
+Equipartitions.Bounds	Equipartitions.amplification_gap	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.FiniteRamsey	_private.Equipartitions.Quantitative.FiniteRamsey.0.Equipartitions.EndStable	propext,Classical.choice,Quot.sound
+Equipartitions.HalesJewett.CharacterDensity	_private.Equipartitions.HalesJewett.CharacterDensity.0.Equipartitions.prescribedCharacterDensity._proof_1_2	propext,Classical.choice,Quot.sound
+Equipartitions.Dual	Equipartitions.Dual.extend	
+Equipartitions.Quantitative.PartitionBounds	_private.Equipartitions.Quantitative.PartitionBounds.0.Equipartitions.rankTransfer_self._proof_1_1	propext,Quot.sound
+Equipartitions.WeightedProfiles	_private.Equipartitions.WeightedProfiles.0.Equipartitions.weightedProfiles._proof_1_2	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.Majorants	Equipartitions.TaggedBound.mono	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.ClassicalHJ	Equipartitions.classicalHJBudget._sunfold	propext
+Equipartitions.HalesJewett.Positive	Equipartitions.rearrangementProjections_good	propext,Classical.choice,Quot.sound
+Equipartitions.Dual	_private.Equipartitions.Dual.0.Equipartitions.Dual.select._proof_1_4	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.ClassicalHJ	_private.Equipartitions.Quantitative.ClassicalHJ.0.Equipartitions.collapse_eq	propext
+Equipartitions.Quantitative.PartitionStatements	_private.Equipartitions.Quantitative.PartitionStatements.0.Equipartitions.dualBudget_target_mono	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.Expressions	Equipartitions.instReprLengthExpr.repr._f	
+Equipartitions.Quantitative.Evaluation	Equipartitions.evaluationStep_binary	propext,Classical.choice,Quot.sound
+Equipartitions.Bounds	_private.Equipartitions.Bounds.0.Equipartitions.quantitative_orbit_density._proof_1_1	propext,Classical.choice,Quot.sound
+Equipartitions.WeightedProfiles	_private.Equipartitions.WeightedProfiles.0.Equipartitions.weightedWords._proof_1_1	propext,Classical.choice,Quot.sound
+Equipartitions.WeightedProfiles	_private.Equipartitions.WeightedProfiles.0.Equipartitions.weightedFusion._proof_1_6	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.Evaluation	_private.Equipartitions.Quantitative.Evaluation.0.Equipartitions.LengthExpr.cost_le_rank._proof_1_7	propext,Quot.sound
+Equipartitions.HalesJewett.CharacterDensity	_private.Equipartitions.HalesJewett.CharacterDensity.0.Equipartitions.clearPositiveDenominator._simp_1_1	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.ArithmeticLayers	Equipartitions.layer_regularRank	propext,Quot.sound
+Equipartitions.Quantitative.Expressions	Equipartitions.HasLengthExpr.mono_rel	propext,Classical.choice,Quot.sound
+Equipartitions.Words.Frequencies	Equipartitions.sum_constant_counts	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.ClassicalHJ	Equipartitions.classicalHJBudget.match_1	
+Equipartitions.Quantitative.ClassicalHJ	_private.Equipartitions.Quantitative.ClassicalHJ.0.Equipartitions.classicalHJ_bounded._proof_1_3	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.Evaluation	Equipartitions.LengthExpr.cost.eq_1	
+Equipartitions.Quantitative.Evaluation	Equipartitions.LengthExpr.cost.eq_2	
+Equipartitions.Quantitative.RankedPositive	_private.Equipartitions.Quantitative.RankedPositive.0.Equipartitions.ranked_coordinate_step._proof_1_2	propext,Classical.choice,Quot.sound
+Equipartitions.Words.Frequencies	Equipartitions.density_symmetrize	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.Expressions	Equipartitions.instReprLengthExpr	
+Equipartitions.Dual	_private.Equipartitions.Dual.0.Equipartitions.finiteDualRamsey._proof_1_4	propext,Quot.sound
+Equipartitions.HalesJewett.Positive	Equipartitions.rearrangementProjection	propext,Classical.choice,Quot.sound
+Equipartitions.HalesJewett.CharacterDensity	_private.Equipartitions.HalesJewett.CharacterDensity.0.Equipartitions.prescribedCharacterDensity._proof_1_7	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.Composition	_private.Equipartitions.Quantitative.Composition.0.Equipartitions.TaggedAt.compose._sparseCasesOn_1_2	propext
+Equipartitions.Quantitative.Majorants	Equipartitions.TaggedBound.amplify_iterate	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.Uniform	Equipartitions.primrec_rankStep	propext,Classical.choice,Quot.sound
+Equipartitions.WeightedProfiles	_private.Equipartitions.WeightedProfiles.0.Equipartitions.weightedWords._proof_1_3	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.Expressions	Equipartitions.LengthExpr.rec	
+Equipartitions.Quantitative.ClassicalHJ	Equipartitions.primrec_classicalStep	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.Majorants	Equipartitions.amplifyBudget	propext
+Equipartitions.Quantitative.Ranked	_private.Equipartitions.Quantitative.Ranked.0.Equipartitions.LengthExpr.rank.match_1.eq_1	
+Equipartitions.Quantitative.Positive	_private.Equipartitions.Quantitative.Positive.0.Equipartitions.quantitative_coordinate_and_symmetric._proof_1_1	propext,Quot.sound
+Equipartitions.Words.Rearrangements	Equipartitions.content	propext,Classical.choice,Quot.sound
+Equipartitions.WeightedProfiles	_private.Equipartitions.WeightedProfiles.0.Equipartitions.weightedProfiles_at._proof_1_1	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.Uniform	Equipartitions.uniformIterations	propext
+Equipartitions.Quantitative.PartitionBounds	Equipartitions.tailCeiling	propext
+Equipartitions.Quantitative.Ranked	Equipartitions.LengthExpr.rank.match_1	
+Equipartitions.Words.Rearrangements	Equipartitions.wordAction._proof_2	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.ArithmeticLayers	Equipartitions.ArithmeticLayer.below.fst	propext
+Equipartitions.Quantitative.Expressions	Equipartitions.HasLengthExpr.insensitive	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.FiniteRamsey	_private.Equipartitions.Quantitative.FiniteRamsey.0.Equipartitions.finiteRamsey_bounded._proof_1_7	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.DualRamsey	Equipartitions.Dual.firstIndex_le	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.ArithmeticLayers	Equipartitions.ArithmeticLayer.casesOn	propext
+Equipartitions.HalesJewett.Composition	Equipartitions.Insensitive.relabel	propext,Classical.choice,Quot.sound
+Equipartitions.Profiles	Equipartitions.Uniform.scale	propext,Classical.choice,Quot.sound
+Equipartitions.HalesJewett.Positive	Equipartitions.coordinate_and_symmetric	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.Evaluation	_private.Equipartitions.Quantitative.Evaluation.0.Equipartitions.LengthExpr.cost.match_1.eq_5	
+Equipartitions.Quantitative.RankedPositive	_private.Equipartitions.Quantitative.RankedPositive.0.Equipartitions.scale_pow	propext,Quot.sound
+Equipartitions.Quantitative.RankedPositive	Equipartitions.rankBudget	propext
+Equipartitions.Quantitative.PartitionBounds	Equipartitions.tailInput_bounded	propext,Classical.choice,Quot.sound
+Equipartitions.HalesJewett.Actions	Equipartitions.insensitive_finset_sup	propext,Classical.choice,Quot.sound
+Equipartitions.Bounds	Equipartitions.productBudget.eq_1	propext
+Equipartitions.Quantitative.ArithmeticLayers	Equipartitions.ArithmeticLayer.below	propext
+Equipartitions.HalesJewett.Products	_private.Equipartitions.HalesJewett.Products.0.Equipartitions.Insensitive.oneWord._proof_1_1	propext,Quot.sound
+Equipartitions.Dual	Equipartitions.Dual.extend.eq_1	
+Equipartitions.HalesJewett.PrescribedDensity	Equipartitions.prescribedDensity	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.DualRamsey	Equipartitions.Dual.primrec_dualBudget	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.Operations	Equipartitions.TaggedAt.join_rel	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.Ranked	Equipartitions.ranked_constant_name	propext,Classical.choice,Quot.sound
+Equipartitions.HalesJewett.Positive	Equipartitions.collapseLetter_eq	propext
+Equipartitions.Quantitative.Expressions	Equipartitions.LengthExpr.compose.sizeOf_spec	
+Equipartitions.Quantitative.Operations	Equipartitions.TaggedAt.expand	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.PartitionStatements	Equipartitions.weightedBudget_target_mono	propext,Classical.choice,Quot.sound
+Equipartitions.Words.Frequencies	Equipartitions.symmetrize_count	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.PartitionBounds	_private.Equipartitions.Quantitative.PartitionBounds.0.Equipartitions.weightedProfiles_bounded._proof_1_9	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.Majorants	Equipartitions.TaggedBound.compose	propext,Classical.choice,Quot.sound
+Equipartitions.Bounds	Equipartitions.quantitative_orbit_density	propext,Classical.choice,Quot.sound
+Equipartitions.Partite	Equipartitions.TailInputAt	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.RankedActions	Equipartitions.RankedExpr.transfer	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.DualFusion	Equipartitions.Dual.layer_firstsStep	propext,Quot.sound
+Equipartitions.HalesJewett.Positive	Equipartitions.collapseLetter	
+Equipartitions.Quantitative.Expressions	Equipartitions.LengthExpr.extend.noConfusion	
+Equipartitions.Words.Basic	Equipartitions.count.sum_ite	propext,Classical.choice,Quot.sound
+Equipartitions.WeightedProfiles	_private.Equipartitions.WeightedProfiles.0.Equipartitions.weightedContent_le	propext,Classical.choice,Quot.sound
+Equipartitions.Words.Basic	_private.Equipartitions.Words.Basic.0.Equipartitions.count.sum.match_1_1	
+Equipartitions.HalesJewett.Positive	Equipartitions.RearrangedRows	propext,Classical.choice,Quot.sound
+Equipartitions.Words.Frequencies	Equipartitions.symmetrize	
+Equipartitions.Quantitative.Operations	Equipartitions.TaggedBound.expand	propext,Classical.choice,Quot.sound
+Equipartitions.WeightedProfiles	Equipartitions.weightedWords	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.ClassicalHJ	_private.Equipartitions.Quantitative.ClassicalHJ.0.Equipartitions.threshold_line._proof_1_5	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.Amplification	Equipartitions.TaggedAt.amplify	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.RankedPositive	Equipartitions.rankBudget._sunfold	propext
+Equipartitions.Bounds	Equipartitions.primrec_binary_product_bound	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.Expressions	Equipartitions.LengthExpr.cost._sunfold	
+Equipartitions.HalesJewett.Amplification	Equipartitions.evalLetter.eq_1	
+Equipartitions.Quantitative.Expressions	Equipartitions.HasLengthExpr.extend	propext,Classical.choice,Quot.sound
+Equipartitions.Partite	Equipartitions.tailStabilization_at	propext,Classical.choice,Quot.sound
+Equipartitions.Dual	Equipartitions.Dual.push_old	propext
+Equipartitions.Words.Basic	Equipartitions.VariableWord.density_nonneg	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.Majorants	_private.Equipartitions.Quantitative.Majorants.0.Equipartitions.tagged_products_bounded._proof_1_2	propext,Classical.choice,Quot.sound
+Equipartitions.HalesJewett.Positive	Equipartitions.eval_splitWord	propext,Quot.sound
+Equipartitions.Quantitative.DualRamsey	Equipartitions.Dual.signature_card	propext,Classical.choice,Quot.sound
+Equipartitions.Profiles	Equipartitions.HasProfile	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.Majorants	_private.Equipartitions.Quantitative.Majorants.0.Equipartitions.tagged_products_bounded._proof_1_5	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.ClassicalHJ	_private.Equipartitions.Quantitative.ClassicalHJ.0.Equipartitions.threshold_line._proof_1_2	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.RankedPositive	_private.Equipartitions.Quantitative.RankedPositive.0.Equipartitions.scale_pair	propext,Classical.choice,Quot.sound
+Equipartitions.HalesJewett.Positive	Equipartitions.optionPermHom._proof_1	propext,Classical.choice,Quot.sound
+Equipartitions.Bounds	Equipartitions.rat_den_pow_le	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.DualFusion	Equipartitions.Dual.firstsStep_self	propext,Quot.sound
+Equipartitions.Quantitative.PartitionStatements	_private.Equipartitions.Quantitative.PartitionStatements.0.Equipartitions.profileCoarsenings_bounded._proof_1_1	propext,Classical.choice,Quot.sound
+Equipartitions.HalesJewett.PrescribedDensity	_private.Equipartitions.HalesJewett.PrescribedDensity.0.Equipartitions.positive_fraction	propext,Classical.choice,Quot.sound
+Equipartitions.Words.Frequencies	Equipartitions.symmetrize.eq_1	
+Equipartitions.Quantitative.FiniteRamsey	Equipartitions.primrec_ramseyBudget	propext,Classical.choice,Quot.sound
+Equipartitions.HalesJewett.Statements	Equipartitions.OneWordInsensitive	propext,Classical.choice,Quot.sound
+Equipartitions.HalesJewett.Composition	Equipartitions.Insensitive.expand	propext,Classical.choice,Quot.sound
+Equipartitions.HalesJewett.Involution	Equipartitions.involutionRel	
+Equipartitions.Quantitative.Evaluation	Equipartitions.TaggedBound.den_le	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.Ranked	Equipartitions.RankedExpr.join	propext,Classical.choice,Quot.sound
+Equipartitions.HalesJewett.Positive	Equipartitions.coordinate_step	propext,Classical.choice,Quot.sound
+Equipartitions.Words.Basic	Equipartitions.VariableWord.variableCount.eq_1	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.DualRamsey	Equipartitions.Dual.dualBudget	propext
+Equipartitions.Quantitative.Ranked	Equipartitions.RankedExpr.compose_quotient	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.FiniteRamsey	Equipartitions.ramseyBudget_ge	propext,Quot.sound
+Equipartitions.Quantitative.PartitionBounds	Equipartitions.rankBudget_mono	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.DualFusion	_private.Equipartitions.Quantitative.DualFusion.0.Equipartitions.Dual.firstsStep_self._proof_1_1	propext,Quot.sound
+Equipartitions.WeightedProfiles	_private.Equipartitions.WeightedProfiles.0.Equipartitions.weightedFusion._proof_1_4	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.Tagged	Equipartitions.taggedEval_some	
+Equipartitions.Quantitative.ArithmeticLayers	Equipartitions.ArithmeticLayer.natAdd	
+Equipartitions.Quantitative.PartitionStatements	Equipartitions.profileCoarsenings_bounded	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.Expressions	Equipartitions.LengthExpr.eval.match_1	
+Equipartitions.Quantitative.ArithmeticLayers	Equipartitions.ArithmeticLayer.rec	propext
+Equipartitions.HalesJewett.Involution	Equipartitions.involutionRel._proof_2	
+Equipartitions.Quantitative.Evaluation	Equipartitions.LengthExpr.eval.eq_3	propext
+Equipartitions.Quantitative.ClassicalHJ	_private.Equipartitions.Quantitative.ClassicalHJ.0.Equipartitions.classicalHJ_bounded._proof_1_4	propext,Classical.choice,Quot.sound
+Equipartitions.WeightedProfiles	_private.Equipartitions.WeightedProfiles.0.Equipartitions.weightedContent_le._proof_1_2	propext,Quot.sound
+Equipartitions.Quantitative.ArithmeticLayers	Equipartitions.ArithmeticLayer.ident	
+Equipartitions.Words.Rearrangements	Equipartitions.content_eq_iff	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.Ranked	_private.Equipartitions.Quantitative.Ranked.0.Equipartitions.LengthExpr.rank.match_1.eq_4	
+Equipartitions.Words.Basic	Equipartitions.count.eq_1	propext,Classical.choice,Quot.sound
+Equipartitions.WeightedProfiles	Equipartitions.weightedFusion	propext,Classical.choice,Quot.sound
+Equipartitions.Words.Basic	Equipartitions.VariableWord.density_repeat_left	propext,Classical.choice,Quot.sound
+Equipartitions.Profiles	Equipartitions.profileCoarsenings	propext,Classical.choice,Quot.sound
+Equipartitions.Words.Rearrangements	Equipartitions.content_delete	propext,Classical.choice,Quot.sound
+Equipartitions.Words.Basic	_private.Equipartitions.Words.Basic.0.Equipartitions.count.sum.match_1_3	
+Equipartitions.Quantitative.ClassicalHJ	_private.Equipartitions.Quantitative.ClassicalHJ.0.Equipartitions.cat.eq_1	propext,Quot.sound
+Equipartitions.Quantitative.RankedPositive	_private.Equipartitions.Quantitative.RankedPositive.0.Equipartitions.scale_word	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.Transfer	Equipartitions.primrec_unionBudget	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.Evaluation	Equipartitions.LengthExpr.cost.eq_def	
+Equipartitions.Quantitative.Expressions	Equipartitions.LengthExpr.one	
+Equipartitions.Quantitative.Majorants	_private.Equipartitions.Quantitative.Majorants.0.Equipartitions.tagged_products_bounded._proof_1_3	propext,Classical.choice,Quot.sound
+Equipartitions.Dual	_private.Equipartitions.Dual.0.Equipartitions.Dual.levels._proof_1_2	propext,Quot.sound
+Equipartitions.Dual	_private.Equipartitions.Dual.0.Equipartitions.Dual.select._proof_1_1	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.ArithmeticLayers	Equipartitions.ArithmeticLayer.below.recursion	propext
+Equipartitions.Quantitative.Evaluation	Equipartitions.LengthExpr.parameter.eq_def	
+Equipartitions.Quantitative.DualRamsey	Equipartitions.Dual.firstIndex_mono	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.Composition	_private.Equipartitions.Quantitative.Composition.0.Equipartitions.composeBlock.match_1.eq_2	
+Equipartitions.HalesJewett.PrescribedDensity	_private.Equipartitions.HalesJewett.PrescribedDensity.0.Equipartitions.VariableWord.isVariable.match_1.eq_1	
+Equipartitions.Quantitative.ArithmeticLayers	Equipartitions.ArithmeticLayer.below.lift	propext
+Equipartitions.HalesJewett.Products	Equipartitions.products_step	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.Evaluation	_private.Equipartitions.Quantitative.Evaluation.0.Equipartitions.LengthExpr.eval_le_iterate._proof_1_13	propext,Quot.sound
+Equipartitions.Quantitative.ClassicalHJ	_private.Equipartitions.Quantitative.ClassicalHJ.0.Equipartitions.classicalHJ_bounded._proof_1_2	propext,Classical.choice,Quot.sound
+Equipartitions.Words.Rearrangements	Equipartitions.content.eq_1	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.Evaluation	Equipartitions.iterate_step_mono	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.Evaluation	_private.Equipartitions.Quantitative.Evaluation.0.Equipartitions.evaluationStep_self._proof_1_1	propext,Quot.sound
+Equipartitions.Quantitative.ClassicalHJ	Equipartitions.classicalStep	propext
+Equipartitions.Words.Basic	Equipartitions.VariableWord.HasPrefix	
+Equipartitions.Quantitative.ClassicalHJ	_private.Equipartitions.Quantitative.ClassicalHJ.0.Equipartitions.classicalStep_mono._proof_1_1	propext,Quot.sound
+Equipartitions.Words.Basic	Equipartitions.VariableWord.instDecidableIsVariable._proof_1	
+Equipartitions.Quantitative.Uniform	Equipartitions.primrec_rankIncrement	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.Evaluation	Equipartitions.LengthExpr.parameter.eq_1	
+Equipartitions.Quantitative.ClassicalHJ	_private.Equipartitions.Quantitative.ClassicalHJ.0.Equipartitions.classicalHJBudget_palette_mono._proof_1_4	propext,Quot.sound
+Equipartitions.Quantitative.PartitionStatements	_private.Equipartitions.Quantitative.PartitionStatements.0.Equipartitions.tailCeiling_mono._proof_1_2	propext,Quot.sound
+Equipartitions.Words.Basic	Equipartitions.count	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.Expressions	Equipartitions.LengthExpr.one.sizeOf_spec	
+Equipartitions.Bounds	Equipartitions.primrec_binary_length	propext,Classical.choice,Quot.sound
+Equipartitions.Profiles	Equipartitions.Uniform.size	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.ArithmeticLayers	Equipartitions.ArithmeticLayer.below.comp	propext
+Equipartitions.WeightedProfiles	_private.Equipartitions.WeightedProfiles.0.Equipartitions.weightedFusion._proof_1_1	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.DualRamsey	Equipartitions.Dual.select_firsts	propext,Classical.choice,Quot.sound
+Equipartitions.WeightedProfiles	_private.Equipartitions.WeightedProfiles.0.Equipartitions.finiteDualFusion._proof_1_5	propext,Quot.sound
+Equipartitions.Quantitative.RankedPositive	Equipartitions.involutionRel.congr_simp	
+Equipartitions.Dual	Equipartitions.Rigid.comp	propext
+Equipartitions.Quantitative.ArithmeticLayers	Equipartitions.ArithmeticLayer.natMul	
+Equipartitions.Quantitative.Evaluation	Equipartitions.evaluationStep_mul	propext,Quot.sound
+Equipartitions.Profiles	Equipartitions.Rigid.factor	propext,Classical.choice,Quot.sound
+Equipartitions.HalesJewett.CharacterDensity	_private.Equipartitions.HalesJewett.CharacterDensity.0.Equipartitions.prescribedCharacterDensity._proof_1_16	propext,Classical.choice,Quot.sound
+Equipartitions.HalesJewett.CharacterDensity	_private.Equipartitions.HalesJewett.CharacterDensity.0.Equipartitions.prescribedCharacterDensity._proof_1_6	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.Tagged	_private.Equipartitions.Quantitative.Tagged.0.Equipartitions.TaggedAt.extend.match_1_1.eq_1	
+Equipartitions.Quantitative.Composition	_private.Equipartitions.Quantitative.Composition.0.Equipartitions.composeBlock.match_1.eq_1	
+Equipartitions.Quantitative.Evaluation	_private.Equipartitions.Quantitative.Evaluation.0.Equipartitions.binaryTaggedBudget_mono._proof_1_1	propext,Quot.sound
+Equipartitions.Dual	Equipartitions.Dual.push	
+Equipartitions.WeightedProfiles	_private.Equipartitions.WeightedProfiles.0.Equipartitions.weightedProfiles._proof_1_1	propext,Classical.choice,Quot.sound
+Equipartitions.WeightedProfiles	Equipartitions.HasProfile.merger	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.Evaluation	_private.Equipartitions.Quantitative.Evaluation.0.Equipartitions.LengthExpr.eval.match_1.eq_5	
+Equipartitions.Words.Basic	_private.Equipartitions.Words.Basic.0.Equipartitions.VariableWord.density_le_one._simp_1_1	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.DualRamsey	Equipartitions.Dual.dualRamsey_bounded	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.FiniteRamsey	_private.Equipartitions.Quantitative.FiniteRamsey.0.Equipartitions.Ordered.eq_1	propext,Classical.choice,Quot.sound
+Equipartitions.Words.Basic	Equipartitions.IndexedVariableWord	
+Equipartitions.Quantitative.PartitionBounds	_private.Equipartitions.Quantitative.PartitionBounds.0.Equipartitions.weightedProfiles_bounded._proof_1_5	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.Majorants	Equipartitions.primrec_binary_tagged_budget	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.Uniform	Equipartitions.regular_uniform_primrec	propext,Classical.choice,Quot.sound
+Equipartitions.HalesJewett.Amplification	Equipartitions.one_sub_pow_le_mul	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.DualRamsey	_private.Equipartitions.Quantitative.DualRamsey.0.Equipartitions.Dual.dualRamsey_bounded._proof_1_1	propext,Quot.sound
+Equipartitions.HalesJewett.Composition	Equipartitions.composeBlock.eq_2	
+Equipartitions.Quantitative.Expressions	Equipartitions.LengthExpr.expand.noConfusion	
+Equipartitions.Quantitative.Ranked	_private.Equipartitions.Quantitative.Ranked.0.Equipartitions.LengthExpr.rank.match_1.eq_2	
+Equipartitions.Words.Basic	Equipartitions.VariableWord.density_eq_iff	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.Actions	Equipartitions.lengthExpr_union	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.RankedPositive	Equipartitions.rankScale	propext
+Equipartitions.Quantitative.Positive	Equipartitions.quantitative_symmetric_step	propext,Classical.choice,Quot.sound
+Equipartitions.HalesJewett.Composition	_private.Equipartitions.HalesJewett.Composition.0.Equipartitions.composeBlock.match_1.splitter	
+Equipartitions.Quantitative.Evaluation	Equipartitions.LengthExpr.cost.eq_5	
+Equipartitions.Quantitative.Evaluation	_private.Equipartitions.Quantitative.Evaluation.0.Equipartitions.LengthExpr.eval.match_1.eq_4	
+Equipartitions.Quantitative.ClassicalHJ	_private.Equipartitions.Quantitative.ClassicalHJ.0.Equipartitions.collapse_subspace	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.ArithmeticLayers	Equipartitions.ArithmeticLayer.brecOn	propext
+Equipartitions.Quantitative.DualRamsey	Equipartitions.Dual.signature_mem	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.DualFusion	_private.Equipartitions.Quantitative.DualFusion.0.Equipartitions.Dual.SameFirsts.range._simp_1_1	propext
+Equipartitions.Quantitative.Ranked	Equipartitions.LengthExpr.rank._sunfold	
+Equipartitions.HalesJewett.Composition	Equipartitions.Insensitive.compose_quotient	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.PartitionStatements	Equipartitions.twoProfiles_bounded	propext,Classical.choice,Quot.sound
+Equipartitions.Profiles	_private.Equipartitions.Profiles.0.Equipartitions.rigid_prefix	propext,Quot.sound
+Equipartitions.Quantitative.Evaluation	Equipartitions.iterate_step_self	propext,Quot.sound
+Equipartitions.Words.Blocks	Equipartitions.VariableWord.density_map	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.ClassicalHJ	Equipartitions.classicalHJBudget	propext
+Equipartitions.Quantitative.Expressions	Equipartitions.LengthExpr.cost	
+Equipartitions.Quantitative.ClassicalHJ	Equipartitions.classicalHJBudget_mono	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.ArithmeticLayers	Equipartitions.layer_rankScale	propext
+Equipartitions.Quantitative.Evaluation	Equipartitions.evaluationStep	propext
+Equipartitions.HalesJewett.Involution	Equipartitions.toggle	propext,Quot.sound
+Equipartitions.HalesJewett.Actions	_private.Equipartitions.HalesJewett.Actions.0.Equipartitions.selectedRel_iff._simp_1_1	propext,Quot.sound
+Equipartitions.HalesJewett.Amplification	Equipartitions.evalLetter	
+Equipartitions.Quantitative.ArithmeticLayers	Equipartitions.layer_rankIncrement	propext
+Equipartitions.Quantitative.Majorants	Equipartitions.TaggedBound.amplify	propext,Classical.choice,Quot.sound
+Equipartitions.HalesJewett.CharacterDensity	finProdFinEquiv.eq_1	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.PartitionStatements	_private.Equipartitions.Quantitative.PartitionStatements.0.Equipartitions.tailCeiling_mono	propext,Quot.sound
+Equipartitions.Quantitative.Expressions	Equipartitions.HasLengthExpr.primrec_bound	propext,Classical.choice,Quot.sound
+Equipartitions.HalesJewett.PrescribedDensity	Equipartitions.prescribed_at_exact	propext,Classical.choice,Quot.sound
+Equipartitions.WeightedProfiles	_private.Equipartitions.WeightedProfiles.0.Equipartitions.weightedContent_le._proof_1_1	propext,Quot.sound
+Equipartitions.Quantitative.Ranked	Equipartitions.LengthExpr.rank.eq_2	
+Equipartitions.Quantitative.Expressions	Equipartitions.LengthExpr.compose.elim	
+Equipartitions.Quantitative.Composition	_private.Equipartitions.Quantitative.Composition.0.Equipartitions.TaggedAt.compose._sparseCasesOn_1_1.else_eq	propext
+Equipartitions.Quantitative.Transfer	Equipartitions.orbitBudget	propext
+Equipartitions.Quantitative.PartitionBounds	_private.Equipartitions.Quantitative.PartitionBounds.0.Equipartitions.weightedProfiles_bounded._proof_1_6	propext,Classical.choice,Quot.sound
+Equipartitions.Words.Basic	Equipartitions.VariableWord.density	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.Evaluation	Equipartitions.LengthExpr.eval.eq_5	propext
+Equipartitions.Quantitative.Composition	Equipartitions.TaggedAt.compose	propext,Classical.choice,Quot.sound
+Equipartitions.HalesJewett.Actions	Equipartitions.Insensitive.transfer_transitive	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.ClassicalHJ	Equipartitions.classicalHJBudget_palette_mono	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.Expressions	Equipartitions.instReprLengthExpr.repr	
+Equipartitions.Quantitative.Positive	Equipartitions.quantitative_regular_good	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.ArithmeticLayers	Equipartitions.layer_rankedBudget	propext
+Equipartitions.Quantitative.RankedPositive	Equipartitions.rankBudget.eq_1	propext
+Equipartitions.Quantitative.PartitionStatements	Equipartitions.layer_partitionBudget	propext,Quot.sound
+Equipartitions.Quantitative.RankedPositive	Equipartitions.rankTransfer	propext
+Equipartitions.Quantitative.DualFusion	Equipartitions.Dual.SameFirsts.last	propext,Quot.sound
+Equipartitions.Quantitative.Positive	Equipartitions.quantitative_coordinate_step	propext,Classical.choice,Quot.sound
+Equipartitions.HalesJewett.Products	Equipartitions.oneWordInsensitive_of_indexed	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.ArithmeticLayers	Equipartitions.ArithmeticLayer.below.natAdd	propext
+Equipartitions.HalesJewett.Composition	Equipartitions.insensitive_of_constant_name	propext,Classical.choice,Quot.sound
+Equipartitions.HalesJewett.CharacterDensity	_private.Equipartitions.HalesJewett.CharacterDensity.0.Equipartitions.prescribedCharacterDensity._simp_1_10	propext
+Equipartitions.Words.Basic	Equipartitions.VariableWord.eval	
+Equipartitions.Bounds	_private.Equipartitions.Bounds.0.Equipartitions.products_bounded._proof_1_5	propext,Classical.choice,Quot.sound
+Equipartitions.Bounds	Equipartitions.primrec_budget_iteration	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.ClassicalHJ	Equipartitions.layer_classicalHJBudget	propext,Quot.sound
+Equipartitions.Profiles	Equipartitions.twoProfiles	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.RankedActions	Equipartitions.ranked_involution	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.Tagged	Equipartitions.TaggedAt.ordinary	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.Ranked	Equipartitions.LengthExpr.rank	
+Equipartitions.Quantitative.ArithmeticLayers	Equipartitions.ArithmeticLayer.pow	propext
+Equipartitions.WeightedProfiles	Equipartitions.weightedProfiles_at	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.FiniteRamsey	Equipartitions.ramseyStep_self	propext,Quot.sound
+Equipartitions.Bounds	Equipartitions.primrec_pow	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.Evaluation	Equipartitions.evaluationStep_inner	propext,Quot.sound
+Equipartitions.Quantitative.Ranked	Equipartitions.RankedExpr.mono	propext,Classical.choice,Quot.sound
+Equipartitions.Words.Blocks	Equipartitions.VariableWord.density_constant	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.RankedPositive	_private.Equipartitions.Quantitative.RankedPositive.0.Equipartitions.scale_base	propext,Quot.sound
+Equipartitions.Quantitative.DualRamsey	_private.Equipartitions.Quantitative.DualRamsey.0.Equipartitions.Dual.dualRamsey_bounded._proof_1_4	propext,Classical.choice,Quot.sound
+Equipartitions.Partite	_private.Equipartitions.Partite.0.Equipartitions.partiteFin._proof_1_1	propext,Quot.sound
+Equipartitions.Quantitative.FiniteRamsey	Equipartitions.ramseyBudget	propext
+Equipartitions.HalesJewett.Actions	Equipartitions.Insensitive.product	propext,Classical.choice,Quot.sound
+Equipartitions.Dual	_private.Equipartitions.Dual.0.Equipartitions.Dual.insensitive_last	propext,Classical.choice,Quot.sound
+Equipartitions.HalesJewett.Involution	Equipartitions.binary_disagreement	propext,Classical.choice,Quot.sound
+Equipartitions.HalesJewett.Amplification	_private.Equipartitions.HalesJewett.Amplification.0.Equipartitions.amplifyLetter.match_1.splitter	
+Equipartitions.Quantitative.Tagged	_private.Equipartitions.Quantitative.Tagged.0.Equipartitions.taggedEval.match_1.splitter	
+Equipartitions.Quantitative.Amplification	_private.Equipartitions.Quantitative.Amplification.0.Equipartitions.TaggedAt.amplify._simp_1_2	propext
+Equipartitions.Words.Rearrangements	_private.Equipartitions.Words.Rearrangements.0.Equipartitions.word_orbit_iff.match_1_1	Quot.sound
+Equipartitions.Quantitative.ClassicalHJ	_private.Equipartitions.Quantitative.ClassicalHJ.0.Equipartitions.threshold_line	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.FiniteRamsey	_private.Equipartitions.Quantitative.FiniteRamsey.0.Equipartitions.finiteRamsey_bounded._proof_1_3	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.Tagged	Equipartitions.taggedEval.match_1	
+Equipartitions.Quantitative.Expressions	Equipartitions.instReprLengthExpr.repr._sunfold	
+Equipartitions.HalesJewett.Amplification	_private.Equipartitions.HalesJewett.Amplification.0.Equipartitions.Insensitive.orbit_density_gt._simp_1_1	propext
+Equipartitions.Dual	_private.Equipartitions.Dual.0.Equipartitions.Dual.many._proof_1_1	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.RankedPositive	Equipartitions.ranked_coordinate_and_symmetric	propext,Classical.choice,Quot.sound
+Equipartitions.HalesJewett.Positive	Equipartitions.good_action	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.PartitionBounds	_private.Equipartitions.Quantitative.PartitionBounds.0.Equipartitions.rankTransfer_self._proof_1_3	propext,Quot.sound
+Equipartitions.Quantitative.FiniteRamsey	_private.Equipartitions.Quantitative.FiniteRamsey.0.Equipartitions.end_step._proof_1_4	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.ClassicalHJ	Equipartitions.classicalHJBudget_alphabet_mono	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.DualRamsey	Equipartitions.Dual.signature	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.Uniform	Equipartitions.primrec_uniformActionBudget	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.DualRamsey	_private.Equipartitions.Quantitative.DualRamsey.0.Equipartitions.Dual.select_firsts._proof_1_1	propext,Classical.choice,Quot.sound
+Equipartitions.HalesJewett.Composition	Equipartitions.OneWordInsensitive.relabel	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.PartitionStatements	_private.Equipartitions.Quantitative.PartitionStatements.0.Equipartitions.tailCeiling_mono._proof_1_1	propext,Quot.sound
+Equipartitions.Quantitative.Expressions	Equipartitions.LengthExpr.compose.injEq	propext
+Equipartitions.Quantitative.ArithmeticLayers	Equipartitions.ArithmeticLayer.below.ident	propext
+Equipartitions.Quantitative.DualFusion	Equipartitions.Dual.push.eq_1	
+Equipartitions.Quantitative.Ranked	Equipartitions.LengthExpr.rank.eq_1	
+Equipartitions.HalesJewett.Positive	Equipartitions.RearrangementClass	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.ClassicalHJ	Equipartitions.classicalHJBudget.eq_2	propext
+Equipartitions.HalesJewett.Products	Equipartitions.Insensitive.oneWord	propext,Classical.choice,Quot.sound
+Equipartitions.Profiles	_private.Equipartitions.Profiles.0.Equipartitions.profiles._proof_1_1	propext,Quot.sound
+Equipartitions.Quantitative.DualRamsey	Equipartitions.Dual.signature_sameFirsts	propext,Classical.choice,Quot.sound
+Equipartitions.Words.Basic	Equipartitions.count.compl	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.Expressions	Equipartitions.HasLengthExpr.density_le_one	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.DualFusion	_private.Equipartitions.Quantitative.DualFusion.0.Equipartitions.Dual.firsts_bounded._proof_1_2	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.Uniform	_private.Equipartitions.Quantitative.Uniform.0.Equipartitions.prescribedDensity_uniform_bounded._proof_1_1	propext,Classical.choice,Quot.sound
+Equipartitions.HalesJewett.Composition	Equipartitions.composeBlock.match_1	
+Equipartitions.Quantitative.FiniteRamsey	_private.Equipartitions.Quantitative.FiniteRamsey.0.Equipartitions.Ordered	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.ClassicalHJ	_private.Equipartitions.Quantitative.ClassicalHJ.0.Equipartitions.classicalHJBudget_pos._proof_1_4	propext,Quot.sound
+Equipartitions.HalesJewett.PrescribedDensity	_private.Equipartitions.HalesJewett.PrescribedDensity.0.Equipartitions.prescribed_at_exact._proof_1_1	propext,Classical.choice,Quot.sound
+Equipartitions.Partite	Equipartitions.Uniform	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.FiniteRamsey	_private.Equipartitions.Quantitative.FiniteRamsey.0.Equipartitions.end_step._proof_1_3	propext,Classical.choice,Quot.sound
+Equipartitions.Partite	Equipartitions.content_comp	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.RankedPositive	_private.Equipartitions.Quantitative.RankedPositive.0.Equipartitions.rank_transfer_le	propext,Quot.sound
+Equipartitions.Bounds	Equipartitions.primrec_padding_length	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.Expressions	Equipartitions.LengthExpr.eval	propext
+Equipartitions.Words.Frequencies	Equipartitions.exists_balanced_prefix	propext,Classical.choice,Quot.sound
+Equipartitions.HalesJewett.Involution	Equipartitions.involutionRel._proof_1	
+Equipartitions.Quantitative.DualRamsey	_private.Equipartitions.Quantitative.DualRamsey.0.Equipartitions.Dual.dualRamsey_bounded._proof_1_3	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.Evaluation	Equipartitions.LengthExpr.eval_le_iterate	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.Evaluation	_private.Equipartitions.Quantitative.Evaluation.0.Equipartitions.evaluationStep_inner._proof_1_1	propext,Quot.sound
+Equipartitions.WeightedProfiles	_private.Equipartitions.WeightedProfiles.0.Equipartitions.weightedWords._proof_1_6	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.Majorants	Equipartitions.binary_tagged_bound	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.Operations	_private.Equipartitions.Quantitative.Operations.0.Equipartitions.TaggedBound.extend._proof_1_2	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.Expressions	Equipartitions.LengthExpr.expand.sizeOf_spec	
+Equipartitions.Words.Rearrangements	Equipartitions.wordAction._proof_1	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.PartitionBounds	_private.Equipartitions.Quantitative.PartitionBounds.0.Equipartitions.rankTransfer_self	propext,Quot.sound
+Equipartitions.HalesJewett.CharacterDensity	_private.Equipartitions.HalesJewett.CharacterDensity.0.Equipartitions.prescribedCharacterDensity._proof_1_1	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.FiniteRamsey	_private.Equipartitions.Quantitative.FiniteRamsey.0.Equipartitions.EndStable.eq_1	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.ArithmeticLayers	Equipartitions.ArithmeticLayer.comp₂	propext
+Equipartitions.Quantitative.RankedPositive	_private.Equipartitions.Quantitative.RankedPositive.0.Equipartitions.scale_perm	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.DualRamsey	_private.Equipartitions.Quantitative.DualRamsey.0.Equipartitions.Dual.dualRamsey_bounded._proof_1_2	propext,Quot.sound
+Equipartitions.Quantitative.RankedPositive	_private.Equipartitions.Quantitative.RankedPositive.0.Equipartitions.ranked_coordinate_and_symmetric._proof_1_6	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.Expressions	Equipartitions.LengthExpr.parameter._f	
+Equipartitions.HalesJewett.Positive	Equipartitions.coordinate_good	propext,Classical.choice,Quot.sound
+Equipartitions.HalesJewett.Statements	Equipartitions.Good	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.Ranked	Equipartitions.RankedExpr.mono_rel	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.FiniteRamsey	_private.Equipartitions.Quantitative.FiniteRamsey.0.Equipartitions.end_sequence._proof_1_1	propext,Classical.choice,Quot.sound
+Equipartitions.Dual	_private.Equipartitions.Dual.0.Equipartitions.Dual.select._proof_1_3	propext,Classical.choice,Quot.sound
+Equipartitions.Partite	Equipartitions.partiteFin	propext,Classical.choice,Quot.sound
+Equipartitions.Words.Basic	Equipartitions.count.prod	propext,Classical.choice,Quot.sound
+Equipartitions.Words.Rearrangements	Equipartitions.content_reindex	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.ClassicalHJ	_private.Equipartitions.Quantitative.ClassicalHJ.0.Equipartitions.collapse_subspace._proof_1_1	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.Expressions	Equipartitions.QuantitativeGood	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.ClassicalHJ	Equipartitions.primrec_classicalHJBudget	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.Expressions	Equipartitions.LengthExpr.brecOn	
+Equipartitions.Quantitative.FiniteRamsey	Equipartitions.finite_pigeonhole	propext,Classical.choice,Quot.sound
+Equipartitions.HalesJewett.Positive	Equipartitions.RearrangedRows.map	propext,Classical.choice,Quot.sound
+Equipartitions.HalesJewett.Statements	Equipartitions.GoodAction	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.Evaluation	_private.Equipartitions.Quantitative.Evaluation.0.Equipartitions.TaggedBound.den_le._simp_1_1	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.Evaluation	Equipartitions.LengthExpr.eval.eq_4	propext
+Equipartitions.Quantitative.ClassicalHJ	Equipartitions.classicalStep_self	propext,Quot.sound
+Equipartitions.Quantitative.Composition	_private.Equipartitions.Quantitative.Composition.0.Equipartitions.composeBlock.match_1.splitter	
+Equipartitions.Quantitative.FiniteRamsey	Equipartitions.ramseyBudget.eq_1	propext
+Equipartitions.HalesJewett.Composition	Equipartitions.composeBlock.eq_1	
+Equipartitions.Quantitative.Evaluation	Equipartitions.LengthExpr.eval.eq_def	propext
+Equipartitions.HalesJewett.Composition	Equipartitions.OneWordInsensitive.mono_rel	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.Majorants	Equipartitions.innerBudget	propext
+Equipartitions.Words.Frequencies	Equipartitions.actSymbol_injective	propext,Quot.sound
+Equipartitions.HalesJewett.Amplification	Equipartitions.amplifyLetter.eq_1	
+Equipartitions.HalesJewett.Involution	Equipartitions.two_element_regular	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.FiniteRamsey	_private.Equipartitions.Quantitative.FiniteRamsey.0.Equipartitions.finiteRamsey_bounded._proof_1_8	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.Uniform	Equipartitions.RankedExpr.amplify	propext,Classical.choice,Quot.sound
+Equipartitions.HalesJewett.Positive	Equipartitions.splitWord	propext
+Equipartitions.Profiles	_private.Equipartitions.Profiles.0.Equipartitions.profiles._proof_1_2	propext,Quot.sound
+Equipartitions.Quantitative.Evaluation	Equipartitions.RankedExpr.bounded	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.Tagged	Equipartitions.taggedEval_none	
+Equipartitions.Words.Basic	Equipartitions.count.sum	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.ArithmeticLayers	Equipartitions.ArithmeticLayer.below.natPow	propext
+Equipartitions.Quantitative.Expressions	Equipartitions.HasLengthExpr.compose	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.Tagged	Equipartitions.taggedEval.eq_2	
+Equipartitions.Quantitative.FiniteRamsey	Equipartitions.ramseyStep	propext
+Equipartitions.Quantitative.ArithmeticLayers	Equipartitions.layer_binaryTaggedBudget	propext
+Equipartitions.Profiles	_private.Equipartitions.Profiles.0.Equipartitions.Uniform.reflect._proof_1_1	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.ArithmeticLayers	Equipartitions.ArithmeticLayer.natPred	
+Equipartitions.Dual	_private.Equipartitions.Dual.0.Equipartitions.Dual.many	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.Transfer	Equipartitions.unionBudget	propext
+Equipartitions.Quantitative.Majorants	Equipartitions.TaggedBound	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.Ranked	Equipartitions.RankedExpr.extend	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.Majorants	_private.Equipartitions.Quantitative.Majorants.0.Equipartitions.binary_tagged_bound._proof_1_1	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.Tagged	_private.Equipartitions.Quantitative.Tagged.0.Equipartitions.taggedEval.match_1.eq_2	
+Equipartitions.Words.Blocks	_private.Equipartitions.Words.Blocks.0.Equipartitions.VariableWord.isVariable.match_1.eq_2	
+Equipartitions.Quantitative.Tagged	Equipartitions.taggedAt_step	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.PartitionBounds	Equipartitions.uniformActionBudget_mono	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.Prescribed	Equipartitions.numerator_le_den	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.Expressions	Equipartitions.lengthExpr_constant_name	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.RankedPositive	Equipartitions.RankedRegularGood	propext,Classical.choice,Quot.sound
+Equipartitions.HalesJewett.Composition	Equipartitions.VariableWord.eval.eq_1	
+Equipartitions.Quantitative.Evaluation	Equipartitions.iterate_step_count_mono	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.FiniteRamsey	_private.Equipartitions.Quantitative.FiniteRamsey.0.Equipartitions.end_step	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.Expressions	_private.Equipartitions.Quantitative.Expressions.0.Equipartitions.instReprLengthExpr.repr.match_1	
+Equipartitions.HalesJewett.CharacterDensity	_private.Equipartitions.HalesJewett.CharacterDensity.0.Equipartitions.prescribedCharacterDensity._proof_1_3	propext,Classical.choice,Quot.sound
+Equipartitions.HalesJewett.Amplification	_private.Equipartitions.HalesJewett.Amplification.0.Equipartitions.amplifyLetter.match_1.eq_2	
+Equipartitions.HalesJewett.PrescribedDensity	Equipartitions.exists_prefix_counts	propext,Classical.choice,Quot.sound
+Equipartitions.WeightedProfiles	_private.Equipartitions.WeightedProfiles.0.Equipartitions.weightedProfiles._proof_1_5	propext,Classical.choice,Quot.sound
+Equipartitions.HalesJewett.PrescribedDensity	_private.Equipartitions.HalesJewett.PrescribedDensity.0.Equipartitions.VariableWord.isVariable.match_1.splitter	
+Equipartitions.Quantitative.PartitionBounds	_private.Equipartitions.Quantitative.PartitionBounds.0.Equipartitions.weightedProfiles_bounded._proof_1_7	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.Ranked	Equipartitions.RankedExpr.mono_family	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.Operations	Equipartitions.TaggedBound.relabel	propext,Classical.choice,Quot.sound
+Equipartitions.WeightedProfiles	_private.Equipartitions.WeightedProfiles.0.Equipartitions.weightedProfileCoarsenings._proof_1_1	propext,Classical.choice,Quot.sound
+Equipartitions.HalesJewett.Positive	Equipartitions.rearrangementProjection._proof_1	propext,Classical.choice,Quot.sound
+Equipartitions.HalesJewett.CharacterDensity	_private.Equipartitions.HalesJewett.CharacterDensity.0.Equipartitions.prescribedCharacterDensity._proof_1_8	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.PartitionBounds	Equipartitions.layer_weightedBudget	propext,Quot.sound
+Equipartitions.Quantitative.Majorants	Equipartitions.amplifyBudget.eq_1	propext
+Equipartitions.Quantitative.ArithmeticLayers	Equipartitions.layer_rankBudget	propext,Quot.sound
+Equipartitions.Quantitative.ClassicalHJ	_private.Equipartitions.Quantitative.ClassicalHJ.0.Equipartitions.threshold_line._proof_1_4	propext,Classical.choice,Quot.sound
+Equipartitions.Profiles	_private.Equipartitions.Profiles.0.Equipartitions.split_content	propext,Classical.choice,Quot.sound
+Equipartitions.Dual	_private.Equipartitions.Dual.0.Equipartitions.Dual.select	propext,Classical.choice,Quot.sound
+Equipartitions.WeightedProfiles	_private.Equipartitions.WeightedProfiles.0.Equipartitions.finiteDualFusion._proof_1_1	propext,Quot.sound
+Equipartitions.Quantitative.Expressions	Equipartitions.LengthExpr.binary.elim	
+Equipartitions.Quantitative.Evaluation	_private.Equipartitions.Quantitative.Evaluation.0.Equipartitions.LengthExpr.cost.match_1.eq_1	
+Equipartitions.HalesJewett.Positive	_private.Equipartitions.HalesJewett.Positive.0.Equipartitions.split_factor._proof_1_1	propext,Classical.choice,Quot.sound
+Equipartitions.Partite	Equipartitions.tailStabilization	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.Majorants	Equipartitions.primrec_amplifyBudget	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.Uniform	_private.Equipartitions.Quantitative.Uniform.0.Equipartitions.RankedExpr.amplify._proof_1_1	propext,Classical.choice,Quot.sound
+Equipartitions.Quantitative.ClassicalHJ	Equipartitions.classicalHJBudget.eq_1	propext
+Equipartitions.Quantitative.Ranked	Equipartitions.LengthExpr.rank.eq_3	
+PROJECT_AXIOMS_DONE	943	159

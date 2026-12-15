@@ -45,3 +45,11 @@ checks passed, and the complete Lake build and independent statement
 checks passed. The log includes named transitive axiom checks for all
 new main conclusions and numerical certificates. See the accompanying
 logs; the root kernel replay and component replay are separate checks.
+
+The separate transitive axiom inventory passed for 943 accessible
+declarations (159 were unavailable for direct enumeration). The only
+reported axioms are `propext`, `Classical.choice`, and `Quot.sound`.
+All eight changed or new proof modules passed individual kernel replay,
+and a fresh kernel replay of the entire Equipartitions import closure
+also passed. The checked production sources are identical to
+commit 52655eebbbca47881bcbf79f6f5616cb9d4f167e.
