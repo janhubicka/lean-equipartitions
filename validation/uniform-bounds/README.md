@@ -36,3 +36,10 @@ All production sources are reachable and pass hygiene checking; the
 full Lake build and expanded statement/axiom checks passed. The pinned
 dependency trees were verified independently. The kernel replay uses
 Lean's own kernel. See the accompanying logs.
+
+The separate transitive axiom inventory passed for 781 accessible
+declarations (142 names were unavailable for direct enumeration).
+The only reported axioms are `propext`, `Classical.choice` and
+`Quot.sound`. A fresh kernel replay of the entire Equipartitions
+import closure passed. The checked production sources are identical
+to commit 7b0a538c58789890b913e8d9dfeb6d5203c1f221.
