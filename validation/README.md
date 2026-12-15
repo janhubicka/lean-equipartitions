@@ -40,3 +40,10 @@ statements, local checks and precise boundary of the quantitative validation.
 See [tagged-bounds](tagged-bounds/README.md) for the later local checks
 of the full prescribed-density bound with fixed finite action. Uniformity
 in group and alphabet cardinality is not yet proved.
+
+## Uniform prescribed-density witness bounds
+
+See [uniform-bounds](uniform-bounds/README.md) for the later local checks
+of the uniform primitive-recursive bound for all finite actions, and the
+two-layer arithmetic certificate for the G^5 conclusion. The hierarchy
+comparison and quantitative dual Ramsey/partition estimates remain separate.

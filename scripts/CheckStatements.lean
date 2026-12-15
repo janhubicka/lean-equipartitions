@@ -125,3 +125,17 @@ example {A F : Type*} {n : ℕ} (v : VariableWord A F n) :
 #print axioms Equipartitions.regular_primrec_tagged_bound
 #print axioms Equipartitions.primrec_fixedActionBudget
 #print axioms Equipartitions.prescribedDensity_fixedAction_primrec
+
+-- Uniform cardinality-dependent length certificates.
+#check Equipartitions.RankedExpr
+#check Equipartitions.RankedExpr.bounded
+#check Equipartitions.ranked_coordinate_and_symmetric
+#check Equipartitions.regular_uniform_primrec
+#check Equipartitions.primrec_uniformActionBudget
+#check Equipartitions.prescribedDensity_uniform_bounded
+#check Equipartitions.layer_uniformActionBudget
+#print axioms Equipartitions.ranked_regular_good
+#print axioms Equipartitions.regular_uniform_primrec
+#print axioms Equipartitions.primrec_uniformActionBudget
+#print axioms Equipartitions.prescribedDensity_uniform_bounded
+#print axioms Equipartitions.layer_uniformActionBudget

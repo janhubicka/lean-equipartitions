@@ -46,5 +46,18 @@ colour count ℓ, the entire conclusion of Theorem 1 holds at some length
 N with k < N ≤ B(α.den, ℓ, k). Here α.den is the reduced denominator
 and k is the prescribed prefix length. The tagged length proof uses
 `TaggedAt` and `LengthExpr`; it bounds permissible lengths, not merely
-formal expressions unrelated to the witnesses. The global uniform
-cardinality and hierarchy bounds in Theorem 4 remain open for validation.
+formal expressions unrelated to the witnesses. The global cardinality bound has now been checked too (below).
+
+
+## Uniform quantitative theorem
+
+`Quantitative/Uniform.lean` proves `primrec_uniformActionBudget` and
+`prescribedDensity_uniform_bounded`. Their common function depends only on
+|G|, |A|, α.den, ℓ and k. It bounds actual lengths at which all the conclusions
+of Theorem 1 hold for every colouring and prefix. In particular it is not
+a family of primitive-recursive functions chosen nonuniformly for each action.
+`Quantitative/ArithmeticLayers.lean` proves `layer_uniformActionBudget`:
+a syntactic certificate using two recursion layers over elementary operations.
+The standard hierarchy closure facts imply G^5 from this certificate; the
+hierarchy comparison is not itself formalized. The quantitative dual Ramsey
+bound and the numerical partition estimates in Theorem 4 remain unverified.

@@ -5,6 +5,7 @@ public import Equipartitions.HalesJewett.CharacterDensity
 public import Equipartitions.WeightedProfiles
 public import Equipartitions.Bounds
 public import Equipartitions.Quantitative.Prescribed
+public import Equipartitions.Quantitative.ArithmeticLayers
 
 /-! # Equipartitions
 

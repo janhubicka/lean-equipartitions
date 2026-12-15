@@ -40,7 +40,7 @@ theorem primrec_fixedActionBudget {B : ℕ → ℕ} (hB : Primrec B) (r a q U : 
       (Primrec.nat_mul.comp (Primrec.nat_mul.comp hk (Primrec.const a))
         (Primrec.nat_mul.comp Primrec.fst hpow)) ho) (Primrec.const r)
 
-private theorem canonical_positive_fraction {ρ : ℚ} (h0 : 0 < ρ) (h1 : ρ < 1) :
+theorem canonical_positive_fraction {ρ : ℚ} (h0 : 0 < ρ) (h1 : ρ < 1) :
     0 < ρ.num.natAbs ∧ ρ.num.natAbs < ρ.den ∧
       (ρ.num.natAbs : ℚ)/ρ.den = ρ := by
   have hn := Rat.num_pos.mpr h0
@@ -53,7 +53,7 @@ private theorem canonical_positive_fraction {ρ : ℚ} (h0 : 0 < ρ) (h1 : ρ < 
     (div_lt_one (by positivity)).1 (he.trans_lt h1)
   exact ⟨hp,by exact_mod_cast hpq,he⟩
 
-private theorem numerator_le_den {γ : ℚ} (h0 : 0 < γ) (h1 : γ ≤ 1) :
+theorem numerator_le_den {γ : ℚ} (h0 : 0 < γ) (h1 : γ ≤ 1) :
     γ.num.natAbs ≤ γ.den := by
   have hh : (γ.num.natAbs : ℤ) = γ.num := Int.natAbs_of_nonneg (Rat.num_pos.mpr h0).le
   have he : (γ.num.natAbs : ℚ)/γ.den = γ := by

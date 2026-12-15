@@ -10,7 +10,7 @@ Lean 4 companion and reusable library for [The homogeneous dual Ramsey theorem v
 
 [Theorems 2 and 3](Equipartitions/WeightedProfiles.lean#L495) are unconditional consequences of the manuscript’s new weighted completion proof; the older statements in Profiles.lean are retained. [Fact 1](Equipartitions/Dual.lean#L298) is proved from mathlib’s ordinary Hales–Jewett theorem by induction on the number of classes. A monochromatic line makes the last choice irrelevant whenever all labels have already appeared. Stabilizing the first occurrence of the last label then reduces the problem to pigeonhole. The proof covers all coarsenings, not only a selected family of mergers. Theorem 3 uses integer numerators with a common denominator for rational profiles.
 
-The [statement crosswalk](docs/wiki/Formalised-statements.md) describes the proofs and their correspondence to the paper. See [local validation](validation/README.md) for the exact checks. The quantitative estimates include a primitive-recursive bound for each fixed finite action (see below); the final uniform primitive-recursive and Grzegorczyk-class bounds and concluding applications are not certified. The extra restricted-constant-alphabet and unspecified-positive-density variants of the product argument are not separately certified.
+The [statement crosswalk](docs/wiki/Formalised-statements.md) describes the proofs and their correspondence to the paper. See [local validation](validation/README.md) for the exact checks. The quantitative estimates include a uniform primitive-recursive bound for Theorem 1 (see below); the quantitative dual Ramsey bound, partition-theorem bounds and fully formal Grzegorczyk-class comparisons and concluding applications are not certified. The extra restricted-constant-alphabet and unspecified-positive-density variants of the product argument are not separately certified.
 
 ## Further checked extensions
 
@@ -35,7 +35,14 @@ The new [Quantitative](Equipartitions/Quantitative) modules establish:
 - [`regular_primrec_tagged_bound`](Equipartitions/Quantitative/Positive.lean): each fixed finite group has a positive rational density and a primitive-recursive majorant for the common witness length.
 - [`prescribedDensity_fixedAction_primrec`](Equipartitions/Quantitative/Prescribed.lean): for every fixed finite group action on a nonempty finite alphabet, a single primitive-recursive function of (density denominator, colours, prefix length) bounds actual lengths satisfying the complete Theorem 1 conclusion. It includes the amplification count, transfer to orbits, denominator bound and exact padding.
 
-This is not yet a primitive-recursive majorant *uniform in the group and alphabet sizes*. The size/parameter and initial-density denominator estimates for the positive proof expressions still need to be propagated uniformly through the symmetric-group induction; Shelah's quantitative Graham–Rothschild bound and the Grzegorczyk hierarchy estimates are likewise outstanding.
+The subsequent [uniformity proof](Equipartitions/Quantitative/Uniform.lean) removes the fixed-action restriction:
+
+- `RankedExpr` adds an explicit rank to length certificates. The rank is additive under composition and increases by only the relevant cardinality under extension and expansion.
+- `ranked_coordinate_and_symmetric` and `ranked_regular_good` bound the rank in the positive-density induction purely in terms of the group cardinality. A one-colour witness bounds its density denominator.
+- `rankedBudget` evaluates all certificates of bounded rank using a single fixed monotone numerical step. `primrec_uniformActionBudget` and `prescribedDensity_uniform_bounded` together prove a common primitive-recursive majorant for the entire Theorem 1 conclusion, in (group size, alphabet size, reduced density denominator, colours, prefix length). The orbit count is absorbed into the alphabet size.
+- [`layer_uniformActionBudget`](Equipartitions/Quantitative/ArithmeticLayers.lean) checks a two-layer recursion certificate over elementary arithmetic for this same bound. Under the standard hierarchy closure facts cited in the manuscript this suffices for the G^5 estimate. The arithmetic-layer predicate is a syntactic certificate, **not** a formal definition of the Grzegorczyk classes; the comparison with the standard hierarchy has not independently been formalized in Lean.
+
+The remaining quantitative tasks are the uniform Shelah/Graham–Rothschild bound (ordinary dual Ramsey is already proved qualitatively) and its use for the G^6 partition estimates. Theorem 4 as a whole remains partially certified.
 
 ## Use and reproduce
 
