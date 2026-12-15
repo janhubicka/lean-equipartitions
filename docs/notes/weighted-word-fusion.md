@@ -1,13 +1,12 @@
 # Weighted multidimensional Hales–Jewett / Graham–Rothschild
 
-A possible alternative organization of the proof in the paper. The manuscript
-remains unchanged. The character-density corollary has a separate checked Lean
-module. The direct weighted partition result for a fixed arity is checked
-in [`WeightedProfiles.lean`](../../Equipartitions/WeightedProfiles.lean),
-as is the simultaneous weighted word statement `weightedWords`. For
-simultaneous arities the Lean proof uses repeated uniform profile embeddings
-(`weightedFusion`); the one-tail proof below uses first-occurrence fusion
-instead and has not been separately formalized.
+This organization is now used in the manuscript. The character-density
+corollary has a separate checked Lean module. Both the fixed-arity weighted
+partition theorem and the simultaneous theorem `weightedWords` are checked
+in [WeightedProfiles.lean](../../Equipartitions/WeightedProfiles.lean).
+The proof uses ordinary dual Ramsey fusion followed by a single tail
+stabilization, not repeated uniform profile embeddings. The previous
+`weightedFusion` is retained as an independent library result.
 
 ## Arbitrary positive character densities
 

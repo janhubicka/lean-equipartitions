@@ -48,6 +48,57 @@ theorem oneWordInsensitive_of_indexed (hε : 0 < ε) (hε' : ε ≤ 1)
   obtain ⟨w, hd, hc⟩ := hI (fun v => χ (v ∘ e.symm))
   exact ⟨w ∘ e.symm, (density_reindex w e.symm).trans hd, hc⟩
 
+/-- A single product step at specified lengths, with no further choice of
+length. The two palettes have cardinalities |C|^|X| and |C|^(|A|^(ka)). -/
+theorem products_step [Fintype A] [Fintype X] (k a b : ℕ) (ha : 0 < a) (hb : 0 < b)
+    (C : Type s)
+    (hprev : ∀ χ : (Fin k → Word A a) → (X → C),
+      ∃ w : Fin k → VariableWord A F a,
+        (∀ i, density (w i) = ε) ∧
+        ∀ xs ys : Fin k → X, (∀ i, R.r (xs i) (ys i)) →
+          χ (fun i => eval family (w i) (xs i)) = χ (fun i => eval family (w i) (ys i)))
+    (hlast : ∀ χ : Word A b → ((Fin k → Word A a) → C),
+      ∃ w : VariableWord A F b, density w = ε ∧
+        ∀ x y, R.r x y → χ (eval family w x) = χ (eval family w y)) :
+    ∀ χ : (Fin (k+1) → Word A (a*b)) → C,
+      ∃ w : Fin (k+1) → VariableWord A F (a*b),
+        (∀ i, density (w i) = ε) ∧
+        ∀ xs ys : Fin (k+1) → X, (∀ i, R.r (xs i) (ys i)) →
+          χ (fun i => eval family (w i) (xs i)) = χ (fun i => eval family (w i) (ys i)) := by
+  classical
+  let : Nonempty (Fin a) := ⟨⟨0, ha⟩⟩
+  let : Nonempty (Fin b) := ⟨⟨0, hb⟩⟩
+  let e : Fin a × Fin b ≃ Fin (a * b) := finProdFinEquiv
+  intro χ
+  let left : Word A a → Word A (a * b) := fun v i => v (e.symm i).1
+  let right : Word A b → Word A (a * b) := fun v i => v (e.symm i).2
+  let χ' (u : Fin k → Word A a) (v : Word A b) : C :=
+    χ (Fin.cons (right v) (fun i => left (u i)))
+  obtain ⟨v, hv, hc⟩ := hlast (fun z u => χ' u z)
+  obtain ⟨u, hu, he⟩ := hprev (fun z x => χ' z (eval family v x))
+  let w : Fin (k + 1) → VariableWord A F (a * b) :=
+    Fin.cons (fun i => v (e.symm i).2) (fun j i => u j (e.symm i).1)
+  refine ⟨w, ?_, ?_⟩
+  · intro i
+    refine Fin.cases ?_ (fun j => ?_) i
+    · change density ((fun ij : Fin a × Fin b => v ij.2) ∘ e.symm) = ε
+      rw [density_reindex, density_repeat_right, hv]
+    · change density ((fun ij : Fin a × Fin b => u j ij.1) ∘ e.symm) = ε
+      rw [density_reindex, density_repeat_left, hu]
+  · intro xs ys hxy
+    let ux := fun j : Fin k => eval family (u j) (xs j.succ)
+    let uy := fun j : Fin k => eval family (u j) (ys j.succ)
+    have eqx : (fun i => eval family (w i) (xs i)) =
+        Fin.cons (right (eval family v (xs 0))) (fun j => left (ux j)) := by
+      funext i; refine Fin.cases ?_ (fun j => ?_) i <;> rfl
+    have eqy : (fun i => eval family (w i) (ys i)) =
+        Fin.cons (right (eval family v (ys 0))) (fun j => left (uy j)) := by
+      funext i; refine Fin.cases ?_ (fun j => ?_) i <;> rfl
+    rw [eqx, eqy]
+    change χ' ux (eval family v (xs 0)) = χ' uy (eval family v (ys 0))
+    exact (congrFun (he (fun j => xs j.succ) (fun j => ys j.succ)
+      (fun j => hxy j.succ)) (xs 0)).trans (congrFun (hc (xs 0) (ys 0) (hxy 0)) uy)
+
 /-- A product of zero factors is allowed in the internal induction. -/
 theorem OneWordInsensitive.products_colors [Fintype A] [Fintype X]
     (h : OneWordInsensitive family R ε) (k : ℕ) :
@@ -72,38 +123,7 @@ theorem OneWordInsensitive.products_colors [Fintype A] [Fintype X]
       obtain ⟨a, ha, hprev⟩ := ih (X → C)
       -- The new block must be insensitive for every tuple of earlier words.
       obtain ⟨b, hb, hlast⟩ := h.colors ((Fin k → Word A a) → C)
-      let : Nonempty (Fin a) := ⟨⟨0, ha⟩⟩
-      let : Nonempty (Fin b) := ⟨⟨0, hb⟩⟩
-      let e : Fin a × Fin b ≃ Fin (a * b) := finProdFinEquiv
-      refine ⟨a * b, Nat.mul_pos ha hb, fun χ => ?_⟩
-      let left : Word A a → Word A (a * b) := fun v i => v (e.symm i).1
-      let right : Word A b → Word A (a * b) := fun v i => v (e.symm i).2
-      let χ' (u : Fin k → Word A a) (v : Word A b) : C :=
-        χ (Fin.cons (right v) (fun i => left (u i)))
-      obtain ⟨v, hv, hc⟩ := hlast (fun z u => χ' u z)
-      obtain ⟨u, hu, he⟩ := hprev (fun z x => χ' z (eval family v x))
-      let w : Fin (k + 1) → VariableWord A F (a * b) :=
-        Fin.cons (fun i => v (e.symm i).2) (fun j i => u j (e.symm i).1)
-      refine ⟨w, ?_, ?_⟩
-      · intro i
-        refine Fin.cases ?_ (fun j => ?_) i
-        · change density ((fun ij : Fin a × Fin b => v ij.2) ∘ e.symm) = ε
-          rw [density_reindex, density_repeat_right, hv]
-        · change density ((fun ij : Fin a × Fin b => u j ij.1) ∘ e.symm) = ε
-          rw [density_reindex, density_repeat_left, hu]
-      · intro xs ys hxy
-        let ux := fun j : Fin k => eval family (u j) (xs j.succ)
-        let uy := fun j : Fin k => eval family (u j) (ys j.succ)
-        have eqx : (fun i => eval family (w i) (xs i)) =
-            Fin.cons (right (eval family v (xs 0))) (fun j => left (ux j)) := by
-          funext i; refine Fin.cases ?_ (fun j => ?_) i <;> rfl
-        have eqy : (fun i => eval family (w i) (ys i)) =
-            Fin.cons (right (eval family v (ys 0))) (fun j => left (uy j)) := by
-          funext i; refine Fin.cases ?_ (fun j => ?_) i <;> rfl
-        rw [eqx, eqy]
-        change χ' ux (eval family v (xs 0)) = χ' uy (eval family v (ys 0))
-        exact (congrFun (he (fun j => xs j.succ) (fun j => ys j.succ)
-          (fun j => hxy j.succ)) (xs 0)).trans (congrFun (hc (xs 0) (ys 0) (hxy 0)) uy)
+      exact ⟨a*b, Nat.mul_pos ha hb, products_step k a b ha hb C hprev hlast⟩
 
 /-- Product lemma (the manuscript's `lem:products`). -/
 theorem OneWordInsensitive.insensitive [Fintype A] [Fintype X]

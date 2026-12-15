@@ -126,14 +126,18 @@ private theorem positive_fraction {r : ℚ} (h0 : 0 < r) (h1 : r < 1) :
   have hpq : (p : ℚ) < q := (div_lt_one (by positivity)).1 (he.trans_lt h1)
   exact ⟨p,q,hp,by exact_mod_cast hpq,he⟩
 
-/-- Symmetrization and padding. Any sufficiently high insensitive density
-yields the full conclusion at exactly `α`, including the prefix and counts. -/
-theorem prescribed_at {G A : Type*} [Group G] [MulAction G A] [Fintype G] [Fintype A] [Nonempty A]
-    {α γ : ℚ} (hγ : Insensitive (actionFamily G A) (MulAction.orbitRel G A) γ)
+/-- Exact witness length for the padding step, given an insensitive word length
+and a fraction P/Q representing α/γ. -/
+theorem prescribed_at_exact {G A : Type*} [Group G] [MulAction G A] [Fintype G] [Fintype A] [Nonempty A]
+    {α γ : ℚ} (hγ : γ ≤ 1)
     (hα : 0 < α) (hαγ : α < γ)
     (hgap : ((Fintype.card A : ℚ) + Fintype.card G + 1)*(1-γ) < 1-α)
-    (ℓ k : ℕ) (hℓ : 0 < ℓ) :
-    ∃ N : ℕ, k < N ∧
+    (ℓ k P Q L : ℕ) (hℓ : 0 < ℓ) (hP : 0 < P) (hPQ : P < Q)
+    (hfrac : (P : ℚ)/Q = α/γ) (hL : 0 < L)
+    (hwitness : ∀ χ : Word A L → Fin ℓ, ∃ v : VariableWord A G L,
+      density v = γ ∧ ∀ x y : A, (MulAction.orbitRel G A).r x y →
+        χ (eval (actionFamily G A) v x) = χ (eval (actionFamily G A) v y)) :
+    ∃ N : ℕ, N = (k+1) * Fintype.card A * Q * L * Fintype.card G ∧ k < N ∧
       ∀ (χ : Word A N → Fin ℓ) (z : Word A k),
         ∃ v : VariableWord A G N,
           HasPrefix v z ∧ density v = α ∧
@@ -144,10 +148,7 @@ theorem prescribed_at {G A : Type*} [Group G] [MulAction G A] [Fintype G] [Finty
             (1-α) * (N : ℚ) / (Fintype.card A : ℚ)) := by
   classical
   have hγpos : 0 < γ := hα.trans hαγ
-  obtain ⟨P,Q,hP,hPQ,hfrac⟩ := positive_fraction (div_pos hα hγpos)
-    ((div_lt_one hγpos).2 hαγ)
   have hQ : 0 < Q := hP.trans hPQ
-  obtain ⟨L,hL,hwitness⟩ := hγ.oneWord.2.2 ℓ hℓ
   let : Nonempty (Fin L) := ⟨⟨0,hL⟩⟩
   let D := L * Fintype.card G
   let M := (k+1) * Fintype.card A
@@ -177,7 +178,13 @@ theorem prescribed_at {G A : Type*} [Group G] [MulAction G A] [Fintype G] [Finty
   let et : Fin t × (Fin L × G) ≃ Fin (t*D) :=
     (Fintype.equivFin _).trans (finCongr (by simp [D]))
   let E : I ≃ Fin N := (Equiv.sumCongr (Equiv.refl _) et).trans finSumFinEquiv
-  refine ⟨N,hN,fun χ z => ?_⟩
+  have hNexact : N = (k+1) * Fintype.card A * Q * L * Fintype.card G := by
+    calc
+      N = (k+1) * Fintype.card A * (Q-P+P) * (L * Fintype.card G) := by
+        dsimp [N,m,b,t,D,M]
+        ring
+      _ = _ := by rw [Nat.sub_add_cancel hPQ.le]; ring
+  refine ⟨N,hNexact,hN,fun χ z => ?_⟩
   -- The number of variable sites is fixed before we see the coloring.
   obtain ⟨v₀,hd₀,_⟩ := hwitness (fun _ => ⟨0,hℓ⟩)
   let V := variableCount v₀
@@ -223,7 +230,7 @@ theorem prescribed_at {G A : Type*} [Group G] [MulAction G A] [Fintype G] [Finty
     rw [hmass] at sum'
     simp only [D, Nat.cast_mul] at sum'
     linarith
-  obtain ⟨hsmall,hspace⟩ := slack hL Fintype.card_pos hP hPQ hcross hv hc hγ.2.1 hα hgap
+  obtain ⟨hsmall,hspace⟩ := slack hL Fintype.card_pos hP hPQ hcross hv hc hγ hα hgap
   have hdecode (x : A) : decode (eval (actionFamily G A) v x) = c := by
     funext a
     unfold decode
@@ -300,6 +307,28 @@ theorem prescribed_at {G A : Type*} [Group G] [MulAction G A] [Fintype G] [Finty
         content z' b' + t * symbolCount (symmetrize v) (.inl b')
       exact hbal a b'
     simpa only [hd,Nat.card_fin] using constant_frequency w hu a
+
+/-- Symmetrization and padding at a prescribed density. -/
+theorem prescribed_at {G A : Type*} [Group G] [MulAction G A] [Fintype G] [Fintype A] [Nonempty A]
+    {α γ : ℚ} (hγ : Insensitive (actionFamily G A) (MulAction.orbitRel G A) γ)
+    (hα : 0 < α) (hαγ : α < γ)
+    (hgap : ((Fintype.card A : ℚ) + Fintype.card G + 1)*(1-γ) < 1-α)
+    (ℓ k : ℕ) (hℓ : 0 < ℓ) :
+    ∃ N : ℕ, k < N ∧
+      ∀ (χ : Word A N → Fin ℓ) (z : Word A k),
+        ∃ v : VariableWord A G N,
+          HasPrefix v z ∧ density v = α ∧
+          (∀ x y : A, (MulAction.orbitRel G A).r x y →
+            χ (eval (actionFamily G A) v x) = χ (eval (actionFamily G A) v y)) ∧
+          (∀ g : G, (symbolCount v (.inr g) : ℚ) = α * (N : ℚ) / (Fintype.card G : ℚ)) ∧
+          (∀ a : A, (symbolCount v (.inl a) : ℚ) =
+            (1-α) * (N : ℚ) / (Fintype.card A : ℚ)) := by
+  have hγpos : 0 < γ := hα.trans hαγ
+  obtain ⟨P,Q,hP,hPQ,hfrac⟩ := positive_fraction (div_pos hα hγpos)
+    ((div_lt_one hγpos).2 hαγ)
+  obtain ⟨L,hL,hwitness⟩ := hγ.oneWord.2.2 ℓ hℓ
+  obtain ⟨N,_,hN,H⟩ := prescribed_at_exact hγ.2.1 hα hαγ hgap ℓ k P Q L hℓ hP hPQ hfrac hL hwitness
+  exact ⟨N,hN,H⟩
 
 /-- Hales–Jewett with prescribed variable density (Theorem 1 of
 `equipartitions.tex`). This is the complete, unconditional statement. -/

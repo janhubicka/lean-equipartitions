@@ -72,3 +72,41 @@ example {A F : Type*} {n : ℕ} (v : VariableWord A F n) :
 #print axioms Equipartitions.weightedProfileCoarsenings
 #print axioms Equipartitions.weightedFusion
 #print axioms Equipartitions.weightedWords
+
+-- Single-tail weighted proof and quantitative witness reductions.
+#check Equipartitions.tailStabilization_at
+#check Equipartitions.finiteDualFusion
+#check Equipartitions.weightedProfiles_at
+#check Equipartitions.weightedProfiles_from_density
+#check Equipartitions.homogeneous_via_weighted
+#check Equipartitions.profileCoarsenings_via_weighted
+#check Equipartitions.twoProfiles_via_weighted
+#check Equipartitions.binary_at
+#check Equipartitions.prescribed_at_exact
+#check Equipartitions.products_step
+#check Equipartitions.products_bounded
+#check Equipartitions.binary_products_bounded
+#check Equipartitions.primrec_binary_product_bound
+#check Equipartitions.quantitative_orbit_density
+#check Equipartitions.profile_palette_card
+#check Equipartitions.tail_palette_card
+#check Equipartitions.primrec_padding_length
+#check Equipartitions.primrec_tail_colors
+#check Equipartitions.primrec_amplification_steps
+#check Equipartitions.primrec_budget_iteration
+#print axioms Equipartitions.tailStabilization_at
+#print axioms Equipartitions.finiteDualFusion
+#print axioms Equipartitions.homogeneous_via_weighted
+#print axioms Equipartitions.profileCoarsenings_via_weighted
+#print axioms Equipartitions.twoProfiles_via_weighted
+#print axioms Equipartitions.weightedProfiles_from_density
+#print axioms Equipartitions.binary_at
+#print axioms Equipartitions.prescribed_at_exact
+#print axioms Equipartitions.products_bounded
+#print axioms Equipartitions.binary_products_bounded
+#print axioms Equipartitions.primrec_binary_product_bound
+#print axioms Equipartitions.quantitative_orbit_density
+#print axioms Equipartitions.primrec_padding_length
+#print axioms Equipartitions.primrec_tail_colors
+#print axioms Equipartitions.primrec_amplification_steps
+#print axioms Equipartitions.primrec_budget_iteration

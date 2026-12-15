@@ -1,13 +1,13 @@
 # Statement crosswalk
 
-Statement baseline before updating proof text and markers: `janhubicka/equipartitions@bd5fe74850344333b83f30953d58e16ad39491e5:equipartitions.tex` (blob `f1c7676e42fea5db8ee3d802c011b85ad1320048`). Stable LaTeX labels are used rather than mutable theorem numbers. Names below are in namespace `Equipartitions`.
+Statement baseline: `janhubicka/equipartitions@e55f5e2701d4aa669b57e88c4ad07141f2940a46:equipartitions.tex` (blob `6e6adb3f99c98f1e081cd71cb8cf0bdd3ff0dcb5`), containing the new weighted parameter-word proof. Stable LaTeX labels are used rather than mutable theorem numbers. Names below are in namespace `Equipartitions`.
 
 | Manuscript | Lean declarations | Coverage |
 | --- | --- | --- |
 | Word notation; `def:relative-hj`, `def:good` | `VariableWord.eval`, `VariableWord.density`, `Insensitive`, `Good`, `GoodAction` | Exact named-symbol interpretation and rational density; independently checked against finite-position filters |
-| `lem:products` | [`OneWordInsensitive.insensitive`](../../Equipartitions/HalesJewett/Products.lean#L109) | Fixed-density product assertion; reverse implication `Insensitive.oneWord` |
+| `lem:products` | [`OneWordInsensitive.insensitive`](../../Equipartitions/HalesJewett/Products.lean#L129) | Fixed-density product assertion; reverse implication `Insensitive.oneWord` |
 | Observation following `lem:products` | [`OneWordInsensitive.extend`](../../Equipartitions/HalesJewett/Composition.lean#L59) | Basic extension property; the extra constant-alphabet restriction, though used by the construction, is not a separate formal statement |
-| `lem:disjoint` | [`binary_insensitive`](../../Equipartitions/HalesJewett/Involution.lean#L48), [`two_element_regular`](../../Equipartitions/HalesJewett/Involution.lean#L77) | Binary coordinate-projection proof, exact density 1/2, arbitrary mathlib group of order two |
+| `lem:disjoint` | [`binary_insensitive`](../../Equipartitions/HalesJewett/Involution.lean#L82), [`two_element_regular`](../../Equipartitions/HalesJewett/Involution.lean#L90) | Binary coordinate-projection proof, exact density 1/2, arbitrary mathlib group of order two |
 | Relabeling observation | [`Insensitive.relabel`](../../Equipartitions/HalesJewett/Composition.lean#L48), `OneWordInsensitive.mono_family`, `OneWordInsensitive.mono_rel` | Relabeling, including noninjective name maps and a weaker input relation |
 | `lem:composition` | [`Insensitive.compose_quotient`](../../Equipartitions/HalesJewett/Composition.lean#L137), `Insensitive.compose` | Exact product density; quotient version and a general representative-map version; composite names are pairs |
 | `cor:joins` | [`Insensitive.join`](../../Equipartitions/HalesJewett/Composition.lean#L149), [`insensitive_finset_sup`](../../Equipartitions/HalesJewett/Actions.lean#L51), `Insensitive.transfer_class`, `Insensitive.transfer`, `Insensitive.transfer_transitive`, `Insensitive.product`, `involution_insensitive` | Join and finite-union constructions in the more general named-family form, exact orbit-power transfer, product goodness, involutions. The paper's generated-group formulation follows by enlarging the family. |
@@ -15,11 +15,13 @@ Statement baseline before updating proof text and markers: `janhubicka/equiparti
 | `lem:positive` (B) | [`symmetric_good`](../../Equipartitions/HalesJewett/Positive.lean#L368), `coordinate_and_symmetric` | Regular symmetric-group actions; simultaneous induction with the coordinate assertion |
 | `cor:positive` | [`regular_good`](../../Equipartitions/HalesJewett/Positive.lean#L375) | Regular action of every finite group |
 | `lem:match` | [`Insensitive.amplify`](../../Equipartitions/HalesJewett/Amplification.lean#L32), `amplifyLetter_eval`, `Insensitive.amplify_iterate`, `Insensitive.orbit_density_gt` | Unified identity, exact amplified density, iteration and orbitwise high density |
-| `thm:dense` | [`prescribedDensity`](../../Equipartitions/HalesJewett/PrescribedDensity.lean#L306), `prescribed_at` | Full unconditional statement; final balancing and prefix preservation |
-| `lem:focus` | [`partiteFin`](../../Equipartitions/Partite.lean#L162), `partite`, `readAt_uniform` | Unconditional. The sum-type version is used in the reduction. |
+| `thm:dense` | [`prescribedDensity`](../../Equipartitions/HalesJewett/PrescribedDensity.lean#L335), `prescribed_at` | Full unconditional statement; final balancing and prefix preservation |
+| Tail stabilization | [`tailStabilization`](../../Equipartitions/Partite.lean#L176), `tailStabilization_at`, `readAt_uniform` | Unconditional. One prescribed-density application at the same witness length; the prefix need not be surjective. |
 | `fact:dual-ramsey` | [`finiteDualRamsey`](../../Equipartitions/Dual.lean#L298) | From mathlib’s `Combinatorics.Line.exists_mono_in_high_dimension`. |
-| `thm:main` | [`homogeneous`](../../Equipartitions/Profiles.lean#L162) | From Fact 1. |
-| `thm:profiles` | [`profileCoarsenings`](../../Equipartitions/Profiles.lean#L248), `profiles`, `twoProfiles` | From Fact 1, including the two-profile consequence. |
+| `thm:main` | [`homogeneous_via_weighted`](../../Equipartitions/WeightedProfiles.lean#L512) | Direct consequence of weighted completion. |
+| `thm:profiles` | [`profileCoarsenings_via_weighted`](../../Equipartitions/WeightedProfiles.lean#L495), [`twoProfiles_via_weighted`](../../Equipartitions/WeightedProfiles.lean#L527) | Direct consequences of weighted completion, including all coarsenings. |
+| `thm:weighted-words` | [`weightedWords`](../../Equipartitions/WeightedProfiles.lean#L328), `finiteDualFusion`, `weightedProfiles_at` | Factored class-map form; ordinary dual fusion, one tail stabilization, weighted completion. |
+| `thm:bounds` | [`Bounds.lean`](../../Equipartitions/Bounds.lean), `prescribed_at_exact` | Partial; binary product majorant, amplification density and denominator estimate, padding length, fixed-arity reduction. No global bound or hierarchy claim certified. |
 
 ## Correspondence and simplifications
 
@@ -30,6 +32,6 @@ Statement baseline before updating proof text and markers: `janhubicka/equiparti
 5. The two substitution identities for amplification are combined into `amplifyLetter_eval`. They hold for noncommutative groups. The vector coloring records all independent right multiplications before choosing the inner words.
 6. After symmetrization every variable contributes the same number of occurrences of a given letter at a given input. The contribution from constants is smaller than the original number of variable positions, so reduction modulo that number recovers the constants without knowing the witness. The prefix is completed by `exists_prefix_counts`; `translated_content` proves the counting identity. The stronger `prescribed_at` now requires explicit slack for both recovery and padding.
 7. Reading coordinate zero sends a constant block to its first letter and a permutation to the preimage of zero. Equal symbol frequencies imply uniformity separately on the two summands. The density balances them. The case of no tail uses the identity.
-8. A partition is its rigid class map. Colors are on all words; a coloring defined only on partitions extends arbitrarily. `Rigid.factor` proves that every class map constant on the fibres arises by a rigid merger. The two-profile proof multiplies the common denominator by the number of target classes to start the merger with the identity. It only needs positivity and the sum constraint for the target profile; impossible source profiles give vacuous conclusions.
+8. A partition is its rigid class map. Colors are on all words; a coloring defined only on partitions extends arbitrarily. `Rigid.factor` proves that every class map constant on the fibres arises by a rigid merger. The new proof chooses a prefix by ordinary dual fusion, stabilizes the tail once, then completes to the prescribed profile. It only needs positivity and the sum constraint for the target profile; impossible source profiles give vacuous conclusions.
 
-Not covered: quantitative estimates, the only-positive-density and restricted-constant ancillary variants of the product lemma, and the concluding applications.
+Not fully covered: the final quantitative estimates, the only-positive-density and restricted-constant ancillary variants of the product lemma, and the concluding applications.

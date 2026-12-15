@@ -98,15 +98,88 @@ theorem readAt_uniform [NeZero d] [Nonempty J] (j : J)
   change content π a = content π b
   cases a <;> cases b <;> simp [hl _ 0, hr _ j, eq]
 
+/-- The group-action input at a specified length for tail stabilization. -/
+def TailInputAt (d n : ℕ) (J K C : Type) [Fintype J] [Fintype K] [Fintype C] : Prop := by
+  classical
+  let : MulAction (Equiv.Perm J) (J → Fin d) := wordAction J (Fin d)
+  exact
+    let α : ℚ := Fintype.card J / ((d : ℚ) + Fintype.card J)
+    ∀ (χ : Word (J → Fin d) n → Fin (Fintype.card ((Fin d → K) → C)))
+      (z : Word (J → Fin d) d),
+      ∃ v : VariableWord (J → Fin d) (Equiv.Perm J) n,
+        HasPrefix v z ∧ density v = α ∧
+        (∀ x y : J → Fin d, (MulAction.orbitRel (Equiv.Perm J) (J → Fin d)).r x y →
+          χ (eval (actionFamily (Equiv.Perm J) (J → Fin d)) v x) =
+          χ (eval (actionFamily (Equiv.Perm J) (J → Fin d)) v y)) ∧
+        (∀ g : Equiv.Perm J, (symbolCount v (.inr g) : ℚ) =
+          α * (n : ℚ) / (Fintype.card (Equiv.Perm J) : ℚ)) ∧
+        (∀ a : J → Fin d, (symbolCount v (.inl a) : ℚ) =
+          (1-α) * (n : ℚ) / (Fintype.card (J → Fin d) : ℚ))
+
+/-- Tail stabilization uses precisely the witness length of its single
+prescribed-density input. -/
+theorem tailStabilization_at (d : ℕ) [NeZero d] (J K C : Type) [Fintype J] [Nonempty J]
+    [Fintype K] [Fintype C] [Nonempty C] {n : ℕ} (h : d < n)
+    (H : TailInputAt d n J K C) :
+    ∀ χ : Word K n → C,
+      ∃ π : Fin n → Fin d ⊕ J, Uniform π ∧
+        (∀ i, π (Fin.castLE h.le i) = .inl i) ∧
+        ∀ (f : Fin d → K) (u v : J → K),
+          (∀ j, ∃ i, f i = u j) → (∀ j, ∃ i, f i = v j) → content u = content v →
+          χ (Sum.elim f u ∘ π) = χ (Sum.elim f v ∘ π) := by
+  classical
+  let : MulAction (Equiv.Perm J) (J → Fin d) := wordAction J (Fin d)
+  let j := Classical.arbitrary J
+  let e := Fintype.equivFin ((Fin d → K) → C)
+  let α : ℚ := Fintype.card J / ((d : ℚ) + Fintype.card J)
+  unfold TailInputAt at H
+  dsimp only at H
+  intro χ
+  let col (u : Word (J → Fin d) n) := e (fun f => χ (fun i => f (u i j)))
+  obtain ⟨w,⟨_,hz⟩,hd,hm,hv,hc⟩ := H col (fun i _ => i)
+  let π := readAt d j ∘ w
+  refine ⟨π, readAt_uniform j w ?_ ?_ ?_, ?_, ?_⟩
+  · intro a b; exact_mod_cast (hc a).trans (hc b).symm
+  · intro a b; exact_mod_cast (hv a).trans (hv b).symm
+  · have Hn := Nat.zero_lt_of_lt h
+    let : Nonempty (Fin n) := ⟨⟨0,Hn⟩⟩
+    have H' := (density_eq_iff _ _).mp hd
+    rw [Nat.card_fin] at H'
+    -- The definition of TailInputAt has already unfolded the density.
+    field_simp at H'
+    have hq : (variableCount w : ℚ) * (d + (Fintype.card J : ℚ)) = Fintype.card J * (n:ℚ) := by
+      linarith
+    exact_mod_cast hq
+  · intro i; simp [π, hz, readAt]
+  intro f u v hu hv huv
+  let s (a : K) : Fin d := if h : ∃ i, f i = a then h.choose else 0
+  have hs (a : K) (h : ∃ i, f i = a) : f (s a) = a := by
+    unfold s; rw [dite_eq_left h]; exact h.choose_spec
+  have lift (u : J → K) (hu : ∀ j, ∃ i, f i = u j) :
+      (fun i => f (eval (actionFamily (Equiv.Perm J) (J → Fin d)) w (s ∘ u) i j)) =
+        Sum.elim f u ∘ π := by
+    funext i
+    cases hw : w i with
+    | inl a => simp [eval, π, readAt, hw]
+    | inr g =>
+      simp only [eval, π, readAt, Function.comp_apply, hw, Sum.map_inr, Sum.elim_inr]
+      exact hs _ (hu (g.symm j))
+  obtain ⟨p,hp'⟩ := (content_eq_iff u v).mp huv
+  have he : content (s ∘ u) = content (s ∘ v) :=
+    (content_eq_iff _ _).mpr ⟨p, by rw [← hp']; rfl⟩
+  have key := congrFun (e.injective (hm _ _ ((word_orbit_iff _ _).mpr he))) f
+  change χ (fun i => f (eval _ w (s ∘ u) i j)) = χ (fun i => f (eval _ w (s ∘ v) i j)) at key
+  rwa [lift u hu, lift v hv] at key
+
 /-- The suffix positions may be any finite type. Only one entry of each
 block is needed because the formal permutation symbols are equidistributed. -/
-theorem partite (d : ℕ) [NeZero d] (J K C : Type) [Fintype J] [Nonempty J]
+theorem tailStabilization (d : ℕ) [NeZero d] (J K C : Type) [Fintype J] [Nonempty J]
     [Fintype K] [Fintype C] [Nonempty C] :
     ∃ n : ℕ, ∃ h : d < n, ∀ χ : Word K n → C,
       ∃ π : Fin n → Fin d ⊕ J, Uniform π ∧
         (∀ i, π (Fin.castLE h.le i) = .inl i) ∧
-        ∀ (f : Fin d → K), Function.Surjective f → ∀ u v : J → K,
-          content u = content v →
+        ∀ (f : Fin d → K) (u v : J → K),
+          (∀ j, ∃ i, f i = u j) → (∀ j, ∃ i, f i = v j) → content u = content v →
           χ (Sum.elim f u ∘ π) = χ (Sum.elim f v ∘ π) := by
   classical
   let : MulAction (Equiv.Perm J) (J → Fin d) := wordAction J (Fin d)
@@ -120,41 +193,23 @@ theorem partite (d : ℕ) [NeZero d] (J K C : Type) [Fintype J] [Nonempty J]
         linarith)
   obtain ⟨n,h,H⟩ := prescribedDensity (Equiv.Perm J) (J → Fin d) α hp ha
     _ d (Fintype.card_pos (α:=(Fin d → K) → C))
+  exact ⟨n,h,tailStabilization_at d J K C h H⟩
+
+
+/-- The suffix positions may be any finite type. Only one entry of each
+block is needed because the formal permutation symbols are equidistributed. -/
+theorem partite (d : ℕ) [NeZero d] (J K C : Type) [Fintype J] [Nonempty J]
+    [Fintype K] [Fintype C] [Nonempty C] :
+    ∃ n : ℕ, ∃ h : d < n, ∀ χ : Word K n → C,
+      ∃ π : Fin n → Fin d ⊕ J, Uniform π ∧
+        (∀ i, π (Fin.castLE h.le i) = .inl i) ∧
+        ∀ (f : Fin d → K), Function.Surjective f → ∀ u v : J → K,
+          content u = content v →
+          χ (Sum.elim f u ∘ π) = χ (Sum.elim f v ∘ π) := by
+  obtain ⟨n,h,H⟩ := tailStabilization d J K C
   refine ⟨n,h,fun χ => ?_⟩
-  let col (u : Word (J → Fin d) n) := e (fun f => χ (fun i => f (u i j)))
-  obtain ⟨w,⟨_,hz⟩,hd,hm,hv,hc⟩ := H col (fun i _ => i)
-  let π := readAt d j ∘ w
-  refine ⟨π, readAt_uniform j w ?_ ?_ ?_, ?_, ?_⟩
-  · intro a b; exact_mod_cast (hc a).trans (hc b).symm
-  · intro a b; exact_mod_cast (hv a).trans (hv b).symm
-  · have Hn := Nat.zero_lt_of_lt h
-    let : Nonempty (Fin n) := ⟨⟨0,Hn⟩⟩
-    have H' := (density_eq_iff _ _).mp hd
-    rw [Nat.card_fin] at H'
-    unfold α at H'
-    field_simp at H'
-    have hq : (variableCount w : ℚ) * (d + (Fintype.card J : ℚ)) = Fintype.card J * (n:ℚ) := by
-      linarith
-    exact_mod_cast hq
-  · intro i; simp [π, hz, readAt]
-  intro f hf u v huv
-  let s := Function.surjInv hf
-  have hs : Function.RightInverse s f := Function.surjInv_eq hf
-  have lift (u : J → K) :
-      (fun i => f (eval (actionFamily (Equiv.Perm J) (J → Fin d)) w (s ∘ u) i j)) =
-        Sum.elim f u ∘ π := by
-    funext i
-    cases hw : w i with
-    | inl a => simp [eval, π, readAt, hw]
-    | inr g =>
-      simp only [eval, π, readAt, Function.comp_apply, hw, Sum.map_inr, Sum.elim_inr]
-      exact hs (u (g.symm j))
-  obtain ⟨p,hp'⟩ := (content_eq_iff u v).mp huv
-  have he : content (s ∘ u) = content (s ∘ v) :=
-    (content_eq_iff _ _).mpr ⟨p, by rw [← hp']; rfl⟩
-  have key := congrFun (e.injective (hm _ _ ((word_orbit_iff _ _).mpr he))) f
-  change χ (fun i => f (eval _ w (s ∘ u) i j)) = χ (fun i => f (eval _ w (s ∘ v) i j)) at key
-  rwa [lift, lift] at key
+  obtain ⟨π,hπ,hfix,hcol⟩ := H χ
+  exact ⟨π,hπ,hfix,fun f hf u v h => hcol f u v (fun j => hf _) (fun j => hf _) h⟩
 
 end
 

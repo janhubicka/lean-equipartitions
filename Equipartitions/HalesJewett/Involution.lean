@@ -45,32 +45,45 @@ theorem binary_disagreement {I : Type*} [Fintype I] (i j : I) (hij : i ≠ j) :
 
 /-- The projection proof of the involution-word lemma. The length is
 `2^(ℓ+1)`, by taking all Boolean tuples as positions. -/
-theorem binary_insensitive : Insensitive binaryFamily (⊤ : Setoid Bool) (1/2) := by
+theorem binary_at (ℓ : ℕ) (χ : Word Bool (2^(ℓ+1)) → Fin ℓ) :
+    ∃ v : VariableWord Bool Bool (2^(ℓ+1)), density v = 1/2 ∧
+      ∀ x y, χ (eval binaryFamily v x) = χ (eval binaryFamily v y) := by
   classical
-  apply OneWordInsensitive.insensitive
-  apply oneWordInsensitive_of_indexed.{0,0,0,0} (by norm_num) (by norm_num)
-  intro ℓ hℓ
   let I := Fin (ℓ + 1) → Bool
-  refine ⟨I, inferInstance, inferInstance, fun χ => ?_⟩
-  let col (i : Fin (ℓ + 1)) := χ (fun z : I => z i)
-  have hc : Fintype.card (Fin (ℓ + 1)) > Fintype.card (Fin ℓ) := by simp
-  obtain ⟨i, j, hij, hcol⟩ := Fintype.exists_ne_map_eq_of_card_lt col hc
-  let v : IndexedVariableWord Bool Bool I := fun z => if z i = z j then .inl (z i) else .inr (z i)
-  have hd : variableCount v = count (fun z : I => z i ≠ z j) := by
-    apply count.eq_of_iff
-    intro z
-    by_cases h : z i = z j <;> simp [v, h]
-  have hmass := binary_disagreement i j hij
-  have hhalf : (2 : ℚ) * variableCount v = Nat.card I := by
-    rw [hd]; exact_mod_cast hmass
-  have hev0 : eval binaryFamily v false = fun z : I => z i := by
-    funext z
-    cases hi : z i <;> cases hj : z j <;> simp [eval, v, binaryFamily, hi, hj]
-  have hev1 : eval binaryFamily v true = fun z : I => z j := by
-    funext z
-    cases hi : z i <;> cases hj : z j <;> simp [eval, v, binaryFamily, hi, hj]
-  refine ⟨v, (density_eq_iff _ _).2 (by linarith), fun x y _ => ?_⟩
-  cases x <;> cases y <;> simp_all [col]
+  let e : I ≃ Fin (2^(ℓ+1)) := Fintype.equivOfCardEq (by simp [I])
+  let χ₀ (w : I → Bool) := χ (w ∘ e.symm)
+  change ∃ v : VariableWord Bool Bool (2^(ℓ+1)), _
+  have claim : ∃ v : IndexedVariableWord Bool Bool I, density v = 1/2 ∧
+      ∀ x y, χ₀ (eval binaryFamily v x) = χ₀ (eval binaryFamily v y) := by
+
+    let col (i : Fin (ℓ + 1)) := χ₀ (fun z : I => z i)
+    have hc : Fintype.card (Fin (ℓ + 1)) > Fintype.card (Fin ℓ) := by simp
+    obtain ⟨i, j, hij, hcol⟩ := Fintype.exists_ne_map_eq_of_card_lt col hc
+    let v : IndexedVariableWord Bool Bool I := fun z => if z i = z j then .inl (z i) else .inr (z i)
+    have hd : variableCount v = count (fun z : I => z i ≠ z j) := by
+      apply count.eq_of_iff
+      intro z
+      by_cases h : z i = z j <;> simp [v, h]
+    have hmass := binary_disagreement i j hij
+    have hhalf : (2 : ℚ) * variableCount v = Nat.card I := by
+      rw [hd]; exact_mod_cast hmass
+    have hev0 : eval binaryFamily v false = fun z : I => z i := by
+      funext z
+      cases hi : z i <;> cases hj : z j <;> simp [eval, v, binaryFamily, hi, hj]
+    have hev1 : eval binaryFamily v true = fun z : I => z j := by
+      funext z
+      cases hi : z i <;> cases hj : z j <;> simp [eval, v, binaryFamily, hi, hj]
+    refine ⟨v, (density_eq_iff _ _).2 (by linarith), fun x y => ?_⟩
+    cases x <;> cases y <;> simp_all [col]
+  obtain ⟨v,hv,hc⟩ := claim
+  exact ⟨v ∘ e.symm, (density_reindex v e.symm).trans hv, hc⟩
+
+/-- Binary insensitivity follows from the exact length estimate. -/
+theorem binary_insensitive : Insensitive binaryFamily (⊤ : Setoid Bool) (1/2) := by
+  apply OneWordInsensitive.insensitive
+  refine ⟨by norm_num, by norm_num, fun ℓ _ => ⟨2^(ℓ+1), by positivity, fun χ => ?_⟩⟩
+  obtain ⟨v,hv,hc⟩ := binary_at ℓ χ
+  exact ⟨v,hv, fun x y _ => hc x y⟩
 
 /-- Exact regular action version of the involution lemma: every group with
 exactly two elements is insensitive at density `1/2`. -/

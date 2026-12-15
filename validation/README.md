@@ -29,3 +29,8 @@ The logs above refer to commit a689536659398f2994b6893f2315b764be5ad90a
 and weighted word/fusion extensions were checked separately; see
 [extensions/README.md](extensions/README.md). Their addition does not
 change any of the earlier proof modules.
+
+## Single-tail proof and quantitative ingredients
+
+See [fusion-bounds](fusion-bounds/README.md) for the updated source,
+statements, local checks and precise boundary of the quantitative validation.
