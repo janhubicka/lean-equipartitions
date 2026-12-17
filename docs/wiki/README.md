@@ -16,8 +16,8 @@ was built with Lean 4.35.0-rc3 and pinned mathlib; the
 record expanded statements, axiom checks and kernel replay.
 
 The formalisation was carried out with extensive assistance from OpenAI's ChatGPT.
-The software is licensed under [Apache-2.0](https://github.com/janhubicka/lean-equipartitions/blob/main/LICENSE),
-like lean-BANANA. See the separate disclosure and proof boundaries below.
+The software is licensed under [Apache-2.0](https://github.com/janhubicka/lean-equipartitions/blob/main/LICENSE).
+See the separate disclosure and proof boundaries below.
 
 ## Contents
 

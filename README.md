@@ -104,7 +104,7 @@ code and [validation reports](validation), not a language-model
 assertion. The manuscript has its own AI-assistance statement.
 
 The project-owned Lean code and verification scripts are licensed under
-[Apache-2.0](LICENSE), as in [lean-BANANA](https://github.com/janhubicka/lean-BANANA).
+[Apache-2.0](LICENSE).
 Dependencies retain their respective licences. The manuscript has a separate
 publication licence.
 

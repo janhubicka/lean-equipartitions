@@ -14,8 +14,7 @@ The authors remain responsible for their paper.
 ## Software licence
 
 Project-owned Lean source and verification scripts are licensed under
-[Apache-2.0](https://github.com/janhubicka/lean-equipartitions/blob/main/LICENSE), the same licence as
-[lean-BANANA](https://github.com/janhubicka/lean-BANANA/blob/main/LICENSE).
+[Apache-2.0](https://github.com/janhubicka/lean-equipartitions/blob/main/LICENSE).
 Third-party dependencies retain their respective licences and notices.
 The manuscript has a separate publication licence.
 
