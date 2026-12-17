@@ -56,18 +56,25 @@ theorem Insensitive.relabel {X A F X' A' F' : Type*}
 
 /-- Extend the family to a larger domain/alphabet. New inputs have singleton
 classes; constants in the constructed word still come from the old alphabet. -/
-theorem OneWordInsensitive.extend {X A F X' A' : Type*}
+theorem OneWordInsensitive.extend_on {X A F X' A' : Type*}
     {family : F → X → A} {family' : F → X' → A'}
     {R : Setoid X} {R' : Setoid X'} {ε : ℚ}
     (h : OneWordInsensitive family R ε) (ι : X → X') (η : A → A')
     (hn : ∀ f x, family' f (ι x) = η (family f x))
     (hr : ∀ x y, R'.r x y → x = y ∨ ∃ a b, x = ι a ∧ y = ι b ∧ R.r a b) :
-    OneWordInsensitive family' R' ε := by
-  refine ⟨h.1, h.2.1, fun ℓ hℓ => ?_⟩
+    ∀ ℓ : ℕ, 0 < ℓ → ∃ n : ℕ, 0 < n ∧
+      ∀ χ : Word A' n → Fin ℓ, ∃ w : VariableWord A' F n,
+        density w = ε ∧ (∀ j a, w j = .inl a → a ∈ Set.range η) ∧
+        ∀ x y, R'.r x y → χ (eval family' w x) = χ (eval family' w y) := by
+  intro ℓ hℓ
   obtain ⟨n, hnpos, hv⟩ := h.2.2 ℓ hℓ
   refine ⟨n, hnpos, fun χ => ?_⟩
   obtain ⟨v, hd, hc⟩ := hv (fun w => χ (η ∘ w))
-  refine ⟨Sum.map η id ∘ v, (density_map v η id).trans hd, fun x y hxy => ?_⟩
+  refine ⟨Sum.map η id ∘ v, (density_map v η id).trans hd, ?_, fun x y hxy => ?_⟩
+  · intro j a ha
+    cases hv : v j with
+    | inl b => exact ⟨b,by simpa [hv] using ha⟩
+    | inr b => simp [hv] at ha
   rcases hr x y hxy with rfl | ⟨a,b,rfl,rfl,hab⟩
   · rfl
   have he (z : X) : eval family' (Sum.map η id ∘ v) (ι z) = η ∘ eval family v z := by
@@ -75,6 +82,41 @@ theorem OneWordInsensitive.extend {X A F X' A' : Type*}
     cases hi : v i <;> simp [eval, hi, hn]
   rw [he, he]
   exact hc a b hab
+
+/-- Unrestricted form used by the group-action transfer arguments. -/
+theorem OneWordInsensitive.extend {X A F X' A' : Type*}
+    {family : F → X → A} {family' : F → X' → A'}
+    {R : Setoid X} {R' : Setoid X'} {ε : ℚ}
+    (h : OneWordInsensitive family R ε) (ι : X → X') (η : A → A')
+    (hn : ∀ f x, family' f (ι x) = η (family f x))
+    (hr : ∀ x y, R'.r x y → x = y ∨ ∃ a b, x = ι a ∧ y = ι b ∧ R.r a b) :
+    OneWordInsensitive family' R' ε := by
+  refine ⟨h.1,h.2.1,fun ℓ hℓ => ?_⟩
+  obtain ⟨n,hn',H⟩ := h.extend_on ι η hn hr ℓ hℓ
+  exact ⟨n,hn',fun χ => by obtain ⟨w,hd,_,hc⟩ := H χ; exact ⟨w,hd,hc⟩⟩
+
+/-- Extension observation, including the original constant alphabet
+for every word of a product. -/
+theorem Insensitive.extend_on {X A F X' A' : Type*} [Fintype X'] [Fintype A']
+    {family : F → X → A} {family' : F → X' → A'}
+    {R : Setoid X} {R' : Setoid X'} {ε : ℚ}
+    (h : Insensitive family R ε) (ι : X → X') (η : A → A')
+    (hn : ∀ f x, family' f (ι x) = η (family f x))
+    (hr : ∀ x y, R'.r x y → x = y ∨ ∃ a b, x = ι a ∧ y = ι b ∧ R.r a b) :
+    ∀ k ℓ : ℕ, 0 < ℓ → ∃ n : ℕ, 0 < n ∧
+      ∀ χ : (Fin k → Word A' n) → Fin ℓ, ∃ w : Fin k → VariableWord A' F n,
+        (∀ i, density (w i) = ε) ∧
+        (∀ i j a, w i j = .inl a → a ∈ Set.range η) ∧
+        ∀ xs ys : Fin k → X', (∀ i, R'.r (xs i) (ys i)) →
+          χ (fun i => eval family' (w i) (xs i)) = χ (fun i => eval family' (w i) (ys i)) := by
+  classical
+  intro k ℓ hℓ
+  let : Nonempty (Fin ℓ) := ⟨⟨0,hℓ⟩⟩
+  let Q : A' ⊕ F → Prop := fun b => ∀ a, b = .inl a → a ∈ Set.range η
+  obtain ⟨n,hn',H⟩ := products_colors_on.{_,_,_,0} (· = ε) Q (h.oneWord.extend_on ι η hn hr) k (ULift (Fin ℓ))
+  refine ⟨n,hn',fun χ => ?_⟩
+  obtain ⟨w,hd,hQ,hc⟩ := H (ULift.up ∘ χ)
+  exact ⟨w,hd,hQ,fun xs ys hxy => congrArg ULift.down (hc xs ys hxy)⟩
 
 /-- The two forms of one block in the composition lemma. -/
 def composeBlock {Y A F H B I : Type*} (h : H → Y → A) (representative : B → Y)

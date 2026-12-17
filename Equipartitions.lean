@@ -1,14 +1,9 @@
 module
 
-public import Equipartitions.Profiles
-public import Equipartitions.HalesJewett.CharacterDensity
-public import Equipartitions.WeightedProfiles
-public import Equipartitions.Bounds
-public import Equipartitions.Quantitative.Prescribed
-public import Equipartitions.Quantitative.ArithmeticLayers
-public import Equipartitions.Quantitative.PartitionStatements
+public import Equipartitions.Obstruction
 
 /-! # Equipartitions
 
-Reusable finite-word and group-action Hales–Jewett library.
+Lean companion to the arXiv manuscript: prescribed-density Hales--Jewett
+and the homogeneous dual Ramsey theorem.
 -/

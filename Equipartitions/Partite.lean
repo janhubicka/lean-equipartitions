@@ -2,7 +2,7 @@ module
 
 public import Equipartitions.HalesJewett.PrescribedDensity
 
-/-! # The uniform partite lemma by reading one coordinate in each block -/
+/-! # The uniform partite lemma by full blocks and residues -/
 
 @[expose] public section
 set_option autoImplicit false
@@ -33,185 +33,235 @@ theorem content_total {I B : Type*} [Fintype I] [Fintype B] (v : I → B) :
 /-- All fibres have a common size. -/
 def Uniform {I B : Type*} (v : I → B) : Prop := ∀ a b, content v a = content v b
 
-section
-variable {d n : ℕ} {J : Type} [Fintype J]
 
-/-- At a constant use its value at j; at a variable use the source of j. -/
-def readAt (d : ℕ) (j : J) : (J → Fin d) ⊕ Equiv.Perm J → Fin d ⊕ J :=
-  Sum.map (fun v => v j) (fun g => g.symm j)
-
-theorem readAt_uniform [NeZero d] [Nonempty J] (j : J)
-    (w : VariableWord (J → Fin d) (Equiv.Perm J) n)
-    (hc : ∀ a b, symbolCount w (.inl a) = symbolCount w (.inl b))
-    (hv : ∀ a b, symbolCount w (.inr a) = symbolCount w (.inr b))
-    (hd : variableCount w * (d + Fintype.card J) = Fintype.card J * n) :
-    Uniform (readAt d j ∘ w) := by
+/-- A word with specified positive multiplicities beginning with each
+letter once, in the order of the alphabet. -/
+private theorem identity_prefix {d Z : ℕ} (r : Fin d → ℕ)
+    (hr : ∀ a, 0 < r a) (hs : ∑ a, r a = Z) (h : d ≤ Z) :
+    ∃ z : Word (Fin d) Z, (∀ a, z (Fin.castLE h a) = a) ∧ content z = r := by
   classical
-  let π := readAt d j ∘ w
-  have inv (e : Equiv.Perm ((J → Fin d) ⊕ Equiv.Perm J))
-      (he : ∀ x, symbolCount w x = symbolCount w (e x))
-      (a b : Fin d ⊕ J) (h : ∀ x, readAt d j x = a ↔ readAt d j (e x) = b) :
-      content π a = content π b := by
-    unfold π
-    rw [content_comp, content_comp]
-    apply Fintype.sum_equiv e
-    intro x
-    simp only [h x, show content w x = content w (e x) from he x]
-  have hl (a b : Fin d) : content π (.inl a) = content π (.inl b) := by
-    apply inv (Equiv.sumCongr (Equiv.arrowCongr (Equiv.refl J) (Equiv.swap a b)) (Equiv.refl _))
-    · rintro (x|x)
-      · exact hc _ _
-      · rfl
-    rintro (x|x)
-    · change Sum.inl (x j) = (Sum.inl a : Fin d ⊕ J) ↔
-        Sum.inl (Equiv.swap a b (x j)) = (Sum.inl b : Fin d ⊕ J)
-      simp [← Equiv.eq_symm_apply]
-    · simp [readAt]
-  have hr (a b : J) : content π (.inr a) = content π (.inr b) := by
-    apply inv (Equiv.sumCongr (Equiv.refl _) (Equiv.mulRight (Equiv.swap a b)))
-    · rintro (x|x)
-      · rfl
-      · exact hv _ _
-    rintro (x|x)
-    · simp [readAt]
-    · change Sum.inr (x.symm j) = (Sum.inr a : Fin d ⊕ J) ↔
-        Sum.inr ((x * Equiv.swap a b).symm j) = (Sum.inr b : Fin d ⊕ J)
-      simp [← Equiv.eq_symm_apply]
-  have right : Fintype.card J * content π (.inr j) = variableCount w := by
-    have H : ∑ a, content π (.inr a) = variableCount w := by
-      unfold content variableCount
-      simp only [count_eq_sum]
-      rw [Finset.sum_comm]
-      apply Finset.sum_congr rfl
-      intro i _
-      cases h : w i <;> simp [π, readAt, h]
-    simpa [hr _ j] using H
-  have total := content_total π
-  rw [Fintype.sum_sum_type] at total
-  simp only [hl _ 0, hr _ j, Finset.sum_const, Finset.card_univ, Fintype.card_fin,
-    smul_eq_mul] at total
-  have eq : content π (.inl 0) = content π (.inr j) := by
-    apply Nat.eq_of_mul_eq_mul_left (show 0 < Fintype.card J * d from Nat.mul_pos Fintype.card_pos (NeZero.pos d))
-    rw [← right, ← congrArg (fun x => Fintype.card J * x) total] at hd
-    nlinarith
-  intro a b
-  change content π a = content π b
-  cases a <;> cases b <;> simp [hl _ 0, hr _ j, eq]
+  let e : Fin Z ≃ (Σ a, Fin (r a)) :=
+    ((Fintype.equivFin _).trans (finCongr (by simp [Fintype.card_sigma, hs]))).symm
+  let f (i : Fin d) := e (Fin.castLE h i)
+  let g (i : Fin d) : Σ a, Fin (r a) := ⟨i,⟨0,hr i⟩⟩
+  have hf : Function.Injective f := by
+    intro i j h
+    exact Fin.ext (congrArg (fun x : Fin Z => x.val) (e.injective h))
+  have hg : Function.Injective g := fun i j h => congrArg Sigma.fst h
+  obtain ⟨σ,hσ⟩ := Equiv.Perm.exists_extending_pair f g hf hg
+  refine ⟨Sigma.fst ∘ (e.trans σ), fun i => congrArg Sigma.fst (hσ i), ?_⟩
+  rw [content_reindex]
+  funext a
+  let q : {x : Σ a, Fin (r a) // x.1 = a} ≃ Fin (r a) :=
+    { toFun := fun x => x.property ▸ x.val.2
+      invFun := fun i => ⟨⟨a,i⟩,rfl⟩
+      left_inv := by rintro ⟨⟨b,i⟩,h⟩; change b = a at h; subst b; rfl
+      right_inv := fun _ => rfl }
+  exact (Nat.card_congr q).trans (Nat.card_fin _)
 
-/-- The group-action input at a specified length for tail stabilization. -/
-def TailInputAt (d n : ℕ) (J K C : Type) [Fintype J] [Fintype K] [Fintype C] : Prop := by
+/-- Flatten a variable word's full blocks, retaining tail labels at all
+variable positions. The constant content is independent of evaluation. -/
+def fullBlock {d : ℕ} {J : Type} (b : (J → Fin d) ⊕ Equiv.Perm J) (j : J) :
+    Fin d ⊕ J := b.elim (fun v => .inl (v j)) (fun g => .inr (g.symm j))
+
+private theorem fullBlock_right {d M : ℕ} {J : Type} [Fintype J]
+    (w : VariableWord (J → Fin d) (Equiv.Perm J) M) (j : J) :
+    content (fun ij : Fin M × J => fullBlock (w ij.1) ij.2) (.inr j) =
+      variableCount w := by
   classical
-  let : MulAction (Equiv.Perm J) (J → Fin d) := wordAction J (Fin d)
-  exact
-    let α : ℚ := Fintype.card J / ((d : ℚ) + Fintype.card J)
-    ∀ (χ : Word (J → Fin d) n → Fin (Fintype.card ((Fin d → K) → C)))
-      (z : Word (J → Fin d) d),
-      ∃ v : VariableWord (J → Fin d) (Equiv.Perm J) n,
-        HasPrefix v z ∧ density v = α ∧
-        (∀ x y : J → Fin d, (MulAction.orbitRel (Equiv.Perm J) (J → Fin d)).r x y →
-          χ (eval (actionFamily (Equiv.Perm J) (J → Fin d)) v x) =
-          χ (eval (actionFamily (Equiv.Perm J) (J → Fin d)) v y)) ∧
-        (∀ g : Equiv.Perm J, (symbolCount v (.inr g) : ℚ) =
-          α * (n : ℚ) / (Fintype.card (Equiv.Perm J) : ℚ)) ∧
-        (∀ a : J → Fin d, (symbolCount v (.inl a) : ℚ) =
-          (1-α) * (n : ℚ) / (Fintype.card (J → Fin d) : ℚ))
+  unfold content variableCount
+  rw [count.prod, count_eq_sum]
+  apply Finset.sum_congr rfl
+  intro i _
+  cases hw : w i with
+  | inl a => simp [fullBlock,hw,isVariable]
+  | inr g =>
+    have eq : count (fun x : J => g.symm x = j) = 1 := by
+      rw [count.eq_of_iff (q:=fun x => x = g j) (fun x => g.symm_apply_eq)]
+      simp [count]
+    simpa [fullBlock,hw,isVariable] using eq
 
-/-- Tail stabilization uses precisely the witness length of its single
-prescribed-density input. -/
-theorem tailStabilization_at (d : ℕ) [NeZero d] (J K C : Type) [Fintype J] [Nonempty J]
-    [Fintype K] [Fintype C] [Nonempty C] {n : ℕ} (h : d < n)
-    (H : TailInputAt d n J K C) :
-    ∀ χ : Word K n → C,
-      ∃ π : Fin n → Fin d ⊕ J, Uniform π ∧
-        (∀ i, π (Fin.castLE h.le i) = .inl i) ∧
-        ∀ (f : Fin d → K) (u v : J → K),
-          (∀ j, ∃ i, f i = u j) → (∀ j, ∃ i, f i = v j) → content u = content v →
-          χ (Sum.elim f u ∘ π) = χ (Sum.elim f v ∘ π) := by
+private theorem fullBlock_eval_content {d M : ℕ} {J : Type} [Fintype J]
+    (w : VariableWord (J → Fin d) (Equiv.Perm J) M) (u : J → Fin d) (a : Fin d) :
+    let _ := wordAction J (Fin d)
+    content (fun ij : Fin M × J => eval (actionFamily (Equiv.Perm J) (J → Fin d)) w u ij.1 ij.2) a =
+      content (fun ij : Fin M × J => fullBlock (w ij.1) ij.2) (.inl a) +
+        variableCount w * content u a := by
   classical
-  let : MulAction (Equiv.Perm J) (J → Fin d) := wordAction J (Fin d)
-  let j := Classical.arbitrary J
-  let e := Fintype.equivFin ((Fin d → K) → C)
-  let α : ℚ := Fintype.card J / ((d : ℚ) + Fintype.card J)
-  unfold TailInputAt at H
-  dsimp only at H
-  intro χ
-  let col (u : Word (J → Fin d) n) := e (fun f => χ (fun i => f (u i j)))
-  obtain ⟨w,⟨_,hz⟩,hd,hm,hv,hc⟩ := H col (fun i _ => i)
-  let π := readAt d j ∘ w
-  refine ⟨π, readAt_uniform j w ?_ ?_ ?_, ?_, ?_⟩
-  · intro a b; exact_mod_cast (hc a).trans (hc b).symm
-  · intro a b; exact_mod_cast (hv a).trans (hv b).symm
-  · have Hn := Nat.zero_lt_of_lt h
-    let : Nonempty (Fin n) := ⟨⟨0,Hn⟩⟩
-    have H' := (density_eq_iff _ _).mp hd
-    rw [Nat.card_fin] at H'
-    -- The definition of TailInputAt has already unfolded the density.
-    field_simp at H'
-    have hq : (variableCount w : ℚ) * (d + (Fintype.card J : ℚ)) = Fintype.card J * (n:ℚ) := by
-      linarith
-    exact_mod_cast hq
-  · intro i; simp [π, hz, readAt]
-  intro f u v hu hv huv
-  let s (a : K) : Fin d := if h : ∃ i, f i = a then h.choose else 0
-  have hs (a : K) (h : ∃ i, f i = a) : f (s a) = a := by
-    unfold s; rw [dite_eq_left h]; exact h.choose_spec
-  have lift (u : J → K) (hu : ∀ j, ∃ i, f i = u j) :
-      (fun i => f (eval (actionFamily (Equiv.Perm J) (J → Fin d)) w (s ∘ u) i j)) =
-        Sum.elim f u ∘ π := by
-    funext i
-    cases hw : w i with
-    | inl a => simp [eval, π, readAt, hw]
-    | inr g =>
-      simp only [eval, π, readAt, Function.comp_apply, hw, Sum.map_inr, Sum.elim_inr]
-      exact hs _ (hu (g.symm j))
-  obtain ⟨p,hp'⟩ := (content_eq_iff u v).mp huv
-  have he : content (s ∘ u) = content (s ∘ v) :=
-    (content_eq_iff _ _).mpr ⟨p, by rw [← hp']; rfl⟩
-  have key := congrFun (e.injective (hm _ _ ((word_orbit_iff _ _).mpr he))) f
-  change χ (fun i => f (eval _ w (s ∘ u) i j)) = χ (fun i => f (eval _ w (s ∘ v) i j)) at key
-  rwa [lift u hu, lift v hv] at key
+  dsimp only
+  unfold content variableCount
+  rw [count.prod, count.prod, count_eq_sum (fun i => isVariable (w i)), Finset.sum_mul, ← Finset.sum_add_distrib]
+  apply Finset.sum_congr rfl
+  intro i _
+  cases hw : w i with
+  | inl b => simp [eval, fullBlock, hw, isVariable]
+  | inr g =>
+    have he : count (fun x : J => u (g.symm x) = a) =
+        count (fun x : J => u x = a) :=
+      count.congr g.symm (fun _ => Iff.rfl)
+    simp [eval, actionFamily, fullBlock, hw, isVariable]
+    exact he
 
-/-- The suffix positions may be any finite type. Only one entry of each
-block is needed because the formal permutation symbols are equidistributed. -/
-theorem tailStabilization (d : ℕ) [NeZero d] (J K C : Type) [Fintype J] [Nonempty J]
-    [Fintype K] [Fintype C] [Nonempty C] :
-    ∃ n : ℕ, ∃ h : d < n, ∀ χ : Word K n → C,
-      ∃ π : Fin n → Fin d ⊕ J, Uniform π ∧
-        (∀ i, π (Fin.castLE h.le i) = .inl i) ∧
-        ∀ (f : Fin d → K) (u v : J → K),
-          (∀ j, ∃ i, f i = u j) → (∀ j, ∃ i, f i = v j) → content u = content v →
-          χ (Sum.elim f u ∘ π) = χ (Sum.elim f v ∘ π) := by
-  classical
-  let : MulAction (Equiv.Perm J) (J → Fin d) := wordAction J (Fin d)
-  let j := Classical.arbitrary J
-  let e := Fintype.equivFin ((Fin d → K) → C)
-  let α : ℚ := Fintype.card J / ((d : ℚ) + Fintype.card J)
-  have dp : 0 < d := NeZero.pos _
-  have hp : 0 < α := by unfold α; positivity
-  have ha : α < 1 := (div_lt_one (by positivity : 0 < (d:ℚ) + Fintype.card J)).mpr
-    (by have : (0:ℚ) < d := by positivity
-        linarith)
-  obtain ⟨n,h,H⟩ := prescribedDensity (Equiv.Perm J) (J → Fin d) α hp ha
-    _ d (Fintype.card_pos (α:=(Fin d → K) → C))
-  exact ⟨n,h,tailStabilization_at d J K C h H⟩
-
-
-/-- The suffix positions may be any finite type. Only one entry of each
-block is needed because the formal permutation symbols are equidistributed. -/
+/-- Full-block residue proof of the partite lemma, with variable density
+(m+1)/(m+2) where m is the number of tail positions. -/
 theorem partite (d : ℕ) [NeZero d] (J K C : Type) [Fintype J] [Nonempty J]
     [Fintype K] [Fintype C] [Nonempty C] :
-    ∃ n : ℕ, ∃ h : d < n, ∀ χ : Word K n → C,
-      ∃ π : Fin n → Fin d ⊕ J, Uniform π ∧
+    ∃ N : ℕ, ∃ h : d < N, ∀ χ : Word K N → C,
+      ∃ π : Fin N → Fin d ⊕ J, Uniform π ∧
         (∀ i, π (Fin.castLE h.le i) = .inl i) ∧
         ∀ (f : Fin d → K), Function.Surjective f → ∀ u v : J → K,
           content u = content v →
           χ (Sum.elim f u ∘ π) = χ (Sum.elim f v ∘ π) := by
-  obtain ⟨n,h,H⟩ := tailStabilization d J K C
-  refine ⟨n,h,fun χ => ?_⟩
-  obtain ⟨π,hπ,hfix,hcol⟩ := H χ
-  exact ⟨π,hπ,hfix,fun f hf u v h => hcol f u v (fun j => hf _) (fun j => hf _) h⟩
-
-end
+  classical
+  let : MulAction (Equiv.Perm J) (J → Fin d) := wordAction J (Fin d)
+  let m := Fintype.card J
+  have mp : 0 < m := Fintype.card_pos
+  have dp : 0 < d := NeZero.pos _
+  let α : ℚ := ((m : ℚ)+1)/((m : ℚ)+2)
+  have ap : 0 < α := by unfold α; positivity
+  have al : α < 1 := (div_lt_one (by positivity : 0 < (m:ℚ)+2)).2 (by linarith)
+  let eC := Fintype.equivFin ((Fin d → K) → C)
+  obtain ⟨M,hM,H⟩ := prescribedDensity (Equiv.Perm J) (J → Fin d) α ap al
+    _ 0 (Fintype.card_pos (α:=(Fin d → K) → C))
+  let z0 : Word (J → Fin d) 0 := Fin.elim0
+  obtain ⟨w0,_,hd0,_,_,_⟩ := H (fun _ => eC (fun _ => Classical.arbitrary C)) z0
+  let V := variableCount w0
+  let B := M - V
+  have vM : V ≤ M := by
+    simpa [V,variableCount,Nat.card_fin] using count.le_card (fun i => isVariable (w0 i))
+  have hmass (w : VariableWord (J → Fin d) (Equiv.Perm J) M) (hd : density w = α) :
+      variableCount w = V := by
+    let : Nonempty (Fin M) := ⟨⟨0,hM⟩⟩
+    exact_mod_cast (((density_eq_iff w α).1 hd).trans ((density_eq_iff w0 α).1 hd0).symm)
+  have hVB : V = (m+1)*B := by
+    let : Nonempty (Fin M) := ⟨⟨0,hM⟩⟩
+    have hq := (density_eq_iff w0 α).1 hd0
+    rw [Nat.card_fin] at hq
+    change (V:ℚ) = α * M at hq
+    have hh := (eq_div_iff (by positivity : (m:ℚ)+2 ≠ 0)).mp (show (V:ℚ) = ((m:ℚ)+1) * M / ((m:ℚ)+2) by simpa [α,div_mul_eq_mul_div] using hq)
+    have hb : (B:ℚ) = (M:ℚ) - V := by simp [B,Nat.cast_sub vM]
+    have h : (V:ℚ) = ((m:ℚ)+1)*B := by rw [hb]; nlinarith
+    exact_mod_cast h
+  have bp : 0 < B := by
+    by_contra! h
+    have hb : B = 0 := by omega
+    rw [hb,mul_zero] at hVB
+    omega
+  have slack : m*B < V := by rw [hVB]; nlinarith
+  let Z := d*V - m*B
+  have hdZ : d ≤ Z := by
+    have : 1 ≤ V - m*B := by omega
+    have hz : d ≤ d*(V-m*B) := by nlinarith
+    rw [Nat.mul_sub_left_distrib] at hz
+    dsimp [Z]
+    have hh : m*B ≤ d*(m*B) := by simpa using Nat.mul_le_mul_right (m*B) dp
+    exact hz.trans (Nat.sub_le_sub_left hh _)
+  let N := (d+m)*V
+  have hlen : Z+M*m = N := by
+    have hn : m*B ≤ d*V := by nlinarith
+    have hB : B + V = M := Nat.sub_add_cancel vM
+    have hmul : m*B + m*V = M*m := by rw [← Nat.mul_add,hB,Nat.mul_comm]
+    have hZ : Z + m*B = d*V := Nat.sub_add_cancel hn
+    dsimp only [N]
+    rw [Nat.add_mul]
+    omega
+  have hN : d < N := by nlinarith
+  let e : Fin Z ⊕ (Fin M × J) ≃ Fin N :=
+    (Equiv.sumCongr (Equiv.refl _) ((Equiv.prodCongr (Equiv.refl _) (Fintype.equivFin J)).trans finProdFinEquiv)).trans
+      (finSumFinEquiv.trans (finCongr hlen))
+  have e_left (a : Fin d) : e (.inl (Fin.castLE hdZ a)) = Fin.castLE hN.le a := rfl
+  let valid (r : Fin d → ℕ) := (∀ a, r a < V) ∧ ∑ a, r a = m*B
+  have padExists (r : Fin d → ℕ) (h : valid r) :
+      ∃ z : Word (Fin d) Z, (∀ a, z (Fin.castLE hdZ a) = a) ∧
+        ∀ a, content z a = V-r a := by
+    have hsum : ∑ a, (V-r a) = Z := by
+      rw [Finset.sum_tsub_distrib Finset.univ (fun a _ => (h.1 a).le)]
+      simp [Z,h.2]
+    obtain ⟨z,hz,hc⟩ := identity_prefix (fun a => V-r a) (fun a => Nat.sub_pos_of_lt (h.1 a)) hsum hdZ
+    exact ⟨z,hz,fun a => congrFun hc a⟩
+  let pad (r : Fin d → ℕ) : Word (Fin d) Z :=
+    if h : valid r then (padExists r h).choose else fun _ => 0
+  have pad_spec (r : Fin d → ℕ) (h : valid r) :
+      (∀ a, pad r (Fin.castLE hdZ a) = a) ∧ ∀ a, content (pad r) a = V-r a := by
+    simpa [pad,dite_eq_left h] using (padExists r h).choose_spec
+  refine ⟨N,hN,fun χ => ?_⟩
+  let flat (u : Word (J → Fin d) M) (p : Fin M × J) := u p.1 p.2
+  let residues (u : Word (J → Fin d) M) (a : Fin d) := content (flat u) a % V
+  let col (u : Word (J → Fin d) M) :=
+    eC (fun f => χ (f ∘ Sum.elim (pad (residues u)) (flat u) ∘ e.symm))
+  obtain ⟨w,_,hd,hmono,_,_⟩ := H col z0
+  let blocks (p : Fin M × J) := fullBlock (w p.1) p.2
+  let c (a : Fin d) := content blocks (.inl a)
+  have hr (j : J) : content blocks (.inr j) = V :=
+    (fullBlock_right w j).trans (hmass w hd)
+  have ctotal : ∑ a, c a = m*B := by
+    have ht := content_total blocks
+    rw [Fintype.sum_sum_type] at ht
+    change (∑ a, c a) + (∑ j, content blocks (.inr j)) = _ at ht
+    simp only [hr,Finset.sum_const,Finset.card_univ,Fintype.card_prod,Fintype.card_fin,smul_eq_mul] at ht
+    change _ + m*V = M*m at ht
+    have hB : B + V = M := Nat.sub_add_cancel vM
+    have hmul : m*B + m*V = M*m := by rw [← Nat.mul_add,hB,Nat.mul_comm]
+    omega
+  have cv : valid c := by
+    refine ⟨fun a => lt_of_le_of_lt ?_ slack,ctotal⟩
+    rw [← ctotal]
+    exact Finset.single_le_sum (fun _ _ => Nat.zero_le _) (Finset.mem_univ _)
+  have same (u : J → Fin d) :
+      residues (eval (actionFamily (Equiv.Perm J) (J → Fin d)) w u) = c := by
+    funext a
+    unfold residues flat
+    rw [fullBlock_eval_content w u a,hmass w hd]
+    change (c a + V*content u a) % V = c a
+    rw [Nat.add_mul_mod_self_left, Nat.mod_eq_of_lt (cv.1 a)]
+  let π := Sum.elim (Sum.inl ∘ pad c) blocks ∘ e.symm
+  have countπ (a : Fin d ⊕ J) : content π a = V := by
+    have he : content π = content (Sum.elim (Sum.inl ∘ pad c) blocks) := by
+      unfold π
+      exact content_reindex _ e.symm
+    rw [he]
+    change count (fun i : Fin Z ⊕ (Fin M × J) => Sum.elim (Sum.inl ∘ pad c) blocks i = a) = V
+    rw [count.sum]
+    cases a with
+    | inl a =>
+      change count (fun i => Sum.inl (pad c i) = (Sum.inl a : Fin d ⊕ J)) + c a = V
+      have hh := (pad_spec c cv).2 a
+      simp only [Sum.inl.injEq]
+      change content (pad c) a + c a = V
+      rw [hh]
+      exact Nat.sub_add_cancel (cv.1 a).le
+    | inr j =>
+      simp only [Sum.elim_inl,Sum.elim_inr,Function.comp_apply,reduceCtorEq,count.false_count,zero_add]
+      exact hr j
+  refine ⟨π,fun a b => (countπ a).trans (countπ b).symm,?_ ,?_⟩
+  · intro a
+    change Sum.elim (Sum.inl ∘ pad c) blocks (e.symm _) = _
+    rw [← e_left, e.symm_apply_apply]
+    exact congrArg Sum.inl ((pad_spec c cv).1 a)
+  intro f hf u v huv
+  obtain ⟨s,hs⟩ := hf.hasRightInverse
+  have hcontent : content (s ∘ u) = content (s ∘ v) := by
+    obtain ⟨p,hp⟩ := (content_eq_iff _ _).1 huv
+    exact (content_eq_iff _ _).2 ⟨p,congrArg (s ∘ ·) hp⟩
+  have hh (t : J → K) :
+      f ∘ Sum.elim (pad (residues (eval (actionFamily (Equiv.Perm J) (J → Fin d)) w (s ∘ t))))
+        (flat (eval (actionFamily (Equiv.Perm J) (J → Fin d)) w (s ∘ t))) ∘ e.symm =
+      Sum.elim f t ∘ π := by
+    rw [same]
+    funext i
+    unfold π
+    cases he : e.symm i with
+    | inl a => simp [he]
+    | inr p =>
+      cases hw : w p.1 with
+      | inl a => simp [he,blocks,fullBlock,flat,eval,hw]
+      | inr g =>
+        simp [he,blocks,fullBlock,flat,eval,hw,actionFamily]
+        exact hs _
+  have mono := congrFun (eC.injective (hmono _ _ ((word_orbit_iff _ _).2 hcontent))) f
+  change χ _ = χ _ at mono
+  rw [hh u,hh v] at mono
+  exact mono
 
 /-- The partite lemma with the initial segment and divisibility explicit. -/
 theorem partiteFin {d n : ℕ} (hd : 0 < d) (h : d ≤ n) (K C : Type)

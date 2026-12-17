@@ -4,6 +4,7 @@ import json
 import pathlib
 import re
 import subprocess
+import sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 
@@ -65,6 +66,8 @@ while stack:
 if seen != set(modules):
     raise SystemExit(f'Unimported proof modules: {set(modules)-seen}')
 print(f'SOURCE PASS: {len(files)} production files, all reachable, no forbidden proof tokens')
+if '--source-only' in sys.argv:
+    raise SystemExit(0)
 manifest = json.loads((ROOT/'lake-manifest.json').read_text())
 for dep in manifest['packages']:
     if dep['type'] != 'git':

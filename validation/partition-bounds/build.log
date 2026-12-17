@@ -1,3 +1,0 @@
-warning: manifest out of date: source kind (git/path) of dependency 'mathlib' changed; use `lake update mathlib` to update it
-✔ [1210/1211] Built Equipartitions (1.2s)
-Build completed successfully (1211 jobs).
