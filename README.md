@@ -51,8 +51,8 @@ Import `Equipartitions` for the whole manuscript-facing development.
 
 The already checked uniform primitive-recursive bounds, weighted profiles,
 weighted fusion, character-frequency extensions and associated certificates
-are preserved on [extended-development](https://github.com/janhubicka/equipartitions-lean/tree/extended-development),
-at [a7bff457](https://github.com/janhubicka/equipartitions-lean/tree/a7bff4572a70d2e5153d621d2c20b70092008370).
+are preserved on [extended-development](https://github.com/janhubicka/lean-equipartitions/tree/extended-development),
+at [a7bff457](https://github.com/janhubicka/lean-equipartitions/tree/a7bff4572a70d2e5153d621d2c20b70092008370).
 They are not imported by this short release. In particular the archived
 quantitative estimates use the former coordinate-reading partite proof, not
 the new full-block proof. The primitive-recursive bound claims are supported
@@ -65,5 +65,21 @@ literature is not formalized. The checked arithmetic obstruction is.
 
 ## AI assistance
 
-The Lean development was assisted by ChatGPT. Author approval of the release,
-licence and publication metadata remains separate from the mechanical checks.
+The Lean development was carried out with extensive assistance from OpenAI's
+ChatGPT, including the representation choices, definitions, proofs, auxiliary
+lemmas, validation scripts and documentation. The evidence is the checked Lean
+code and [validation reports](https://github.com/janhubicka/lean-equipartitions/tree/6b7ee93d5bb0028be0886b3318e1ea9322ab3a78/validation), not a language-model
+assertion. The manuscript has its own AI-assistance statement.
+
+The project-owned Lean code and verification scripts are licensed under
+[Apache-2.0](LICENSE), as in [lean-BANANA](https://github.com/janhubicka/lean-BANANA).
+Dependencies retain their respective licences. The manuscript has a separate
+publication licence.
+
+## Documentation
+
+See the [GitHub Wiki](https://github.com/janhubicka/lean-equipartitions/wiki) or its
+[source pages](docs/wiki/README.md), including the exact statement crosswalk,
+proof architecture, verification limits, and AI disclosure and licence.
+The checked proof revision is [`6b7ee93`](https://github.com/janhubicka/lean-equipartitions/commit/6b7ee93d5bb0028be0886b3318e1ea9322ab3a78).
+The documentation and licence changes do not modify that Lean development.

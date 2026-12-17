@@ -1,8 +1,9 @@
 # Statement crosswalk — short arXiv version
 
-Aligned with the manuscript at
+The proof audit was aligned with the manuscript at
 [`77767e77`](https://github.com/janhubicka/equipartitions/blob/77767e77cc07c6202c5f61089f343e197d7b4c74/equipartitions-arxiv.tex).
 Section/label references are used to avoid drift from theorem renumbering.
+The checked code is pinned at [`6b7ee93`](https://github.com/janhubicka/lean-equipartitions/commit/6b7ee93d5bb0028be0886b3318e1ea9322ab3a78).
 
 | Manuscript | Lean declaration | Scope |
 |---|---|---|
@@ -28,4 +29,4 @@ Section/label references are used to avoid drift from theorem renumbering.
 The marker for the dyadic obstruction is limited to the arithmetic
 divisibility statement. The subsequent cited consequence for measure
 algebras is not formalized. Exact types and checked axiom dependencies
-are recorded in [the validation logs](../../validation/README.md).
+are recorded in [the validation logs](https://github.com/janhubicka/lean-equipartitions/blob/6b7ee93d5bb0028be0886b3318e1ea9322ab3a78/validation/README.md).

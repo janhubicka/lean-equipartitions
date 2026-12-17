@@ -20,5 +20,5 @@ The archived primitive-recursive bounds use a previous proof of the
 partite reduction. The later application to naturally ordered dyadic
 measure algebras is not checked here.
 
-See [validation](../../validation/README.md). No public release has been
+See [validation](https://github.com/janhubicka/lean-equipartitions/blob/6b7ee93d5bb0028be0886b3318e1ea9322ab3a78/validation/README.md). No public release has been
 created by these checks.
