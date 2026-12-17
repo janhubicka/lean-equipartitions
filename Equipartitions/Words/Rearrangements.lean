@@ -1,3 +1,7 @@
+/-
+Copyright (c) 2026 Equipartitions contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 module
 
 public import Equipartitions.Words.Blocks
@@ -52,6 +56,27 @@ theorem count_eq_sum {I : Type*} [Fintype I] (p : I → Prop) [DecidablePred p] 
     count p = ∑ i : I, if p i then (1 : ℕ) else 0 := by
   classical
   simp [count, Nat.card_eq_fintype_card, Fintype.card_subtype, Finset.sum_boole]
+
+/-- Count a letter after merging classes. -/
+theorem content_comp {I B A : Type*} [Fintype I] [Fintype B] [DecidableEq A]
+    (f : B → A) (v : I → B) (a : A) :
+    content (f ∘ v) a = ∑ b, if f b = a then content v b else 0 := by
+  classical
+  simp only [content, count_eq_sum, Finset.ite_sum_zero]
+  rw [Finset.sum_comm]
+  apply Finset.sum_congr rfl
+  intro i _
+  rw [Finset.sum_eq_single (v i)]
+  · simp
+  · intro b _ h; simp [Ne.symm h]
+  · simp
+
+theorem content_total {I B : Type*} [Fintype I] [Fintype B] (v : I → B) :
+    ∑ b, content v b = Fintype.card I := by
+  classical
+  simp only [content, count_eq_sum]
+  rw [Finset.sum_comm]
+  simp
 
 /-- Erasing one position subtracts its one contribution to the content. -/
 theorem content_delete {n : ℕ} {A : Type*} (w : Word A (n+1)) (j : Fin (n+1)) (a : A)

@@ -5,7 +5,7 @@ prescribed variable density* by Jan Hubička, Matěj Konečný, Miodrag Sokić a
 Stevo Todorčević.
 
 The release development follows the short arXiv manuscript
-[`equipartitions-arxiv.tex`](https://github.com/janhubicka/equipartitions/blob/77767e77cc07c6202c5f61089f343e197d7b4c74/equipartitions-arxiv.tex)
+[`equipartitions-arxiv.tex`](https://github.com/janhubicka/equipartitions/blob/8f4ffbb21eb2525279f93204d0c94b5dcd2fa07e/equipartitions-arxiv.tex)
 and its corresponding version-0 source. See the [statement crosswalk](docs/wiki/Formalised-statements.md)
 for exact coverage.
 
@@ -45,7 +45,39 @@ lake build
 bash scripts/verify_local.sh
 ```
 
-Import `Equipartitions` for the whole manuscript-facing development.
+Import `Equipartitions` for the whole development, or use narrow imports:
+
+| Module | Reusable declarations |
+|---|---|
+| `Equipartitions.Words.Basic` | `Word`, `IndexedVariableWord`, evaluation and density |
+| `Equipartitions.Words.Mathlib` | conversions to/from `Combinatorics.Line` and `Combinatorics.Subspace` |
+| `Equipartitions.HalesJewett.PrescribedDensity` | `prescribedDensity`, `prescribedDensity_finite_colors`, insensitivity calculus |
+| `Equipartitions.Partitions.Rigid` | `Rigid`, composition and kernel factorization |
+| `Equipartitions.Partitions.Uniform` | `Uniform`, fibre size and scaling |
+| `Equipartitions.Partitions.Mathlib` | `classMapPartition`, `uniform_iff_isEquipartition` |
+| `Equipartitions.Dual` | `finiteDualRamsey` (independent of the generalized Hales–Jewett theorem) |
+| `Equipartitions.Partite` | `partite`, `partiteFin` |
+| `Equipartitions.Homogeneous` | `homogeneous`, `homogeneousCoarsenings` |
+
+For example, the natural action of the symmetric group is directly usable:
+
+```lean
+import Equipartitions.HalesJewett.PrescribedDensity
+open Equipartitions
+example : PrescribedDensity (Equiv.Perm (Fin 2)) (Fin 2) :=
+  prescribedDensity _ _
+```
+
+A separate [downstream Lake package](examples/downstream/README.md) provides
+more executable examples. The package name in Lake is
+`lean-equipartitions` and the Lean namespace is `Equipartitions`.
+Both the partite and dual Ramsey interfaces are universe-polymorphic.
+See the [API guide](docs/wiki/Using-the-library.md) for precise import and
+usage instructions.
+
+CI builds with warnings treated as errors, checks the expanded statements
+and client examples, and performs the source and axiom audits and kernel
+replay.
 
 ## Follow-up work
 
@@ -68,7 +100,7 @@ literature is not formalized. The checked arithmetic obstruction is.
 The Lean development was carried out with extensive assistance from OpenAI's
 ChatGPT, including the representation choices, definitions, proofs, auxiliary
 lemmas, validation scripts and documentation. The evidence is the checked Lean
-code and [validation reports](https://github.com/janhubicka/lean-equipartitions/tree/6b7ee93d5bb0028be0886b3318e1ea9322ab3a78/validation), not a language-model
+code and [validation reports](validation), not a language-model
 assertion. The manuscript has its own AI-assistance statement.
 
 The project-owned Lean code and verification scripts are licensed under
@@ -81,5 +113,6 @@ publication licence.
 See the [GitHub Wiki](https://github.com/janhubicka/lean-equipartitions/wiki) or its
 [source pages](docs/wiki/README.md), including the exact statement crosswalk,
 proof architecture, verification limits, and AI disclosure and licence.
-The checked proof revision is [`6b7ee93`](https://github.com/janhubicka/lean-equipartitions/commit/6b7ee93d5bb0028be0886b3318e1ea9322ab3a78).
-The documentation and licence changes do not modify that Lean development.
+The verification log and source hashes identify the checked development.
+The manuscript pins the exact checked commit. The earlier checked proof
+revision [`6b7ee93`](https://github.com/janhubicka/lean-equipartitions/commit/6b7ee93d5bb0028be0886b3318e1ea9322ab3a78) is preserved in history.

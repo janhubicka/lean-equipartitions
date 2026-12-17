@@ -1,7 +1,13 @@
+/-
+Copyright (c) 2026 Equipartitions contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 module
 
-public import Equipartitions.Partite
+public import Equipartitions.Partitions.Rigid
 public import Mathlib.Combinatorics.HalesJewett
+
+import Mathlib.Data.Finset.Sort
 
 /-! # Finite dual Ramsey via one combinatorial line per new level
 
@@ -12,20 +18,9 @@ one new choice, while induction handles the new level itself.
 @[expose] public section
 set_option autoImplicit false
 namespace Equipartitions
-/-- Each label occurs, with first occurrences in increasing order. -/
-def Rigid {n k : ℕ} (f : Fin n → Fin k) : Prop :=
-  Function.Surjective f ∧ ∀ i j, i < j → ∀ x, f x = j → ∃ y < x, f y = i
-
-theorem Rigid.comp {n m k : ℕ} {f : Fin m → Fin k} {g : Fin n → Fin m}
-    (hf : Rigid f) (hg : Rigid g) : Rigid (f ∘ g) := by
-  refine ⟨hf.1.comp hg.1, fun i j h x hx => ?_⟩
-  obtain ⟨a,ha,hi⟩ := hf.2 i j h (g x) hx
-  obtain ⟨b,hb,he⟩ := hg.2 a (g x) ha x rfl
-  exact ⟨b,hb,by simp [he,hi]⟩
-
 /-- The finite dual Ramsey theorem in class-map form (Fact 1). -/
 def FiniteDualRamsey : Prop :=
-  ∀ k D : ℕ, 0 < k → k ≤ D → ∀ C : Type, [Fintype C] → [Nonempty C] →
+  ∀ k D : ℕ, 0 < k → k ≤ D → ∀ C : Type*, [Fintype C] → [Nonempty C] →
     ∃ d : ℕ, D ≤ d ∧ ∀ χ : Word (Fin k) d → C, ∃ E : Word (Fin D) d,
       Rigid E ∧ ∀ f g : Fin D → Fin k, Rigid f → Rigid g → χ (f ∘ E) = χ (g ∘ E)
 
@@ -33,15 +28,15 @@ namespace Dual
 
 variable {b d k r : ℕ}
 
-def cat {A : Type} {n m : ℕ} (u : Fin n → A) (v : Fin m → A) : Fin (n+m) → A :=
+def cat {A : Type*} {n m : ℕ} (u : Fin n → A) (v : Fin m → A) : Fin (n+m) → A :=
   Fin.addCases (motive:=fun _ => A) u v
 
-def push {A : Type} {n : ℕ} (f : Fin n → A) (a : A) : Fin (n+1) → A :=
+def push {A : Type*} {n : ℕ} (f : Fin n → A) (a : A) : Fin (n+1) → A :=
   Fin.snoc (α:=fun _ => A) f a
 
-@[simp] theorem push_old {A : Type} {n : ℕ} (f : Fin n → A) (a : A) (i : Fin n) :
+@[simp] theorem push_old {A : Type*} {n : ℕ} (f : Fin n → A) (a : A) (i : Fin n) :
     push f a i.castSucc = f i := Fin.snoc_castSucc _ _ _
-@[simp] theorem push_new {A : Type} {n : ℕ} (f : Fin n → A) (a : A) :
+@[simp] theorem push_new {A : Type*} {n : ℕ} (f : Fin n → A) (a : A) :
     push f a (Fin.last n) = a := Fin.snoc_last _ _
 
 /-- Adjoining a suffix with one new class preserves the first-occurrence order. -/
@@ -129,7 +124,7 @@ private theorem drop_new {f : Fin (b+1) → Fin (k+1)} (hf : Rigid f)
 
 /-- Use a line over *old labels*, with a color coordinate for every possible
 prefix. Once the prefix is onto, every choice for the new label is invisible. -/
-private theorem insensitive_last (d k : ℕ) (C : Type) [Fintype C] :
+private theorem insensitive_last (d k : ℕ) (C : Type*) [Fintype C] :
     ∃ n, d ≤ n ∧ ∀ χ : (Fin n → Fin k) → C, ∃ E : Fin n → Fin (d+1),
       Rigid E ∧ ∀ f : Fin d → Fin k, Function.Surjective f → ∀ a b,
         χ (push f a ∘ E) = χ (push f b ∘ E) := by
@@ -160,13 +155,13 @@ private theorem insensitive_last (d k : ℕ) (C : Type) [Fintype C] :
     exact congrFun (hc x) f
   exact (key a).trans (key b).symm
 
-private def Arrow (k D : ℕ) (C : Type) : Prop :=
+private def Arrow (k D : ℕ) (C : Type*) : Prop :=
   ∃ d : ℕ, D ≤ d ∧ ∀ χ : Word (Fin k) d → C, ∃ E : Word (Fin D) d,
     Rigid E ∧ ∀ f g : Fin D → Fin k, Rigid f → Rigid g → χ (f ∘ E) = χ (g ∘ E)
 
 /-- Stabilize one more first occurrence. The earlier ones are preserved
 by insensitivity, and the newest one is handled by the smaller alphabet. -/
-private theorem levels (k : ℕ) (C : Type) [Fintype C] [Nonempty C]
+private theorem levels (k : ℕ) (C : Type*) [Fintype C] [Nonempty C]
     (prev : ∀ b, k ≤ b → Arrow k b C) (t : ℕ) :
     ∃ n, k+t ≤ n ∧ ∀ χ : Word (Fin (k+1)) n → C,
       ∃ E : Fin n → Fin (k+t), Rigid E ∧ ∃ c : Fin (k+t) → C,
@@ -228,7 +223,7 @@ private theorem levels (k : ℕ) (C : Type) [Fintype C] [Nonempty C]
       rw [push_old,eq,ins _ (hu.1.comp (hw.1.comp hq.1)) _ (Fin.last k)]
       exact old j hj u hu first
 
-private theorem many (D : ℕ) {C : Type} [Fintype C]
+private theorem many (D : ℕ) {C : Type*} [Fintype C]
     {t : ℕ} (ht : Fintype.card C * D < t) (f : Fin t → C) :
     ∃ c : C, ∃ e : Fin D ↪o Fin t, ∀ i, f (e i) = c := by
   classical
@@ -246,7 +241,7 @@ private theorem many (D : ℕ) {C : Type} [Fintype C]
     (Finset.mem_filter.mp (hs (s.orderEmbOfFin_mem sz i))).2⟩
 
 private theorem select (k D : ℕ) (hk : 0 < k) (hle : k+1 ≤ D)
-    (C : Type) [Fintype C] [Nonempty C] (prev : ∀ b, k ≤ b → Arrow k b C) :
+    (C : Type*) [Fintype C] [Nonempty C] (prev : ∀ b, k ≤ b → Arrow k b C) :
     Arrow (k+1) D C := by
   classical
   let t := Fintype.card C * D + 1

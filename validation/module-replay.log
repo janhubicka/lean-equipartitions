@@ -34,6 +34,15 @@ PASS Equipartitions.Obstruction
 CHECK Equipartitions.Partite
 replaying Equipartitions.Partite
 PASS Equipartitions.Partite
+CHECK Equipartitions.Partitions.Mathlib
+replaying Equipartitions.Partitions.Mathlib
+PASS Equipartitions.Partitions.Mathlib
+CHECK Equipartitions.Partitions.Rigid
+replaying Equipartitions.Partitions.Rigid
+PASS Equipartitions.Partitions.Rigid
+CHECK Equipartitions.Partitions.Uniform
+replaying Equipartitions.Partitions.Uniform
+PASS Equipartitions.Partitions.Uniform
 CHECK Equipartitions.Words.Basic
 replaying Equipartitions.Words.Basic
 PASS Equipartitions.Words.Basic
@@ -43,6 +52,9 @@ PASS Equipartitions.Words.Blocks
 CHECK Equipartitions.Words.Frequencies
 replaying Equipartitions.Words.Frequencies
 PASS Equipartitions.Words.Frequencies
+CHECK Equipartitions.Words.Mathlib
+replaying Equipartitions.Words.Mathlib
+PASS Equipartitions.Words.Mathlib
 CHECK Equipartitions.Words.Rearrangements
 replaying Equipartitions.Words.Rearrangements
 PASS Equipartitions.Words.Rearrangements

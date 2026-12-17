@@ -1,6 +1,11 @@
+/-
+Copyright (c) 2026 Equipartitions contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 module
 
 public import Equipartitions.Dual
+public import Equipartitions.Partite
 
 /-! # The homogeneous dual Ramsey theorem
 
@@ -12,66 +17,10 @@ are numbered by first occurrence, and coarsening is composition.
 set_option autoImplicit false
 namespace Equipartitions
 
-theorem Uniform.scale {I B A : Type*} [Fintype I] [Fintype B] {v : I → B}
-    (hv : Uniform v) (b : B) (f : B → A) (a : A) :
-    content (f ∘ v) a = content v b * content f a := by
-  classical
-  rw [content_comp, show content f a = _ from count_eq_sum (fun x => f x = a), Finset.mul_sum]
-  apply Finset.sum_congr rfl
-  intro i _
-  simp [hv i b, mul_ite]
-
-private theorem rigid_prefix {n d D : ℕ} (h : d ≤ n) (v : Fin n → Fin D)
-    (hv : Rigid (v ∘ Fin.castLE h)) : Rigid v := by
-  constructor
-  · intro j
-    obtain ⟨i,hi⟩ := hv.1 j
-    exact ⟨_,hi⟩
-  intro i j hij x hx
-  by_cases hx' : x.val < d
-  · obtain ⟨y,hy,he⟩ := hv.2 i j hij ⟨x.val,hx'⟩ hx
-    exact ⟨Fin.castLE h y,hy,he⟩
-  obtain ⟨y,hy⟩ := hv.1 i
-  exact ⟨Fin.castLE h y,show y.val < x.val by omega,hy⟩
-
-theorem Uniform.size {n k : ℕ} {u : Word (Fin k) n} (hu : Uniform u) (i : Fin k) :
-    k * content u i = n := by
-  simpa only [hu _ i, Finset.sum_const, Finset.card_univ, Fintype.card_fin,
-    smul_eq_mul] using content_total u
-
-/-- A class map constant on the fibres of another is obtained by a rigid
-merger. Thus the statements above cover *all* coarsenings. -/
-theorem Rigid.factor {n D k : ℕ} {P : Word (Fin D) n} {F : Word (Fin k) n}
-    (hP : Rigid P) (hF : Rigid F) (h : ∀ i j, P i = P j → F i = F j) :
-    ∃ f : Fin D → Fin k, Rigid f ∧ F = f ∘ P := by
-  classical
-  obtain ⟨s,hs⟩ := hP.1.hasRightInverse
-  let f := F ∘ s
-  have he (i : Fin n) : F i = f (P i) := h _ _ (hs _).symm
-  refine ⟨f,⟨?_,?_⟩,funext he⟩
-  · intro j
-    obtain ⟨x,hx⟩ := hF.1 j
-    exact ⟨P x,(he x).symm.trans hx⟩
-  intro i j hij a ha
-  let S := Finset.univ.filter (fun x => P x = a)
-  have non : S.Nonempty := ⟨s a,Finset.mem_filter.mpr ⟨Finset.mem_univ _,hs a⟩⟩
-  let x := S.min' non
-  have hx : P x = a := (Finset.mem_filter.mp (S.min'_mem non)).2
-  obtain ⟨y,hy,hi⟩ := hF.2 i j hij x (by rw [he,hx,ha])
-  refine ⟨P y,?_,(he y).symm.trans hi⟩
-  by_contra! hle
-  have low : ∀ z, P z = a → x ≤ z := fun z hz =>
-    S.min'_le z (Finset.mem_filter.mpr ⟨Finset.mem_univ _,hz⟩)
-  rcases hle.eq_or_lt with heq|hlt
-  · exact hy.not_ge (low y heq.symm)
-  obtain ⟨z,hz,hza⟩ := hP.2 a (P y) hlt y rfl
-  exact (hz.trans hy).not_ge (low z hza)
-
-
 /-- Theorem 2: the ordinary dual Ramsey theorem followed by one application
 of the partite lemma. No weighted profiles or fusion theorem are used. -/
 theorem homogeneous (k m : ℕ) (hk : 0 < k)
-    (hm : 0 < m) (hkm : k ∣ m) (C : Type) [Fintype C] [Nonempty C] :
+    (hm : 0 < m) (hkm : k ∣ m) (C : Type*) [Fintype C] [Nonempty C] :
     ∃ N : ℕ, m < N ∧ m ∣ N ∧ ∀ χ : Word (Fin k) N → C,
       ∃ P : Word (Fin m) N, Rigid P ∧ Uniform P ∧
         ∀ f g : Fin m → Fin k, Rigid f → Rigid g →
@@ -130,7 +79,7 @@ theorem homogeneous (k m : ℕ) (hk : 0 < k)
     intro a b
     unfold P
     rw [hπ.scale ⟨0,by positivity⟩,hπ.scale ⟨0,by positivity⟩, bal a b]
-  refine ⟨P,rigid_prefix hN P (by rw [pref]; exact hE),hP,?_⟩
+  refine ⟨P,Rigid.of_prefix hN P (by rw [pref]; exact hE),hP,?_⟩
   have key (f : Fin m → Fin k) (hf : Rigid f) (hu : Uniform (f ∘ P)) :
       color (f ∘ E) = χ (f ∘ P) := by
     have hvU : Uniform (f ∘ v) := by
@@ -162,7 +111,7 @@ theorem homogeneous (k m : ℕ) (hk : 0 < k)
 
 /-- Equivalent formulation quantifying over all rigid coarsenings. -/
 theorem homogeneousCoarsenings (k m : ℕ) (hk : 0 < k)
-    (hm : 0 < m) (hkm : k ∣ m) (C : Type) [Fintype C] [Nonempty C] :
+    (hm : 0 < m) (hkm : k ∣ m) (C : Type*) [Fintype C] [Nonempty C] :
     ∃ N : ℕ, m < N ∧ m ∣ N ∧ ∀ χ : Word (Fin k) N → C,
       ∃ P : Word (Fin m) N, Rigid P ∧ Uniform P ∧
         ∀ F G : Word (Fin k) N, Rigid F → Rigid G →

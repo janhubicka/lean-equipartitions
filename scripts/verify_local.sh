@@ -1,13 +1,17 @@
 #!/usr/bin/env bash
-# The companion repository is private; this local gate needs no GitHub Actions.
+# The release gate works both locally and in GitHub Actions.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 logdir="${EQUIPARTITIONS_VALIDATION_DIR:-.lake/validation}"
 mkdir -p "$logdir"
 lean --version | tee "$logdir/toolchain.log"
 python3 scripts/check_source.py | tee "$logdir/source.log"
-lake build 2>&1 | tee "$logdir/build.log"
-lake env lean scripts/CheckStatements.lean 2>&1 | tee "$logdir/statements.log"
+lake --wfail build 2>&1 | tee "$logdir/build.log"
+lake env lean -DwarningAsError=true scripts/CheckStatements.lean 2>&1 | tee "$logdir/statements.log"
+for file in examples/downstream/Example/*.lean; do
+  echo "CHECK $file"
+  lake env lean -DwarningAsError=true "$file"
+done 2>&1 | tee "$logdir/clients.log"
 lake env lean scripts/CheckAllProjectAxioms.lean > "$logdir/project-axioms.tsv"
 grep '^PROJECT_AXIOMS_DONE' "$logdir/project-axioms.tsv"
 lake env leanchecker --fresh --verbose Equipartitions 2>&1 | tee "$logdir/kernel-replay.log"

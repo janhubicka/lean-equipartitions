@@ -1,4 +1,4 @@
-name = "equipartitions-lean"
+name = "lean-equipartitions"
 version = "0.1.0"
 defaultTargets = ["Equipartitions"]
 

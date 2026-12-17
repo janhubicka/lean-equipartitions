@@ -1,7 +1,11 @@
+/-
+Copyright (c) 2026 Equipartitions contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 module
 
-public import Equipartitions.HalesJewett.Positive
 public import Equipartitions.HalesJewett.Amplification
+public import Equipartitions.HalesJewett.Positive
 public import Equipartitions.Words.Frequencies
 
 /-! # Hales–Jewett with prescribed variable density
@@ -345,5 +349,29 @@ theorem prescribedDensity (G A : Type*) [Group G] [MulAction G A]
   have gap := (lt_div_iff₀ hd).mp (show 1-γ < (1-α)/d by linarith)
   rw [mul_comm] at gap
   exact prescribed_at hγ hα ha gap ℓ k hℓ
+
+/-- Prescribed-density Hales–Jewett for an arbitrary nonempty finite color
+type, avoiding a conversion to a numbered palette in client proofs. -/
+theorem prescribedDensity_finite_colors (G A C : Type*) [Group G] [MulAction G A]
+    [Fintype G] [Fintype A] [Nonempty A] [Finite C] [Nonempty C]
+    (α : ℚ) (ha : 0 < α) (hb : α < 1) (k : ℕ) :
+    ∃ N : ℕ, k < N ∧
+      ∀ (χ : Word A N → C) (z : Word A k),
+        ∃ v : VariableWord A G N,
+          VariableWord.HasPrefix v z ∧ VariableWord.density v = α ∧
+          (∀ x y : A, (MulAction.orbitRel G A).r x y →
+            χ (VariableWord.eval (actionFamily G A) v x) =
+              χ (VariableWord.eval (actionFamily G A) v y)) ∧
+          (∀ g : G, (VariableWord.symbolCount v (.inr g) : ℚ) =
+            α * (N : ℚ) / (Fintype.card G : ℚ)) ∧
+          (∀ a : A, (VariableWord.symbolCount v (.inl a) : ℚ) =
+            (1 - α) * (N : ℚ) / (Fintype.card A : ℚ)) := by
+  classical
+  let : Fintype C := Fintype.ofFinite C
+  let e := Fintype.equivFin C
+  obtain ⟨N, hN, H⟩ := prescribedDensity G A α ha hb (Fintype.card C) k Fintype.card_pos
+  refine ⟨N, hN, fun χ z => ?_⟩
+  obtain ⟨v, hp, hd, hc, hg, ha'⟩ := H (e ∘ χ) z
+  exact ⟨v, hp, hd, fun x y h => e.injective (hc x y h), hg, ha'⟩
 
 end Equipartitions

@@ -15,11 +15,11 @@
 'Equipartitions.Insensitive.amplify' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Equipartitions.Insensitive.orbit_density_gt' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Equipartitions.prescribedDensity' depends on axioms: [propext, Classical.choice, Quot.sound]
-def Equipartitions.FiniteDualRamsey : Prop :=
+def Equipartitions.FiniteDualRamsey.{u_1} : Prop :=
 ∀ (k D : ℕ),
   0 < k →
     k ≤ D →
-      ∀ (C : Type) [Fintype C] [Nonempty C],
+      ∀ (C : Type u_1) [Fintype C] [Nonempty C],
         ∃ d,
           D ≤ d ∧
             ∀ (χ : Word (Fin k) d → C),

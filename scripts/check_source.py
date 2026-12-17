@@ -56,16 +56,28 @@ for mod, file in modules.items():
     if forbidden:
         raise SystemExit(f'Forbidden proof source token in {file}: {forbidden.group()}')
     imports[mod] = set(re.findall(r'(?m)^(?:public )?import (Equipartitions(?:\.\w+)*)\s*$', code))
-seen = set()
-stack = ['Equipartitions']
-while stack:
-    mod = stack.pop()
-    if mod not in seen:
-        seen.add(mod)
-        stack.extend(imports[mod] - seen)
+def closure(module):
+    seen = set()
+    stack = [module]
+    while stack:
+        mod = stack.pop()
+        if mod not in seen:
+            seen.add(mod)
+            stack.extend(imports[mod] - seen)
+    return seen
+
+seen = closure('Equipartitions')
 if seen != set(modules):
     raise SystemExit(f'Unimported proof modules: {set(modules)-seen}')
+for module in ['Equipartitions.Dual', 'Equipartitions.Partitions.Rigid',
+               'Equipartitions.Partitions.Uniform', 'Equipartitions.Partitions.Mathlib']:
+    forbidden = {m for m in closure(module) if m.startswith('Equipartitions.HalesJewett')
+                 or m in {'Equipartitions.Partite', 'Equipartitions.Homogeneous',
+                          'Equipartitions.Obstruction'}}
+    if forbidden:
+        raise SystemExit(f'Unnecessary Ramsey dependencies of {module}: {forbidden}')
 print(f'SOURCE PASS: {len(files)} production files, all reachable, no forbidden proof tokens')
+print('LAYER PASS: rigid surjections, uniform maps, mathlib partitions and ordinary dual Ramsey are independent of prescribed-density Hales-Jewett')
 if '--source-only' in sys.argv:
     raise SystemExit(0)
 manifest = json.loads((ROOT/'lake-manifest.json').read_text())

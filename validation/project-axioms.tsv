@@ -15,15 +15,18 @@ Equipartitions.HalesJewett.Positive	Equipartitions.regular_good	propext,Classica
 Equipartitions.Obstruction	_private.Equipartitions.Obstruction.0.Equipartitions.Dyadic.fibreEquiv._proof_11	propext,Classical.choice,Quot.sound
 Equipartitions.HalesJewett.Statements	Equipartitions.PrescribedDensity	propext,Classical.choice,Quot.sound
 Equipartitions.Words.Blocks	_private.Equipartitions.Words.Blocks.0.Equipartitions.VariableWord.density_blocks._simp_1_1	propext
+Equipartitions.Partitions.Mathlib	Equipartitions.Uniform.isEquipartition	propext,Classical.choice,Quot.sound
 Equipartitions.Dual	Equipartitions.Dual.cat	propext,Quot.sound
 Equipartitions.Words.Rearrangements	Equipartitions.wordAction	propext,Classical.choice,Quot.sound
 Equipartitions.Words.Frequencies	Equipartitions.eval_symmetrize	propext,Quot.sound
 Equipartitions.Words.Basic	Equipartitions.VariableWord.symbolCount	propext,Classical.choice,Quot.sound
 Equipartitions.Words.Basic	Equipartitions.VariableWord.symbolCount_reindex	propext,Classical.choice,Quot.sound
 Equipartitions.Words.Blocks	_private.Equipartitions.Words.Blocks.0.Equipartitions.VariableWord.density_blocks._simp_1_3	propext
+Equipartitions.Words.Mathlib	Equipartitions.VariableWord.ofLine_toLine	propext,Quot.sound
 Equipartitions.Obstruction	_private.Equipartitions.Obstruction.0.Equipartitions.Dyadic.fibreEquiv	propext,Classical.choice,Quot.sound
 Equipartitions.Obstruction	_private.Equipartitions.Obstruction.0.Equipartitions.Dyadic.fibreEquiv._proof_15	propext,Classical.choice,Quot.sound
 Equipartitions.HalesJewett.Positive	Equipartitions.twoBlockPermutation	propext,Quot.sound
+Equipartitions.Partitions.Rigid	Equipartitions.Rigid.surjective	
 Equipartitions.Obstruction	Equipartitions.Dyadic.entries.eq_1	propext,Quot.sound
 Equipartitions.Obstruction	Equipartitions.Dyadic.obstruction	propext,Classical.choice,Quot.sound
 Equipartitions.Obstruction	Equipartitions.Dyadic.lateKeys	
@@ -49,6 +52,7 @@ Equipartitions.Words.Basic	_private.Equipartitions.Words.Basic.0.Equipartitions.
 Equipartitions.HalesJewett.Actions	Equipartitions.Insensitive.transfer	propext,Classical.choice,Quot.sound
 Equipartitions.Partite	Equipartitions.partite	propext,Classical.choice,Quot.sound
 Equipartitions.Words.Basic	Equipartitions.count.const_prod	propext,Classical.choice,Quot.sound
+Equipartitions.Words.Mathlib	Equipartitions.VariableWord.toLine_ofLine	propext,Quot.sound
 Equipartitions.Words.Basic	Equipartitions.VariableWord.variableCount_reindex	propext,Classical.choice,Quot.sound
 Equipartitions.HalesJewett.Involution	_private.Equipartitions.HalesJewett.Involution.0.Equipartitions.binary_disagreement._simp_1_1	propext,Classical.choice,Quot.sound
 Equipartitions.Words.Basic	Equipartitions.VariableWord.eval_reindex	
@@ -57,6 +61,7 @@ Equipartitions.Obstruction	Equipartitions.Dyadic.pairings	propext,Classical.choi
 Equipartitions.HalesJewett.Composition	_private.Equipartitions.HalesJewett.Composition.0.Equipartitions.composeBlock.match_1.eq_1	
 Equipartitions.HalesJewett.Actions	Equipartitions.selectedRel_iff	propext,Classical.choice,Quot.sound
 Equipartitions.Words.Blocks	Equipartitions.VariableWord.isVariable.eq_1	
+Equipartitions.Words.Mathlib	Equipartitions.VariableWord.toLine._proof_1	propext
 Equipartitions.HalesJewett.Amplification	Equipartitions.amplifyLetter_eval	propext,Quot.sound
 Equipartitions.Words.Blocks	_private.Equipartitions.Words.Blocks.0.Equipartitions.VariableWord.density_blocks._simp_1_7	propext
 Equipartitions.Words.Rearrangements	Equipartitions.count_eq_sum	propext,Classical.choice,Quot.sound
@@ -67,6 +72,7 @@ Equipartitions.Homogeneous	Equipartitions.homogeneous	propext,Classical.choice,Q
 Equipartitions.HalesJewett.Positive	_private.Equipartitions.HalesJewett.Positive.0.Equipartitions.splitWord_density._proof_1_2	propext,Classical.choice,Quot.sound
 Equipartitions.Homogeneous	Equipartitions.homogeneousCoarsenings	propext,Classical.choice,Quot.sound
 Equipartitions.Partite	_private.Equipartitions.Partite.0.Equipartitions.partiteFin._proof_1_3	propext,Classical.choice,Quot.sound
+Equipartitions.Partitions.Mathlib	Equipartitions.classMapPartition_part_card	propext,Classical.choice,Quot.sound
 Equipartitions.HalesJewett.Positive	Equipartitions.regularGood_of_subsingleton	propext,Classical.choice,Quot.sound
 Equipartitions.Dual	_private.Equipartitions.Dual.0.Equipartitions.finiteDualRamsey._proof_1_3	propext,Quot.sound
 Equipartitions.Words.Frequencies	Equipartitions.actSymbol_mul	propext,Quot.sound
@@ -74,17 +80,20 @@ Equipartitions.Words.Frequencies	Equipartitions.sum_variable_counts	propext,Clas
 Equipartitions.HalesJewett.Actions	Equipartitions.Insensitive.transfer_class	propext,Classical.choice,Quot.sound
 Equipartitions.Obstruction	_private.Equipartitions.Obstruction.0.Equipartitions.Dyadic.multiplicity	propext,Classical.choice,Quot.sound
 Equipartitions.Obstruction	_private.Equipartitions.Obstruction.0.Equipartitions.Dyadic.fibreEquiv._proof_8	
+Equipartitions.Words.Mathlib	Equipartitions.VariableWord.toSubspace	
 Equipartitions.Obstruction	_private.Equipartitions.Obstruction.0.Equipartitions.Dyadic.sorted_unique._proof_1_5	propext,Quot.sound
 Equipartitions.Words.Basic	Equipartitions.VariableWord.isVariable	
 Equipartitions.Obstruction	Equipartitions.Dyadic.lateKeys.eq_1	
 Equipartitions.HalesJewett.Amplification	Equipartitions.amplifyLetter	
+Equipartitions.Words.Mathlib	Equipartitions.VariableWord.ofSubspace	
+Equipartitions.Partitions.Mathlib	Equipartitions.classMapPartitionPartsEquiv._proof_1	propext,Classical.choice,Quot.sound
 Equipartitions.HalesJewett.Composition	Equipartitions.Insensitive.compose	propext,Classical.choice,Quot.sound
 Equipartitions.HalesJewett.Positive	Equipartitions.symmetric_step	propext,Classical.choice,Quot.sound
 Equipartitions.Words.Frequencies	Equipartitions.actSymbol.eq_1	
 Equipartitions.Words.Basic	Equipartitions.VariableWord.instDecidableIsVariable._proof_4	
 Equipartitions.HalesJewett.Composition	Equipartitions.OneWordInsensitive.mono_family	propext,Classical.choice,Quot.sound
 Equipartitions.Obstruction	_private.Equipartitions.Obstruction.0.Equipartitions.Dyadic.sort_entries._simp_1_2	propext
-Equipartitions.Partite	Equipartitions.content_total	propext,Classical.choice,Quot.sound
+Equipartitions.Words.Rearrangements	Equipartitions.content_total	propext,Classical.choice,Quot.sound
 Equipartitions.HalesJewett.Positive	Equipartitions.optionPermHom	propext,Classical.choice,Quot.sound
 Equipartitions.HalesJewett.Composition	_private.Equipartitions.HalesJewett.Composition.0.Equipartitions.insensitive_of_constant_name._proof_1_1	propext,Quot.sound
 Equipartitions.HalesJewett.PrescribedDensity	_private.Equipartitions.HalesJewett.PrescribedDensity.0.Equipartitions.VariableWord.isVariable.match_1.eq_2	
@@ -94,6 +103,7 @@ Equipartitions.Words.Rearrangements	_private.Equipartitions.Words.Rearrangements
 Equipartitions.HalesJewett.Positive	Equipartitions.RegularGood	propext,Classical.choice,Quot.sound
 Equipartitions.Obstruction	_private.Equipartitions.Obstruction.0.Equipartitions.Dyadic.sort_increasing._proof_1_4	propext,Classical.choice,Quot.sound
 Equipartitions.Words.Frequencies	Equipartitions.constant_frequency	propext,Classical.choice,Quot.sound
+Equipartitions.Partitions.Mathlib	Equipartitions.mem_classMapPartition_part	propext,Classical.choice,Quot.sound
 Equipartitions.HalesJewett.Composition	Equipartitions.OneWordInsensitive.extend	propext,Classical.choice,Quot.sound
 Equipartitions.Words.Frequencies	Equipartitions.symmetrize_constants	propext,Classical.choice,Quot.sound
 Equipartitions.Obstruction	Equipartitions.Dyadic.paired	propext,Classical.choice,Quot.sound
@@ -117,10 +127,10 @@ Equipartitions.Words.Basic	Equipartitions.VariableWord.density_repeat_right	prop
 Equipartitions.Obstruction	_private.Equipartitions.Obstruction.0.Equipartitions.Dyadic.fibreEquiv._proof_4	
 Equipartitions.Words.Blocks	_private.Equipartitions.Words.Blocks.0.Equipartitions.VariableWord.density_blocks._simp_1_5	propext
 Equipartitions.Words.Basic	Equipartitions.count.prod_const	propext,Classical.choice,Quot.sound
+Equipartitions.Partitions.Rigid	Equipartitions.Rigid.factor_ker	propext,Classical.choice,Quot.sound
 Equipartitions.Words.Basic	Equipartitions.VariableWord.isVariable_inr	
 Equipartitions.Words.Frequencies	Equipartitions.variable_frequency	propext,Classical.choice,Quot.sound
 Equipartitions.Dual	_private.Equipartitions.Dual.0.Equipartitions.Dual.append_rigid._proof_1_2	propext,Classical.choice,Quot.sound
-Equipartitions.Homogeneous	_private.Equipartitions.Homogeneous.0.Equipartitions.rigid_prefix._proof_1_1	propext,Quot.sound
 Equipartitions.Obstruction	_private.Equipartitions.Obstruction.0.Equipartitions.Dyadic.pairing_card	propext,Classical.choice,Quot.sound
 Equipartitions.HalesJewett.Actions	Equipartitions.selectedRel	propext,Classical.choice,Quot.sound
 Equipartitions.HalesJewett.Positive	_private.Equipartitions.HalesJewett.Positive.0.Equipartitions.split_factor._proof_1_2	propext,Classical.choice,Quot.sound
@@ -133,6 +143,7 @@ Equipartitions.Homogeneous	_private.Equipartitions.Homogeneous.0.Equipartitions.
 Equipartitions.Words.Frequencies	Equipartitions.symmetrizeEval.eq_1	
 Equipartitions.Obstruction	Equipartitions.Dyadic.late	
 Equipartitions.Obstruction	Equipartitions.Dyadic.instDecidableIncreasing._proof_1	
+Equipartitions.Words.Mathlib	Equipartitions.VariableWord.toLine.eq_1	propext
 Equipartitions.Words.Frequencies	Equipartitions.VariableWord.symbolCount.eq_1	propext,Classical.choice,Quot.sound
 Equipartitions.HalesJewett.Composition	_private.Equipartitions.HalesJewett.Composition.0.Equipartitions.composeBlock.match_1.eq_2	
 Equipartitions.Dual	Equipartitions.finiteDualRamsey	propext,Classical.choice,Quot.sound
@@ -142,6 +153,7 @@ Equipartitions.HalesJewett.PrescribedDensity	_private.Equipartitions.HalesJewett
 Equipartitions.Obstruction	Equipartitions.Dyadic.witness_divisible	propext,Classical.choice,Quot.sound
 Equipartitions.Obstruction	_private.Equipartitions.Obstruction.0.Equipartitions.Dyadic.sort_increasing._proof_1_3	propext,Classical.choice,Quot.sound
 Equipartitions.Words.Basic	Equipartitions.VariableWord.isVariable_inl._simp_1	propext
+Equipartitions.Partitions.Mathlib	Equipartitions.classMapPartition_parts_card	propext,Classical.choice,Quot.sound
 Equipartitions.HalesJewett.Amplification	Equipartitions.Insensitive.amplify_iterate	propext,Classical.choice,Quot.sound
 Equipartitions.HalesJewett.Positive	Equipartitions.splitWord.eq_1	propext
 Equipartitions.Words.Blocks	Equipartitions.VariableWord.density_variables	propext,Classical.choice,Quot.sound
@@ -155,6 +167,7 @@ Equipartitions.HalesJewett.Composition	Equipartitions.Insensitive.extend_on	prop
 Equipartitions.Words.Basic	Equipartitions.VariableWord.density_reindex	propext,Classical.choice,Quot.sound
 Equipartitions.Words.Basic	Equipartitions.count.eq_of_iff	propext,Classical.choice,Quot.sound
 Equipartitions.HalesJewett.Statements	Equipartitions.actionFamily	
+Equipartitions.Words.Mathlib	Equipartitions.VariableWord.toLine_apply	propext,Quot.sound
 Equipartitions.Obstruction	_private.Equipartitions.Obstruction.0.Equipartitions.Dyadic.fibreEquiv._proof_13	propext,Classical.choice,Quot.sound
 Equipartitions.Obstruction	Equipartitions.Dyadic.distinct.eq_1	
 Equipartitions.HalesJewett.PrescribedDensity	_private.Equipartitions.HalesJewett.PrescribedDensity.0.Equipartitions.slack	propext,Classical.choice,Quot.sound
@@ -164,6 +177,8 @@ Equipartitions.Partite	_private.Equipartitions.Partite.0.Equipartitions.partite.
 Equipartitions.Obstruction	_private.Equipartitions.Obstruction.0.Equipartitions.Dyadic.fibreEquiv._proof_5	
 Equipartitions.Words.Basic	Equipartitions.Word	
 Equipartitions.Words.Frequencies	Equipartitions.symmetrizeEval	
+Equipartitions.Partitions.Mathlib	Equipartitions.mem_classMapPartition_part._simp_1	propext,Classical.choice,Quot.sound
+Equipartitions.Words.Mathlib	Equipartitions.VariableWord.toLine._proof_2	propext
 Equipartitions.HalesJewett.Products	Equipartitions.Insensitive.indexed_colors	propext,Classical.choice,Quot.sound
 Equipartitions.Dual	Equipartitions.Dual.push_new	propext
 Equipartitions.Dual	Equipartitions.Dual.cat.eq_1	propext,Quot.sound
@@ -184,6 +199,7 @@ Equipartitions.Obstruction	Equipartitions.Dyadic.tripleColor	propext,Classical.c
 Equipartitions.Dual	_private.Equipartitions.Dual.0.Equipartitions.Dual.levels._proof_1_3	propext,Quot.sound
 Equipartitions.Dual	_private.Equipartitions.Dual.0.Equipartitions.Dual.drop_new	propext,Classical.choice,Quot.sound
 Equipartitions.HalesJewett.Involution	Equipartitions.binaryFamily.eq_1	
+Equipartitions.HalesJewett.PrescribedDensity	Equipartitions.prescribedDensity_finite_colors	propext,Classical.choice,Quot.sound
 Equipartitions.Obstruction	_private.Equipartitions.Obstruction.0.Equipartitions.Dyadic.sorted_unique	propext,Classical.choice,Quot.sound
 Equipartitions.HalesJewett.Involution	_private.Equipartitions.HalesJewett.Involution.0.Equipartitions.binary_disagreement._proof_1_2	propext,Classical.choice,Quot.sound
 Equipartitions.Words.Basic	Equipartitions.VariableWord.variableCount	propext,Classical.choice,Quot.sound
@@ -200,19 +216,22 @@ Equipartitions.HalesJewett.Involution	Equipartitions.binaryFamily
 Equipartitions.Partite	Equipartitions.fullBlock	Quot.sound
 Equipartitions.HalesJewett.Positive	_private.Equipartitions.HalesJewett.Positive.0.Equipartitions.coordinate_and_symmetric._proof_1_1	propext,Quot.sound
 Equipartitions.Obstruction	_private.Equipartitions.Obstruction.0.Equipartitions.Dyadic.different_of_increasing	propext,Classical.choice,Quot.sound
+Equipartitions.Partitions.Rigid	_private.Equipartitions.Partitions.Rigid.0.Equipartitions.Rigid.of_prefix._proof_1_1	propext,Quot.sound
 Equipartitions.HalesJewett.Positive	Equipartitions.symmetric_good	propext,Classical.choice,Quot.sound
 Equipartitions.Words.Basic	Equipartitions.count.congr	propext,Classical.choice,Quot.sound
-Equipartitions.Dual	Equipartitions.Rigid	
+Equipartitions.Partitions.Rigid	Equipartitions.Rigid	
 Equipartitions.Words.Basic	Equipartitions.count.false_count	propext,Classical.choice,Quot.sound
 Equipartitions.Obstruction	Equipartitions.Dyadic.distinct	
 Equipartitions.HalesJewett.Amplification	Equipartitions.amplifyLetter.eq_2	
 Equipartitions.Words.Blocks	Equipartitions.VariableWord.isVariable.eq_2	
+Equipartitions.Words.Mathlib	Equipartitions.VariableWord.ofLine_hasVariable	propext
 Equipartitions.HalesJewett.Involution	Equipartitions.binary_insensitive	propext,Classical.choice,Quot.sound
 Equipartitions.Dual	Equipartitions.Dual.extend	
 Equipartitions.HalesJewett.Positive	Equipartitions.rearrangementProjections_good	propext,Classical.choice,Quot.sound
 Equipartitions.Dual	_private.Equipartitions.Dual.0.Equipartitions.Dual.select._proof_1_4	propext,Classical.choice,Quot.sound
 Equipartitions.Partite	_private.Equipartitions.Partite.0.Equipartitions.partite._proof_1_5	propext,Classical.choice,Quot.sound
 Equipartitions.Words.Frequencies	Equipartitions.sum_constant_counts	propext,Classical.choice,Quot.sound
+Equipartitions.Partitions.Rigid	Equipartitions.Rigid.ker_le_iff	propext,Classical.choice,Quot.sound
 Equipartitions.Words.Frequencies	Equipartitions.density_symmetrize	propext,Classical.choice,Quot.sound
 Equipartitions.Dual	_private.Equipartitions.Dual.0.Equipartitions.finiteDualRamsey._proof_1_4	propext,Quot.sound
 Equipartitions.HalesJewett.Positive	Equipartitions.rearrangementProjection	propext,Classical.choice,Quot.sound
@@ -223,7 +242,7 @@ Equipartitions.Obstruction	Equipartitions.Dyadic.sortKey
 Equipartitions.Words.Rearrangements	Equipartitions.wordAction._proof_2	propext,Classical.choice,Quot.sound
 Equipartitions.HalesJewett.Composition	Equipartitions.Insensitive.relabel	propext,Classical.choice,Quot.sound
 Equipartitions.Obstruction	_private.Equipartitions.Obstruction.0.Equipartitions.Dyadic.sort_entries	propext,Classical.choice,Quot.sound
-Equipartitions.Homogeneous	Equipartitions.Uniform.scale	propext,Classical.choice,Quot.sound
+Equipartitions.Partitions.Uniform	Equipartitions.Uniform.scale	propext,Classical.choice,Quot.sound
 Equipartitions.HalesJewett.Positive	Equipartitions.coordinate_and_symmetric	propext,Classical.choice,Quot.sound
 Equipartitions.HalesJewett.Actions	Equipartitions.insensitive_finset_sup	propext,Classical.choice,Quot.sound
 Equipartitions.HalesJewett.Products	_private.Equipartitions.HalesJewett.Products.0.Equipartitions.Insensitive.oneWord._proof_1_1	propext,Quot.sound
@@ -234,6 +253,7 @@ Equipartitions.HalesJewett.Positive	Equipartitions.collapseLetter_eq	propext
 Equipartitions.Obstruction	_private.Equipartitions.Obstruction.0.Equipartitions.Dyadic.tripleEquiv._proof_1	propext,Classical.choice,Quot.sound
 Equipartitions.Words.Frequencies	Equipartitions.symmetrize_count	propext,Classical.choice,Quot.sound
 Equipartitions.Obstruction	Equipartitions.Dyadic.merger	propext
+Equipartitions.Partitions.Mathlib	Equipartitions.classMapPartitionPartsEquiv._proof_2	propext,Classical.choice,Quot.sound
 Equipartitions.HalesJewett.Positive	Equipartitions.collapseLetter	
 Equipartitions.Words.Basic	Equipartitions.count.sum_ite	propext,Classical.choice,Quot.sound
 Equipartitions.Obstruction	_private.Equipartitions.Obstruction.0.Equipartitions.Dyadic.sorted_unique._proof_1_4	propext,Quot.sound
@@ -248,6 +268,7 @@ Equipartitions.HalesJewett.Positive	Equipartitions.eval_splitWord	propext,Quot.s
 Equipartitions.HalesJewett.Positive	Equipartitions.optionPermHom._proof_1	propext,Classical.choice,Quot.sound
 Equipartitions.HalesJewett.PrescribedDensity	_private.Equipartitions.HalesJewett.PrescribedDensity.0.Equipartitions.positive_fraction	propext,Classical.choice,Quot.sound
 Equipartitions.Words.Frequencies	Equipartitions.symmetrize.eq_1	
+Equipartitions.Partitions.Rigid	Equipartitions.Rigid.of_prefix	propext,Quot.sound
 Equipartitions.HalesJewett.Statements	Equipartitions.OneWordInsensitive	propext,Classical.choice,Quot.sound
 Equipartitions.HalesJewett.Composition	Equipartitions.Insensitive.expand	propext,Classical.choice,Quot.sound
 Equipartitions.HalesJewett.Involution	Equipartitions.involutionRel	
@@ -262,6 +283,7 @@ Equipartitions.Words.Basic	Equipartitions.VariableWord.density_repeat_left	prope
 Equipartitions.Words.Rearrangements	Equipartitions.content_delete	propext,Classical.choice,Quot.sound
 Equipartitions.Words.Basic	_private.Equipartitions.Words.Basic.0.Equipartitions.count.sum.match_1_3	
 Equipartitions.Obstruction	_private.Equipartitions.Obstruction.0.Equipartitions.Dyadic.sort_late._simp_1_3	propext
+Equipartitions.Words.Mathlib	Equipartitions.VariableWord.ofLine	
 Equipartitions.Dual	_private.Equipartitions.Dual.0.Equipartitions.Dual.levels._proof_1_2	propext,Quot.sound
 Equipartitions.Dual	_private.Equipartitions.Dual.0.Equipartitions.Dual.select._proof_1_1	propext,Classical.choice,Quot.sound
 Equipartitions.Obstruction	_private.Equipartitions.Obstruction.0.Equipartitions.Dyadic.late_iff	propext,Classical.choice,Quot.sound
@@ -277,25 +299,31 @@ Equipartitions.Words.Basic	Equipartitions.VariableWord.instDecidableIsVariable._
 Equipartitions.Obstruction	_private.Equipartitions.Obstruction.0.Equipartitions.Dyadic.merger_rigid	propext,Classical.choice,Quot.sound
 Equipartitions.Obstruction	_private.Equipartitions.Obstruction.0.Equipartitions.Dyadic.sum_colors._simp_1_2	propext
 Equipartitions.Words.Basic	Equipartitions.count	propext,Classical.choice,Quot.sound
-Equipartitions.Homogeneous	Equipartitions.Uniform.size	propext,Classical.choice,Quot.sound
-Equipartitions.Dual	Equipartitions.Rigid.comp	propext
+Equipartitions.Partitions.Uniform	Equipartitions.Uniform.size	propext,Classical.choice,Quot.sound
+Equipartitions.Partitions.Rigid	Equipartitions.Rigid.comp	propext
 Equipartitions.Obstruction	_private.Equipartitions.Obstruction.0.Equipartitions.Dyadic.sorted_unique._proof_1_8	propext,Quot.sound
-Equipartitions.Homogeneous	Equipartitions.Rigid.factor	propext,Classical.choice,Quot.sound
+Equipartitions.Partitions.Rigid	Equipartitions.Rigid.factor	propext,Classical.choice,Quot.sound
+Equipartitions.Partitions.Mathlib	Equipartitions.classMapPartitionPartsEquiv	propext,Classical.choice,Quot.sound
 Equipartitions.Partite	_private.Equipartitions.Partite.0.Equipartitions.fullBlock_eval_content	propext,Classical.choice,Quot.sound
 Equipartitions.Dual	Equipartitions.Dual.push	
 Equipartitions.Obstruction	_private.Equipartitions.Obstruction.0.Equipartitions.Dyadic.sorted_unique._proof_1_9	propext,Quot.sound
+Equipartitions.Words.Mathlib	Equipartitions.VariableWord.toLine	propext
 Equipartitions.Words.Basic	_private.Equipartitions.Words.Basic.0.Equipartitions.VariableWord.density_le_one._simp_1_1	propext,Classical.choice,Quot.sound
 Equipartitions.Partite	_private.Equipartitions.Partite.0.Equipartitions.partite._proof_1_1	propext,Classical.choice,Quot.sound
+Equipartitions.Partitions.Mathlib	Equipartitions.uniform_iff_isEquipartition	propext,Classical.choice,Quot.sound
 Equipartitions.Words.Basic	Equipartitions.IndexedVariableWord	
 Equipartitions.Obstruction	_private.Equipartitions.Obstruction.0.Equipartitions.Dyadic.fibreEquiv._proof_6	
+Equipartitions.Words.Mathlib	Equipartitions.VariableWord.ofSubspace_toSubspace	
 Equipartitions.HalesJewett.Amplification	Equipartitions.one_sub_pow_le_mul	propext,Classical.choice,Quot.sound
 Equipartitions.HalesJewett.Composition	Equipartitions.composeBlock.eq_2	
 Equipartitions.Words.Basic	Equipartitions.VariableWord.density_eq_iff	propext,Classical.choice,Quot.sound
 Equipartitions.HalesJewett.Composition	_private.Equipartitions.HalesJewett.Composition.0.Equipartitions.composeBlock.match_1.splitter	
 Equipartitions.Obstruction	Equipartitions.Dyadic.sortKey.match_1	
+Equipartitions.Partitions.Mathlib	_private.Equipartitions.Partitions.Mathlib.0.Equipartitions.classMapPartition_part_card._simp_1_1	propext
 Equipartitions.HalesJewett.Composition	Equipartitions.Insensitive.compose_quotient	propext,Classical.choice,Quot.sound
 Equipartitions.Obstruction	Equipartitions.Dyadic.merger._proof_1	propext
 Equipartitions.Words.Blocks	Equipartitions.VariableWord.density_map	propext,Classical.choice,Quot.sound
+Equipartitions.Words.Mathlib	Equipartitions.VariableWord.toSubspace_ofSubspace	
 Equipartitions.Obstruction	_private.Equipartitions.Obstruction.0.Equipartitions.Dyadic.tripleEquiv._proof_2	propext,Classical.choice,Quot.sound
 Equipartitions.HalesJewett.Involution	Equipartitions.toggle	propext,Quot.sound
 Equipartitions.Partite	Equipartitions.fullBlock.eq_1	Quot.sound
@@ -303,14 +331,15 @@ Equipartitions.HalesJewett.Actions	_private.Equipartitions.HalesJewett.Actions.0
 Equipartitions.HalesJewett.Amplification	Equipartitions.evalLetter	
 Equipartitions.HalesJewett.PrescribedDensity	Equipartitions.prescribed_at_exact	propext,Classical.choice,Quot.sound
 Equipartitions.Obstruction	_private.Equipartitions.Obstruction.0.Equipartitions.Dyadic.positions_different	
+Equipartitions.Words.Mathlib	Equipartitions.VariableWord.ofLine.eq_1	
 Equipartitions.Words.Basic	Equipartitions.VariableWord.density	propext,Classical.choice,Quot.sound
 Equipartitions.Homogeneous	_private.Equipartitions.Homogeneous.0.Equipartitions.homogeneous._proof_1_1	propext,Quot.sound
 Equipartitions.HalesJewett.Actions	Equipartitions.Insensitive.transfer_transitive	propext,Classical.choice,Quot.sound
+Equipartitions.Partitions.Mathlib	Equipartitions.classMapPartition	propext,Classical.choice,Quot.sound
 Equipartitions.HalesJewett.Products	_private.Equipartitions.HalesJewett.Products.0.Equipartitions.products_step_on	propext,Classical.choice,Quot.sound
 Equipartitions.HalesJewett.Products	Equipartitions.oneWordInsensitive_of_indexed	propext,Classical.choice,Quot.sound
 Equipartitions.HalesJewett.Composition	Equipartitions.insensitive_of_constant_name	propext,Classical.choice,Quot.sound
 Equipartitions.Words.Basic	Equipartitions.VariableWord.eval	
-Equipartitions.Homogeneous	_private.Equipartitions.Homogeneous.0.Equipartitions.rigid_prefix	propext,Quot.sound
 Equipartitions.Words.Blocks	Equipartitions.VariableWord.density_constant	propext,Classical.choice,Quot.sound
 Equipartitions.Partite	_private.Equipartitions.Partite.0.Equipartitions.partiteFin._proof_1_1	propext,Quot.sound
 Equipartitions.HalesJewett.Actions	Equipartitions.Insensitive.product	propext,Classical.choice,Quot.sound
@@ -332,9 +361,9 @@ Equipartitions.Obstruction	_private.Equipartitions.Obstruction.0.Equipartitions.
 Equipartitions.HalesJewett.Composition	Equipartitions.composeBlock.match_1	
 Equipartitions.HalesJewett.PrescribedDensity	_private.Equipartitions.HalesJewett.PrescribedDensity.0.Equipartitions.prescribed_at_exact._proof_1_1	propext,Classical.choice,Quot.sound
 Equipartitions.Homogeneous	_private.Equipartitions.Homogeneous.0.Equipartitions.homogeneous._proof_1_3	propext,Quot.sound
-Equipartitions.Partite	Equipartitions.Uniform	propext,Classical.choice,Quot.sound
+Equipartitions.Partitions.Uniform	Equipartitions.Uniform	propext,Classical.choice,Quot.sound
 Equipartitions.Partite	_private.Equipartitions.Partite.0.Equipartitions.identity_prefix	propext,Classical.choice,Quot.sound
-Equipartitions.Partite	Equipartitions.content_comp	propext,Classical.choice,Quot.sound
+Equipartitions.Words.Rearrangements	Equipartitions.content_comp	propext,Classical.choice,Quot.sound
 Equipartitions.Words.Frequencies	Equipartitions.exists_balanced_prefix	propext,Classical.choice,Quot.sound
 Equipartitions.HalesJewett.Involution	Equipartitions.involutionRel._proof_1	
 Equipartitions.Obstruction	Equipartitions.Dyadic.Labels	
@@ -362,12 +391,14 @@ Equipartitions.Partite	_private.Equipartitions.Partite.0.Equipartitions.partite.
 Equipartitions.Words.Blocks	_private.Equipartitions.Words.Blocks.0.Equipartitions.VariableWord.isVariable.match_1.eq_2	
 Equipartitions.HalesJewett.Composition	Equipartitions.VariableWord.eval.eq_1	
 Equipartitions.Obstruction	_private.Equipartitions.Obstruction.0.Equipartitions.Dyadic.sort_late	propext
+Equipartitions.Words.Mathlib	Equipartitions.VariableWord.toSubspace_apply	
 Equipartitions.HalesJewett.Amplification	_private.Equipartitions.HalesJewett.Amplification.0.Equipartitions.amplifyLetter.match_1.eq_2	
 Equipartitions.HalesJewett.PrescribedDensity	Equipartitions.exists_prefix_counts	propext,Classical.choice,Quot.sound
 Equipartitions.HalesJewett.PrescribedDensity	_private.Equipartitions.HalesJewett.PrescribedDensity.0.Equipartitions.VariableWord.isVariable.match_1.splitter	
 Equipartitions.HalesJewett.Positive	Equipartitions.rearrangementProjection._proof_1	propext,Classical.choice,Quot.sound
+Equipartitions.Partitions.Mathlib	_private.Equipartitions.Partitions.Mathlib.0.Equipartitions.Uniform.isEquipartition._proof_1_1	propext,Classical.choice,Quot.sound
 Equipartitions.Dual	_private.Equipartitions.Dual.0.Equipartitions.Dual.select	propext,Classical.choice,Quot.sound
 Equipartitions.HalesJewett.Positive	_private.Equipartitions.HalesJewett.Positive.0.Equipartitions.split_factor._proof_1_1	propext,Classical.choice,Quot.sound
 Equipartitions.Obstruction	Equipartitions.Dyadic.Triple	
 Equipartitions.Obstruction	Equipartitions.Dyadic.instDecidableLateKeys	
-PROJECT_AXIOMS_DONE	372	132
+PROJECT_AXIOMS_DONE	403	144

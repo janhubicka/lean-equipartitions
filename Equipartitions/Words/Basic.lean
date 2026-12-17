@@ -1,23 +1,27 @@
+/-
+Copyright (c) 2026 Equipartitions contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 module
 
-public import Mathlib.SetTheory.Cardinal.Finite
-public import Mathlib.Data.Rat.Lemmas
-public import Mathlib.Logic.Equiv.Fin.Basic
-public import Mathlib.Data.Fintype.Pi
-public import Mathlib.GroupTheory.GroupAction.Defs
 public import Mathlib.Algebra.BigOperators.Fin
 public import Mathlib.Algebra.BigOperators.Ring.Finset
-public import Mathlib.Algebra.Group.Action.Hom
 public import Mathlib.Algebra.Group.Action.End
+public import Mathlib.Algebra.Group.Action.Hom
 public import Mathlib.Algebra.Order.Archimedean.Basic
+public import Mathlib.Data.Fintype.Pi
 public import Mathlib.Data.Fintype.Pigeonhole
+public import Mathlib.Data.Rat.Lemmas
+public import Mathlib.GroupTheory.GroupAction.Defs
+public import Mathlib.Logic.Equiv.Fin.Basic
 public import Mathlib.Logic.Equiv.Fintype
-public import Mathlib.Tactic.Linarith
-public import Mathlib.Tactic.Ring
-public import Mathlib.Tactic.Positivity
+public import Mathlib.SetTheory.Cardinal.Finite
 public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Positivity
 public import Mathlib.Tactic.Push
+public import Mathlib.Tactic.Ring
 
 /-!
 # Finite words with named variables
@@ -35,8 +39,11 @@ namespace Equipartitions
 
 universe u v w t s
 
+/-- A word on an alphabet with an ordered finite interval of positions. -/
 abbrev Word (A : Type u) (n : ℕ) := Fin n → A
+/-- A word on arbitrary positions whose entries are constants or named variables. -/
 abbrev IndexedVariableWord (A : Type u) (F : Type v) (I : Type w) := I → A ⊕ F
+/-- A named-variable word on an initial segment of the natural numbers. -/
 abbrev VariableWord (A : Type u) (F : Type v) (n : ℕ) := IndexedVariableWord A F (Fin n)
 
 /-- Cardinality of a predicate's satisfying positions. -/
@@ -115,6 +122,7 @@ namespace VariableWord
 
 variable {A : Type u} {F : Type v} {X : Type w} {I : Type t} {J : Type s}
 
+/-- Evaluate each variable according to its name and the input value. -/
 def eval (family : F → X → A) (v : IndexedVariableWord A F I) (x : X) : I → A :=
   fun i => Sum.elim id (fun f => family f x) (v i)
 
@@ -131,12 +139,15 @@ instance (a : A ⊕ F) : Decidable (isVariable a) := by
 @[simp] theorem isVariable_inl (a : A) : ¬isVariable (Sum.inl a : A ⊕ F) := id
 @[simp] theorem isVariable_inr (f : F) : isVariable (Sum.inr f : A ⊕ F) := trivial
 
+/-- The number of positions occupied by the specified formal symbol. -/
 noncomputable def symbolCount (v : IndexedVariableWord A F I) (a : A ⊕ F) : ℕ :=
   count (fun i => v i = a)
 
+/-- The number of formal variable positions, regardless of their evaluation maps. -/
 noncomputable def variableCount (v : IndexedVariableWord A F I) : ℕ :=
   count (fun i => isVariable (v i))
 
+/-- The rational fraction of formal variable positions. For empty words it is zero. -/
 noncomputable def density (v : IndexedVariableWord A F I) : ℚ :=
   (variableCount v : ℚ) / (Nat.card I : ℚ)
 

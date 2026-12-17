@@ -1,9 +1,9 @@
 # Statement crosswalk — short arXiv version
 
 The proof audit was aligned with the manuscript at
-[`77767e77`](https://github.com/janhubicka/equipartitions/blob/77767e77cc07c6202c5f61089f343e197d7b4c74/equipartitions-arxiv.tex).
+[`8f4ffbb`](https://github.com/janhubicka/equipartitions/blob/8f4ffbb21eb2525279f93204d0c94b5dcd2fa07e/equipartitions-arxiv.tex).
 Section/label references are used to avoid drift from theorem renumbering.
-The checked code is pinned at [`6b7ee93`](https://github.com/janhubicka/lean-equipartitions/commit/6b7ee93d5bb0028be0886b3318e1ea9322ab3a78).
+The [current development](https://github.com/janhubicka/lean-equipartitions/tree/main) includes the release API; the manuscript pins the exact checked source commit.
 
 | Manuscript | Lean declaration | Scope |
 |---|---|---|
@@ -29,4 +29,10 @@ The checked code is pinned at [`6b7ee93`](https://github.com/janhubicka/lean-equ
 The marker for the dyadic obstruction is limited to the arithmetic
 divisibility statement. The subsequent cited consequence for measure
 algebras is not formalized. Exact types and checked axiom dependencies
-are recorded in [the validation logs](https://github.com/janhubicka/lean-equipartitions/blob/6b7ee93d5bb0028be0886b3318e1ea9322ab3a78/validation/README.md).
+are recorded in [the validation logs](https://github.com/janhubicka/lean-equipartitions/blob/main/validation/README.md).
+
+
+The release also checks the arbitrary finite color type interface
+`prescribedDensity_finite_colors`, the mathlib word and partition
+conversions, and the kernel-order characterization `Rigid.ker_le_iff`.
+These are library conveniences, not additional claims in the manuscript.

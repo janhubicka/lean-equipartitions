@@ -1,6 +1,11 @@
+/-
+Copyright (c) 2026 Equipartitions contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 module
 
-public import Equipartitions.Homogeneous
+public import Equipartitions.Partitions.Rigid
+public import Equipartitions.Partitions.Uniform
 public import Mathlib.Data.ZMod.Basic
 
 /-! # The three-colour obstruction to dyadic witness lengths -/

@@ -10,9 +10,9 @@ theorem, the full-block partite lemma, the homogeneous dual Ramsey theorem and
 the dyadic divisibility obstruction. The Lean proof of the partite lemma uses
 the printed residue-and-padding argument, not the earlier fusion proof.
 
-The [checked revision](https://github.com/janhubicka/lean-equipartitions/commit/6b7ee93d5bb0028be0886b3318e1ea9322ab3a78)
+The [checked revision](https://github.com/janhubicka/lean-equipartitions/tree/main)
 was built with Lean 4.35.0-rc3 and pinned mathlib; the
-[validation reports](https://github.com/janhubicka/lean-equipartitions/tree/6b7ee93d5bb0028be0886b3318e1ea9322ab3a78/validation)
+[validation reports](https://github.com/janhubicka/lean-equipartitions/tree/main/validation)
 record expanded statements, axiom checks and kernel replay.
 
 The formalisation was carried out with extensive assistance from OpenAI's ChatGPT.

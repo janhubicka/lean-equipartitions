@@ -1,0 +1,27 @@
+CHECK examples/downstream/Example/DualRamsey.lean
+CHECK examples/downstream/Example/Partitions.lean
+CHECK examples/downstream/Example/PrescribedDensity.lean
+Equipartitions.prescribedDensity_finite_colors.{u_1, u_2, u_3} (G : Type u_1) (A : Type u_2) (C : Type u_3) [Group G]
+  [MulAction G A] [Fintype G] [Fintype A] [Nonempty A] [Finite C] [Nonempty C] (α : ℚ) (ha : 0 < α) (hb : α < 1)
+  (k : ℕ) :
+  ∃ N,
+    k < N ∧
+      ∀ (χ : Word A N → C) (z : Word A k),
+        ∃ v,
+          v.HasPrefix z ∧
+            VariableWord.density v = α ∧
+              (∀ (x y : A),
+                  (MulAction.orbitRel G A) x y →
+                    χ (VariableWord.eval (actionFamily G A) v x) = χ (VariableWord.eval (actionFamily G A) v y)) ∧
+                (∀ (g : G), ↑(VariableWord.symbolCount v (Sum.inr g)) = α * ↑N / ↑(Fintype.card G)) ∧
+                  ∀ (a : A), ↑(VariableWord.symbolCount v (Sum.inl a)) = (1 - α) * ↑N / ↑(Fintype.card A)
+Equipartitions.Insensitive.compose_quotient.{u_1, u_2, u_3, u_4, u_5} {X : Type u_1} {Y : Type u_2} {A : Type u_3}
+  {F : Type u_4} {H : Type u_5} [Fintype X] [Fintype A] {f : F → X → Y} {h : H → Y → A} {R : Setoid Y} {S : Setoid X}
+  {ε β : ℚ} (inner : Insensitive h R ε) (outer : Insensitive (fun j x => ⟦f j x⟧) S β) :
+  Insensitive (fun p x => h p.1 (f p.2 x)) S (β * ε)
+Equipartitions.Insensitive.transfer.{u_1, u_2} {G : Type u_1} {A : Type u_2} [Group G] [Fintype A] [MulAction G A]
+  {ε : ℚ} (h : Insensitive (fun g x => g * x) ⊤ ε) :
+  Insensitive (actionFamily G A) (MulAction.orbitRel G A) (ε ^ Nat.card (Quotient (MulAction.orbitRel G A)))
+Equipartitions.Insensitive.amplify.{u_1} {G : Type u_1} [Group G] [Fintype G] {ε β : ℚ}
+  (inner : Insensitive (fun g x => g * x) ⊤ ε) (outer : OneWordInsensitive (fun g x => g * x) ⊤ β) :
+  Insensitive (fun g x => g * x) ⊤ (β + (1 - β) * ε)

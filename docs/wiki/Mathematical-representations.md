@@ -15,3 +15,16 @@
 - The partite proof uses the sum of the initial segment and tail labels
   internally; the output is transported back to a finite ordinal,
   preserving the initial segment pointwise.
+
+## Mathlib interfaces
+
+`VariableWord.toLine` and `VariableWord.toSubspace` relate our sum-tagged
+words to mathlib's ordinary combinatorial lines and subspaces. General
+named group variables retain their own evaluation maps.
+
+`Rigid.ker_le_iff` expresses rigid factorization in the standard order on
+mathlib setoids. `classMapPartition` constructs a mathlib finite partition
+from a class map; `uniform_iff_isEquipartition` gives equivalence to
+mathlib's equipartition predicate for a surjection with divisible domain
+and codomain cardinalities. In general mathlib allows parts differing by
+one, whereas this paper requires equal cardinalities.

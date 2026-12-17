@@ -1,0 +1,10 @@
+name = "equipartitions-example"
+version = "0.1.0"
+defaultTargets = ["Example"]
+
+[[require]]
+name = "lean-equipartitions"
+path = "../.."
+
+[[lean_lib]]
+name = "Example"

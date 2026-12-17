@@ -1,6 +1,11 @@
+/-
+Copyright (c) 2026 Equipartitions contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 module
 
 public import Equipartitions.HalesJewett.PrescribedDensity
+public import Equipartitions.Partitions.Uniform
 
 /-! # The uniform partite lemma by full blocks and residues -/
 
@@ -8,31 +13,6 @@ public import Equipartitions.HalesJewett.PrescribedDensity
 set_option autoImplicit false
 namespace Equipartitions
 open VariableWord
-
-/-- Count a letter after merging classes. -/
-theorem content_comp {I B A : Type*} [Fintype I] [Fintype B] [DecidableEq A]
-    (f : B → A) (v : I → B) (a : A) :
-    content (f ∘ v) a = ∑ b, if f b = a then content v b else 0 := by
-  classical
-  simp only [content, count_eq_sum, Finset.ite_sum_zero]
-  rw [Finset.sum_comm]
-  apply Finset.sum_congr rfl
-  intro i _
-  rw [Finset.sum_eq_single (v i)]
-  · simp
-  · intro b _ h; simp [Ne.symm h]
-  · simp
-
-theorem content_total {I B : Type*} [Fintype I] [Fintype B] (v : I → B) :
-    ∑ b, content v b = Fintype.card I := by
-  classical
-  simp only [content, count_eq_sum]
-  rw [Finset.sum_comm]
-  simp
-
-/-- All fibres have a common size. -/
-def Uniform {I B : Type*} (v : I → B) : Prop := ∀ a b, content v a = content v b
-
 
 /-- A word with specified positive multiplicities beginning with each
 letter once, in the order of the alphabet. -/
@@ -61,10 +41,10 @@ private theorem identity_prefix {d Z : ℕ} (r : Fin d → ℕ)
 
 /-- Flatten a variable word's full blocks, retaining tail labels at all
 variable positions. The constant content is independent of evaluation. -/
-def fullBlock {d : ℕ} {J : Type} (b : (J → Fin d) ⊕ Equiv.Perm J) (j : J) :
+def fullBlock {d : ℕ} {J : Type*} (b : (J → Fin d) ⊕ Equiv.Perm J) (j : J) :
     Fin d ⊕ J := b.elim (fun v => .inl (v j)) (fun g => .inr (g.symm j))
 
-private theorem fullBlock_right {d M : ℕ} {J : Type} [Fintype J]
+private theorem fullBlock_right {d M : ℕ} {J : Type*} [Fintype J]
     (w : VariableWord (J → Fin d) (Equiv.Perm J) M) (j : J) :
     content (fun ij : Fin M × J => fullBlock (w ij.1) ij.2) (.inr j) =
       variableCount w := by
@@ -81,7 +61,7 @@ private theorem fullBlock_right {d M : ℕ} {J : Type} [Fintype J]
       simp [count]
     simpa [fullBlock,hw,isVariable] using eq
 
-private theorem fullBlock_eval_content {d M : ℕ} {J : Type} [Fintype J]
+private theorem fullBlock_eval_content {d M : ℕ} {J : Type*} [Fintype J]
     (w : VariableWord (J → Fin d) (Equiv.Perm J) M) (u : J → Fin d) (a : Fin d) :
     let _ := wordAction J (Fin d)
     content (fun ij : Fin M × J => eval (actionFamily (Equiv.Perm J) (J → Fin d)) w u ij.1 ij.2) a =
@@ -104,7 +84,7 @@ private theorem fullBlock_eval_content {d M : ℕ} {J : Type} [Fintype J]
 
 /-- Full-block residue proof of the partite lemma, with variable density
 (m+1)/(m+2) where m is the number of tail positions. -/
-theorem partite (d : ℕ) [NeZero d] (J K C : Type) [Fintype J] [Nonempty J]
+theorem partite (d : ℕ) [NeZero d] (J : Type*) (K : Type*) (C : Type*) [Fintype J] [Nonempty J]
     [Fintype K] [Fintype C] [Nonempty C] :
     ∃ N : ℕ, ∃ h : d < N, ∀ χ : Word K N → C,
       ∃ π : Fin N → Fin d ⊕ J, Uniform π ∧
@@ -264,7 +244,7 @@ theorem partite (d : ℕ) [NeZero d] (J K C : Type) [Fintype J] [Nonempty J]
   exact mono
 
 /-- The partite lemma with the initial segment and divisibility explicit. -/
-theorem partiteFin {d n : ℕ} (hd : 0 < d) (h : d ≤ n) (K C : Type)
+theorem partiteFin {d n : ℕ} (hd : 0 < d) (h : d ≤ n) (K : Type*) (C : Type*)
     [Fintype K] [Fintype C] [Nonempty C] :
     ∃ N : ℕ, ∃ H : d ≤ N, n ∣ N ∧ ∀ χ : Word K N → C,
       ∃ π : Fin N → Fin n, Uniform π ∧ Function.Surjective π ∧
